@@ -1,0 +1,4272 @@
+[
+  {
+    "image": "Vehicle Damage Claim Form - Page(1).png",
+    "width": 1190,
+    "height": 1684,
+    "languages": "eng+mya",
+    "psm": 3,
+    "min_confidence": 50.0,
+    "words": [
+      {
+        "text": "Future",
+        "confidence": 96.0,
+        "left": 142,
+        "top": 32,
+        "width": 88,
+        "height": 21,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Motor",
+        "confidence": 96.0,
+        "left": 241,
+        "top": 32,
+        "width": 81,
+        "height": 21,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Insurance",
+        "confidence": 96.0,
+        "left": 333,
+        "top": 32,
+        "width": 138,
+        "height": 21,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "VEHICLE",
+        "confidence": 96.0,
+        "left": 142,
+        "top": 75,
+        "width": 91,
+        "height": 13,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "DAMAGE",
+        "confidence": 96.0,
+        "left": 245,
+        "top": 75,
+        "width": 91,
+        "height": 13,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "CLAIM",
+        "confidence": 95.0,
+        "left": 348,
+        "top": 75,
+        "width": 66,
+        "height": 13,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 3
+      },
+      {
+        "text": "FORM",
+        "confidence": 95.0,
+        "left": 427,
+        "top": 75,
+        "width": 58,
+        "height": 13,
+        "block_num": 1,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 4
+      },
+      {
+        "text": "POLICYHOLDER",
+        "confidence": 96.0,
+        "left": 133,
+        "top": 286,
+        "width": 148,
+        "height": 13,
+        "block_num": 2,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Name",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 355,
+        "width": 49,
+        "height": 13,
+        "block_num": 3,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "အမည်",
+        "confidence": 91.0,
+        "left": 51,
+        "top": 371,
+        "width": 44,
+        "height": 23,
+        "block_num": 3,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "NRC",
+        "confidence": 72.0,
+        "left": 51,
+        "top": 465,
+        "width": 37,
+        "height": 13,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 92.0,
+        "left": 94,
+        "top": 464,
+        "width": 6,
+        "height": 16,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "[၀",
+        "confidence": 61.0,
+        "left": 106,
+        "top": 465,
+        "width": 16,
+        "height": 13,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Phone",
+        "confidence": 96.0,
+        "left": 319,
+        "top": 465,
+        "width": 54,
+        "height": 13,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "Number",
+        "confidence": 96.0,
+        "left": 379,
+        "top": 465,
+        "width": 69,
+        "height": 13,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 5
+      },
+      {
+        "text": "မှတ်ပုံတင်",
+        "confidence": 93.0,
+        "left": 51,
+        "top": 482,
+        "width": 66,
+        "height": 23,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 93.0,
+        "left": 123,
+        "top": 487,
+        "width": 5,
+        "height": 11,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "1D",
+        "confidence": 84.0,
+        "left": 133,
+        "top": 487,
+        "width": 16,
+        "height": 11,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 3
+      },
+      {
+        "text": "ဖုန်းနံပါတ်",
+        "confidence": 96.0,
+        "left": 319,
+        "top": 482,
+        "width": 66,
+        "height": 23,
+        "block_num": 4,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 4
+      },
+      {
+        "text": "Email",
+        "confidence": 81.0,
+        "left": 51,
+        "top": 573,
+        "width": 45,
+        "height": 23,
+        "block_num": 5,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "အီးမေးလ်",
+        "confidence": 95.0,
+        "left": 51,
+        "top": 597,
+        "width": 65,
+        "height": 9,
+        "block_num": 5,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Address",
+        "confidence": 96.0,
+        "left": 50,
+        "top": 685,
+        "width": 72,
+        "height": 13,
+        "block_num": 6,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "လိပ်စာ",
+        "confidence": 95.0,
+        "left": 51,
+        "top": 701,
+        "width": 45,
+        "height": 16,
+        "block_num": 6,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Policy",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 814,
+        "width": 51,
+        "height": 31,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Number",
+        "confidence": 96.0,
+        "left": 108,
+        "top": 815,
+        "width": 69,
+        "height": 25,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Insurance",
+        "confidence": 96.0,
+        "left": 319,
+        "top": 819,
+        "width": 85,
+        "height": 22,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Type",
+        "confidence": 96.0,
+        "left": 409,
+        "top": 819,
+        "width": 43,
+        "height": 17,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "ပေါ်လစီနံပါတ်",
+        "confidence": 88.0,
+        "left": 51,
+        "top": 835,
+        "width": 94,
+        "height": 23,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "အာမခံအမျိုးအစား",
+        "confidence": 91.0,
+        "left": 319,
+        "top": 835,
+        "width": 126,
+        "height": 23,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "o",
+        "confidence": 82.0,
+        "left": 102,
+        "top": 967,
+        "width": 9,
+        "height": 9,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 1
+      },
+      {
+        "text": "DRIVER",
+        "confidence": 96.0,
+        "left": 133,
+        "top": 960,
+        "width": 68,
+        "height": 13,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 2
+      },
+      {
+        "text": "DETAILS",
+        "confidence": 96.0,
+        "left": 210,
+        "top": 960,
+        "width": 78,
+        "height": 13,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 3
+      },
+      {
+        "text": "2",
+        "confidence": 51.0,
+        "left": 99,
+        "top": 978,
+        "width": 15,
+        "height": 7,
+        "block_num": 7,
+        "par_num": 1,
+        "line_num": 4,
+        "word_num": 1
+      },
+      {
+        "text": "Driver",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 1024,
+        "width": 52,
+        "height": 31,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Name",
+        "confidence": 96.0,
+        "left": 109,
+        "top": 1029,
+        "width": 49,
+        "height": 22,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ယာဉ်မောင်းအမည်",
+        "confidence": 88.0,
+        "left": 51,
+        "top": 1045,
+        "width": 124,
+        "height": 23,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Age",
+        "confidence": 95.0,
+        "left": 50,
+        "top": 1137,
+        "width": 34,
+        "height": 17,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Driving",
+        "confidence": 96.0,
+        "left": 319,
+        "top": 1137,
+        "width": 61,
+        "height": 17,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "License",
+        "confidence": 96.0,
+        "left": 386,
+        "top": 1136,
+        "width": 66,
+        "height": 14,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "No",
+        "confidence": 96.0,
+        "left": 458,
+        "top": 1137,
+        "width": 23,
+        "height": 13,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "အသက်",
+        "confidence": 80.0,
+        "left": 51,
+        "top": 1151,
+        "width": 51,
+        "height": 30,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "ယာဉ်မောင်းလိုင်စင်နံပါတ်",
+        "confidence": 90.0,
+        "left": 319,
+        "top": 1155,
+        "width": 170,
+        "height": 23,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Valid",
+        "confidence": 96.0,
+        "left": 50,
+        "top": 1247,
+        "width": 42,
+        "height": 14,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 1
+      },
+      {
+        "text": "Until",
+        "confidence": 96.0,
+        "left": 99,
+        "top": 1247,
+        "width": 38,
+        "height": 14,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 2
+      },
+      {
+        "text": "Relationship",
+        "confidence": 92.0,
+        "left": 319,
+        "top": 1243,
+        "width": 94,
+        "height": 31,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 3
+      },
+      {
+        "text": "1",
+        "confidence": 96.0,
+        "left": 427,
+        "top": 1251,
+        "width": 3,
+        "height": 19,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 4
+      },
+      {
+        "text": "to",
+        "confidence": 93.0,
+        "left": 429,
+        "top": 1249,
+        "width": 17,
+        "height": 12,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 5
+      },
+      {
+        "text": "Insured",
+        "confidence": 93.0,
+        "left": 452,
+        "top": 1248,
+        "width": 64,
+        "height": 22,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 6
+      },
+      {
+        "text": "သက်တမ်းကုန်ဆုံးရက်",
+        "confidence": 88.0,
+        "left": 47,
+        "top": 1252,
+        "width": 155,
+        "height": 40,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "အာမခံထားသူနှင့်",
+        "confidence": 91.0,
+        "left": 319,
+        "top": 1264,
+        "width": 113,
+        "height": 23,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ဆက်နွယ်မှု",
+        "confidence": 95.0,
+        "left": 438,
+        "top": 1264,
+        "width": 74,
+        "height": 23,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Contact",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 1358,
+        "width": 68,
+        "height": 13,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Number",
+        "confidence": 96.0,
+        "left": 125,
+        "top": 1358,
+        "width": 68,
+        "height": 13,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ဆက်သွယ်ရန်နံပါတ်",
+        "confidence": 87.0,
+        "left": 51,
+        "top": 1374,
+        "width": 133,
+        "height": 23,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "VEHICLE",
+        "confidence": 96.0,
+        "left": 708,
+        "top": 286,
+        "width": 80,
+        "height": 13,
+        "block_num": 15,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "DETAILS",
+        "confidence": 96.0,
+        "left": 811,
+        "top": 286,
+        "width": 64,
+        "height": 13,
+        "block_num": 15,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Vehicle",
+        "confidence": 96.0,
+        "left": 625,
+        "top": 350,
+        "width": 64,
+        "height": 31,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "e",
+        "confidence": 91.0,
+        "left": 681,
+        "top": 371,
+        "width": 6,
+        "height": 6,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Registration",
+        "confidence": 95.0,
+        "left": 695,
+        "top": 350,
+        "width": 103,
+        "height": 31,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "No",
+        "confidence": 96.0,
+        "left": 804,
+        "top": 355,
+        "width": 23,
+        "height": 13,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "ယာဉ်မှတ်ပုံတင်နံပါတ်",
+        "confidence": 92.0,
+        "left": 626,
+        "top": 371,
+        "width": 144,
+        "height": 23,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Make",
+        "confidence": 91.0,
+        "left": 626,
+        "top": 465,
+        "width": 46,
+        "height": 13,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 92.0,
+        "left": 677,
+        "top": 464,
+        "width": 7,
+        "height": 16,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Brand",
+        "confidence": 96.0,
+        "left": 689,
+        "top": 465,
+        "width": 50,
+        "height": 13,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Model",
+        "confidence": 95.0,
+        "left": 894,
+        "top": 465,
+        "width": 52,
+        "height": 13,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "အမျိုးအစား",
+        "confidence": 93.0,
+        "left": 626,
+        "top": 482,
+        "width": 81,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 78.0,
+        "left": 715,
+        "top": 487,
+        "width": 2,
+        "height": 11,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "ကုန်အမှတ်တံဆိပ်",
+        "confidence": 95.0,
+        "left": 723,
+        "top": 482,
+        "width": 118,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 3
+      },
+      {
+        "text": "မော်ဒယ်",
+        "confidence": 96.0,
+        "left": 894,
+        "top": 482,
+        "width": 54,
+        "height": 16,
+        "block_num": 18,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 4
+      },
+      {
+        "text": "Year",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 574,
+        "width": 38,
+        "height": 13,
+        "block_num": 18,
+        "par_num": 2,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Colour",
+        "confidence": 96.0,
+        "left": 894,
+        "top": 574,
+        "width": 57,
+        "height": 13,
+        "block_num": 18,
+        "par_num": 2,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ခုနှစ်",
+        "confidence": 95.0,
+        "left": 622,
+        "top": 586,
+        "width": 34,
+        "height": 31,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "အရောင်",
+        "confidence": 94.0,
+        "left": 894,
+        "top": 590,
+        "width": 54,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Engine",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 684,
+        "width": 58,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Chassis",
+        "confidence": 96.0,
+        "left": 894,
+        "top": 680,
+        "width": 67,
+        "height": 31,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 2,
+        "word_num": 3
+      },
+      {
+        "text": "No",
+        "confidence": 96.0,
+        "left": 968,
+        "top": 685,
+        "width": 22,
+        "height": 22,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 2,
+        "word_num": 4
+      },
+      {
+        "text": "အင်ဂျင်နံပါတ်",
+        "confidence": 93.0,
+        "left": 626,
+        "top": 701,
+        "width": 93,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 3,
+        "word_num": 1
+      },
+      {
+        "text": "ချက်စီနံပါတ်",
+        "confidence": 87.0,
+        "left": 894,
+        "top": 701,
+        "width": 84,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 3,
+        "word_num": 2
+      },
+      {
+        "text": "Odometer",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 791,
+        "width": 86,
+        "height": 27,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 4,
+        "word_num": 1
+      },
+      {
+        "text": "Vehicle",
+        "confidence": 96.0,
+        "left": 893,
+        "top": 790,
+        "width": 64,
+        "height": 31,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 4,
+        "word_num": 2
+      },
+      {
+        "text": "Use",
+        "confidence": 96.0,
+        "left": 963,
+        "top": 795,
+        "width": 32,
+        "height": 13,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 4,
+        "word_num": 3
+      },
+      {
+        "text": "ခရီးမီတာ",
+        "confidence": 91.0,
+        "left": 626,
+        "top": 807,
+        "width": 66,
+        "height": 31,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 5,
+        "word_num": 1
+      },
+      {
+        "text": "ယာဉ်အသုံးပြုမှု",
+        "confidence": 92.0,
+        "left": 894,
+        "top": 811,
+        "width": 104,
+        "height": 23,
+        "block_num": 18,
+        "par_num": 3,
+        "line_num": 5,
+        "word_num": 2
+      },
+      {
+        "text": "DA",
+        "confidence": 90.0,
+        "left": 636,
+        "top": 967,
+        "width": 56,
+        "height": 18,
+        "block_num": 19,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "ACCIDENT",
+        "confidence": 95.0,
+        "left": 708,
+        "top": 960,
+        "width": 98,
+        "height": 13,
+        "block_num": 19,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Accident",
+        "confidence": 96.0,
+        "left": 625,
+        "top": 1028,
+        "width": 78,
+        "height": 14,
+        "block_num": 21,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Date",
+        "confidence": 96.0,
+        "left": 708,
+        "top": 1029,
+        "width": 39,
+        "height": 13,
+        "block_num": 21,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Accident",
+        "confidence": 96.0,
+        "left": 893,
+        "top": 1028,
+        "width": 78,
+        "height": 14,
+        "block_num": 22,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Time",
+        "confidence": 96.0,
+        "left": 976,
+        "top": 1028,
+        "width": 42,
+        "height": 14,
+        "block_num": 22,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "မတော်တဆဖြစ်သည့်အချိန်",
+        "confidence": 58.0,
+        "left": 894,
+        "top": 1045,
+        "width": 183,
+        "height": 23,
+        "block_num": 22,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Place",
+        "confidence": 92.0,
+        "left": 626,
+        "top": 1137,
+        "width": 46,
+        "height": 13,
+        "block_num": 23,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 92.0,
+        "left": 678,
+        "top": 1136,
+        "width": 6,
+        "height": 16,
+        "block_num": 23,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Location",
+        "confidence": 96.0,
+        "left": 690,
+        "top": 1136,
+        "width": 73,
+        "height": 14,
+        "block_num": 23,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "ဖြစ်ပွားသည့်နေရာ",
+        "confidence": 92.0,
+        "left": 626,
+        "top": 1155,
+        "width": 120,
+        "height": 23,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Weather",
+        "confidence": 96.0,
+        "left": 625,
+        "top": 1248,
+        "width": 74,
+        "height": 13,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Condition",
+        "confidence": 96.0,
+        "left": 704,
+        "top": 1247,
+        "width": 83,
+        "height": 14,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Road",
+        "confidence": 96.0,
+        "left": 894,
+        "top": 1248,
+        "width": 42,
+        "height": 13,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 3
+      },
+      {
+        "text": "Condition",
+        "confidence": 96.0,
+        "left": 942,
+        "top": 1247,
+        "width": 83,
+        "height": 14,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 4
+      },
+      {
+        "text": "ရာသီဥတုအခြေအနေ",
+        "confidence": 83.0,
+        "left": 626,
+        "top": 1260,
+        "width": 141,
+        "height": 31,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 1
+      },
+      {
+        "text": "Purpose",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 1358,
+        "width": 71,
+        "height": 22,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "of",
+        "confidence": 96.0,
+        "left": 703,
+        "top": 1357,
+        "width": 17,
+        "height": 14,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Use",
+        "confidence": 96.0,
+        "left": 726,
+        "top": 1358,
+        "width": 32,
+        "height": 13,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "အသုံးပြုရသည့်ရည်ရွယ်ချက်",
+        "confidence": 90.0,
+        "left": 626,
+        "top": 1374,
+        "width": 195,
+        "height": 23,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Description",
+        "confidence": 95.0,
+        "left": 626,
+        "top": 1464,
+        "width": 95,
+        "height": 31,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "|",
+        "confidence": 81.0,
+        "left": 727,
+        "top": 1485,
+        "width": 2,
+        "height": 6,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "of",
+        "confidence": 96.0,
+        "left": 730,
+        "top": 1468,
+        "width": 18,
+        "height": 14,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Accident",
+        "confidence": 96.0,
+        "left": 753,
+        "top": 1468,
+        "width": 77,
+        "height": 23,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      }
+    ],
+    "lines": [
+      {
+        "key": [
+          1,
+          1,
+          1
+        ],
+        "text": "Future Motor Insurance",
+        "confidence": 96.0,
+        "left": 142,
+        "top": 32,
+        "width": 329,
+        "height": 21,
+        "word_count": 3
+      },
+      {
+        "key": [
+          1,
+          1,
+          2
+        ],
+        "text": "VEHICLE DAMAGE CLAIM FORM",
+        "confidence": 95.5,
+        "left": 142,
+        "top": 75,
+        "width": 343,
+        "height": 13,
+        "word_count": 4
+      },
+      {
+        "key": [
+          2,
+          1,
+          1
+        ],
+        "text": "POLICYHOLDER",
+        "confidence": 96.0,
+        "left": 133,
+        "top": 286,
+        "width": 148,
+        "height": 13,
+        "word_count": 1
+      },
+      {
+        "key": [
+          15,
+          1,
+          1
+        ],
+        "text": "VEHICLE DETAILS",
+        "confidence": 96.0,
+        "left": 708,
+        "top": 286,
+        "width": 167,
+        "height": 13,
+        "word_count": 2
+      },
+      {
+        "key": [
+          17,
+          1,
+          1
+        ],
+        "text": "Vehicle e Registration No",
+        "confidence": 94.5,
+        "left": 625,
+        "top": 350,
+        "width": 202,
+        "height": 31,
+        "word_count": 4
+      },
+      {
+        "key": [
+          3,
+          1,
+          1
+        ],
+        "text": "Name",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 355,
+        "width": 49,
+        "height": 13,
+        "word_count": 1
+      },
+      {
+        "key": [
+          3,
+          1,
+          2
+        ],
+        "text": "အမည်",
+        "confidence": 91.0,
+        "left": 51,
+        "top": 371,
+        "width": 44,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          17,
+          1,
+          2
+        ],
+        "text": "ယာဉ်မှတ်ပုံတင်နံပါတ်",
+        "confidence": 92.0,
+        "left": 626,
+        "top": 371,
+        "width": 144,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          4,
+          1,
+          1
+        ],
+        "text": "NRC / [၀ Phone Number",
+        "confidence": 83.4,
+        "left": 51,
+        "top": 464,
+        "width": 397,
+        "height": 16,
+        "word_count": 5
+      },
+      {
+        "key": [
+          18,
+          1,
+          1
+        ],
+        "text": "Make / Brand Model",
+        "confidence": 93.5,
+        "left": 626,
+        "top": 464,
+        "width": 320,
+        "height": 16,
+        "word_count": 4
+      },
+      {
+        "key": [
+          4,
+          1,
+          2
+        ],
+        "text": "မှတ်ပုံတင် / 1D ဖုန်းနံပါတ်",
+        "confidence": 91.5,
+        "left": 51,
+        "top": 482,
+        "width": 334,
+        "height": 23,
+        "word_count": 4
+      },
+      {
+        "key": [
+          18,
+          1,
+          2
+        ],
+        "text": "အမျိုးအစား / ကုန်အမှတ်တံဆိပ် မော်ဒယ်",
+        "confidence": 90.5,
+        "left": 626,
+        "top": 482,
+        "width": 322,
+        "height": 23,
+        "word_count": 4
+      },
+      {
+        "key": [
+          5,
+          1,
+          1
+        ],
+        "text": "Email",
+        "confidence": 81.0,
+        "left": 51,
+        "top": 573,
+        "width": 45,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          18,
+          2,
+          1
+        ],
+        "text": "Year Colour",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 574,
+        "width": 325,
+        "height": 13,
+        "word_count": 2
+      },
+      {
+        "key": [
+          18,
+          3,
+          1
+        ],
+        "text": "ခုနှစ် အရောင်",
+        "confidence": 94.5,
+        "left": 622,
+        "top": 586,
+        "width": 326,
+        "height": 31,
+        "word_count": 2
+      },
+      {
+        "key": [
+          5,
+          1,
+          2
+        ],
+        "text": "အီးမေးလ်",
+        "confidence": 95.0,
+        "left": 51,
+        "top": 597,
+        "width": 65,
+        "height": 9,
+        "word_count": 1
+      },
+      {
+        "key": [
+          18,
+          3,
+          2
+        ],
+        "text": "Engine Chassis No",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 680,
+        "width": 364,
+        "height": 31,
+        "word_count": 3
+      },
+      {
+        "key": [
+          6,
+          1,
+          1
+        ],
+        "text": "Address",
+        "confidence": 96.0,
+        "left": 50,
+        "top": 685,
+        "width": 72,
+        "height": 13,
+        "word_count": 1
+      },
+      {
+        "key": [
+          6,
+          1,
+          2
+        ],
+        "text": "လိပ်စာ",
+        "confidence": 95.0,
+        "left": 51,
+        "top": 701,
+        "width": 45,
+        "height": 16,
+        "word_count": 1
+      },
+      {
+        "key": [
+          18,
+          3,
+          3
+        ],
+        "text": "အင်ဂျင်နံပါတ် ချက်စီနံပါတ်",
+        "confidence": 90.0,
+        "left": 626,
+        "top": 701,
+        "width": 352,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          18,
+          3,
+          4
+        ],
+        "text": "Odometer Vehicle Use",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 790,
+        "width": 369,
+        "height": 31,
+        "word_count": 3
+      },
+      {
+        "key": [
+          18,
+          3,
+          5
+        ],
+        "text": "ခရီးမီတာ ယာဉ်အသုံးပြုမှု",
+        "confidence": 91.5,
+        "left": 626,
+        "top": 807,
+        "width": 372,
+        "height": 31,
+        "word_count": 2
+      },
+      {
+        "key": [
+          7,
+          1,
+          1
+        ],
+        "text": "Policy Number Insurance Type",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 814,
+        "width": 401,
+        "height": 31,
+        "word_count": 4
+      },
+      {
+        "key": [
+          7,
+          1,
+          2
+        ],
+        "text": "ပေါ်လစီနံပါတ် အာမခံအမျိုးအစား",
+        "confidence": 89.5,
+        "left": 51,
+        "top": 835,
+        "width": 394,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          7,
+          1,
+          3
+        ],
+        "text": "o DRIVER DETAILS",
+        "confidence": 91.3333,
+        "left": 102,
+        "top": 960,
+        "width": 186,
+        "height": 16,
+        "word_count": 3
+      },
+      {
+        "key": [
+          19,
+          1,
+          1
+        ],
+        "text": "DA ACCIDENT",
+        "confidence": 92.5,
+        "left": 636,
+        "top": 960,
+        "width": 170,
+        "height": 25,
+        "word_count": 2
+      },
+      {
+        "key": [
+          7,
+          1,
+          4
+        ],
+        "text": "2",
+        "confidence": 51.0,
+        "left": 99,
+        "top": 978,
+        "width": 15,
+        "height": 7,
+        "word_count": 1
+      },
+      {
+        "key": [
+          8,
+          1,
+          1
+        ],
+        "text": "Driver Name",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 1024,
+        "width": 107,
+        "height": 31,
+        "word_count": 2
+      },
+      {
+        "key": [
+          21,
+          1,
+          1
+        ],
+        "text": "Accident Date",
+        "confidence": 96.0,
+        "left": 625,
+        "top": 1028,
+        "width": 122,
+        "height": 14,
+        "word_count": 2
+      },
+      {
+        "key": [
+          22,
+          1,
+          1
+        ],
+        "text": "Accident Time",
+        "confidence": 96.0,
+        "left": 893,
+        "top": 1028,
+        "width": 125,
+        "height": 14,
+        "word_count": 2
+      },
+      {
+        "key": [
+          8,
+          1,
+          2
+        ],
+        "text": "ယာဉ်မောင်းအမည်",
+        "confidence": 88.0,
+        "left": 51,
+        "top": 1045,
+        "width": 124,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          22,
+          1,
+          2
+        ],
+        "text": "မတော်တဆဖြစ်သည့်အချိန်",
+        "confidence": 58.0,
+        "left": 894,
+        "top": 1045,
+        "width": 183,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          11,
+          1,
+          1
+        ],
+        "text": "Age Driving License No",
+        "confidence": 95.75,
+        "left": 50,
+        "top": 1136,
+        "width": 431,
+        "height": 18,
+        "word_count": 4
+      },
+      {
+        "key": [
+          23,
+          1,
+          1
+        ],
+        "text": "Place / Location",
+        "confidence": 93.3333,
+        "left": 626,
+        "top": 1136,
+        "width": 137,
+        "height": 16,
+        "word_count": 3
+      },
+      {
+        "key": [
+          11,
+          1,
+          2
+        ],
+        "text": "အသက် ယာဉ်မောင်းလိုင်စင်နံပါတ်",
+        "confidence": 85.0,
+        "left": 51,
+        "top": 1151,
+        "width": 438,
+        "height": 30,
+        "word_count": 2
+      },
+      {
+        "key": [
+          24,
+          1,
+          1
+        ],
+        "text": "ဖြစ်ပွားသည့်နေရာ",
+        "confidence": 92.0,
+        "left": 626,
+        "top": 1155,
+        "width": 120,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          11,
+          1,
+          3
+        ],
+        "text": "Valid Until Relationship 1 to Insured",
+        "confidence": 94.3333,
+        "left": 50,
+        "top": 1243,
+        "width": 466,
+        "height": 31,
+        "word_count": 6
+      },
+      {
+        "key": [
+          24,
+          1,
+          2
+        ],
+        "text": "Weather Condition Road Condition",
+        "confidence": 96.0,
+        "left": 625,
+        "top": 1247,
+        "width": 400,
+        "height": 14,
+        "word_count": 4
+      },
+      {
+        "key": [
+          12,
+          1,
+          1
+        ],
+        "text": "သက်တမ်းကုန်ဆုံးရက် အာမခံထားသူနှင့် ဆက်နွယ်မှု",
+        "confidence": 91.3333,
+        "left": 47,
+        "top": 1252,
+        "width": 465,
+        "height": 40,
+        "word_count": 3
+      },
+      {
+        "key": [
+          24,
+          1,
+          3
+        ],
+        "text": "ရာသီဥတုအခြေအနေ",
+        "confidence": 83.0,
+        "left": 626,
+        "top": 1260,
+        "width": 141,
+        "height": 31,
+        "word_count": 1
+      },
+      {
+        "key": [
+          25,
+          1,
+          1
+        ],
+        "text": "Purpose of Use",
+        "confidence": 96.0,
+        "left": 626,
+        "top": 1357,
+        "width": 132,
+        "height": 23,
+        "word_count": 3
+      },
+      {
+        "key": [
+          13,
+          1,
+          1
+        ],
+        "text": "Contact Number",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 1358,
+        "width": 142,
+        "height": 13,
+        "word_count": 2
+      },
+      {
+        "key": [
+          13,
+          1,
+          2
+        ],
+        "text": "ဆက်သွယ်ရန်နံပါတ်",
+        "confidence": 87.0,
+        "left": 51,
+        "top": 1374,
+        "width": 133,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          25,
+          1,
+          2
+        ],
+        "text": "အသုံးပြုရသည့်ရည်ရွယ်ချက်",
+        "confidence": 90.0,
+        "left": 626,
+        "top": 1374,
+        "width": 195,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          26,
+          1,
+          1
+        ],
+        "text": "Description | of Accident",
+        "confidence": 92.0,
+        "left": 626,
+        "top": 1464,
+        "width": 204,
+        "height": 31,
+        "word_count": 4
+      }
+    ]
+  },
+  {
+    "image": "Vehicle Damage Claim Form - Page(2).png",
+    "width": 1190,
+    "height": 1684,
+    "languages": "eng+mya",
+    "psm": 3,
+    "min_confidence": 50.0,
+    "words": [
+      {
+        "text": "Future",
+        "confidence": 95.0,
+        "left": 106,
+        "top": 19,
+        "width": 64,
+        "height": 15,
+        "block_num": 2,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Motor",
+        "confidence": 95.0,
+        "left": 177,
+        "top": 19,
+        "width": 60,
+        "height": 15,
+        "block_num": 2,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Insurance",
+        "confidence": 95.0,
+        "left": 243,
+        "top": 19,
+        "width": 100,
+        "height": 15,
+        "block_num": 2,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "onti",
+        "confidence": 92.0,
+        "left": 322,
+        "top": 50,
+        "width": 20,
+        "height": 8,
+        "block_num": 3,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Damaged",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 186,
+        "width": 81,
+        "height": 17,
+        "block_num": 5,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Parts",
+        "confidence": 96.0,
+        "left": 139,
+        "top": 186,
+        "width": 43,
+        "height": 13,
+        "block_num": 5,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ပျက်စီးသည့်",
+        "confidence": 92.0,
+        "left": 51,
+        "top": 202,
+        "width": 83,
+        "height": 23,
+        "block_num": 6,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "အစိတ်အပိုင်းများ",
+        "confidence": 85.0,
+        "left": 140,
+        "top": 202,
+        "width": 110,
+        "height": 23,
+        "block_num": 6,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Estimated",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 294,
+        "width": 85,
+        "height": 14,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Repair",
+        "confidence": 96.0,
+        "left": 142,
+        "top": 294,
+        "width": 55,
+        "height": 18,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Cost",
+        "confidence": 96.0,
+        "left": 202,
+        "top": 295,
+        "width": 40,
+        "height": 13,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "ခန့်မှန်းပြုပြင်ကုန်ကျစရိတ်",
+        "confidence": 82.0,
+        "left": 51,
+        "top": 313,
+        "width": 176,
+        "height": 23,
+        "block_num": 8,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Vehicle",
+        "confidence": 93.0,
+        "left": 50,
+        "top": 404,
+        "width": 64,
+        "height": 14,
+        "block_num": 9,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Drivable?",
+        "confidence": 92.0,
+        "left": 120,
+        "top": 404,
+        "width": 80,
+        "height": 14,
+        "block_num": 9,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ယာဉ်မောင်းနိုင်ပါသလား?",
+        "confidence": 50.0,
+        "left": 51,
+        "top": 422,
+        "width": 170,
+        "height": 23,
+        "block_num": 9,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "O",
+        "confidence": 91.0,
+        "left": 51,
+        "top": 457,
+        "width": 20,
+        "height": 22,
+        "block_num": 10,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": ".",
+        "confidence": 54.0,
+        "left": 234,
+        "top": 473,
+        "width": 5,
+        "height": 6,
+        "block_num": 10,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "ဟုတ်ကဲ့",
+        "confidence": 96.0,
+        "left": 83,
+        "top": 480,
+        "width": 52,
+        "height": 16,
+        "block_num": 10,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "မဟုတ်ပါ",
+        "confidence": 96.0,
+        "left": 197,
+        "top": 480,
+        "width": 56,
+        "height": 16,
+        "block_num": 11,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "@)",
+        "confidence": 75.0,
+        "left": 61,
+        "top": 554,
+        "width": 10,
+        "height": 13,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "၀",
+        "confidence": 79.0,
+        "left": 99,
+        "top": 553,
+        "width": 15,
+        "height": 9,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "THIRD-PARTY",
+        "confidence": 93.0,
+        "left": 133,
+        "top": 546,
+        "width": 131,
+        "height": 13,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "/",
+        "confidence": 61.0,
+        "left": 272,
+        "top": 546,
+        "width": 6,
+        "height": 15,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "WITNESS",
+        "confidence": 96.0,
+        "left": 286,
+        "top": 546,
+        "width": 87,
+        "height": 13,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 5
+      },
+      {
+        "text": "DETAILS",
+        "confidence": 96.0,
+        "left": 383,
+        "top": 546,
+        "width": 77,
+        "height": 13,
+        "block_num": 12,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 6
+      },
+      {
+        "text": "Nature",
+        "confidence": 96.0,
+        "left": 607,
+        "top": 186,
+        "width": 57,
+        "height": 13,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "of",
+        "confidence": 96.0,
+        "left": 669,
+        "top": 185,
+        "width": 18,
+        "height": 14,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Damage",
+        "confidence": 96.0,
+        "left": 692,
+        "top": 186,
+        "width": 70,
+        "height": 17,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "ပျက်စီးမှုပုံစံ",
+        "confidence": 91.0,
+        "left": 606,
+        "top": 202,
+        "width": 80,
+        "height": 23,
+        "block_num": 13,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Garage",
+        "confidence": 93.0,
+        "left": 606,
+        "top": 295,
+        "width": 62,
+        "height": 17,
+        "block_num": 14,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 93.0,
+        "left": 673,
+        "top": 294,
+        "width": 7,
+        "height": 16,
+        "block_num": 14,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Workshop",
+        "confidence": 96.0,
+        "left": 685,
+        "top": 295,
+        "width": 88,
+        "height": 17,
+        "block_num": 14,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Name",
+        "confidence": 96.0,
+        "left": 779,
+        "top": 295,
+        "width": 49,
+        "height": 13,
+        "block_num": 14,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "ပြုပြင်ရေးဆိုင်အမည်",
+        "confidence": 74.0,
+        "left": 607,
+        "top": 313,
+        "width": 142,
+        "height": 23,
+        "block_num": 14,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Towing",
+        "confidence": 96.0,
+        "left": 606,
+        "top": 404,
+        "width": 62,
+        "height": 18,
+        "block_num": 15,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Required?",
+        "confidence": 96.0,
+        "left": 674,
+        "top": 404,
+        "width": 86,
+        "height": 18,
+        "block_num": 15,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ဆွဲယာဉ်လိုအပ်ပါသလား?",
+        "confidence": 88.0,
+        "left": 606,
+        "top": 422,
+        "width": 168,
+        "height": 23,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "စြ",
+        "confidence": 50.0,
+        "left": 606,
+        "top": 457,
+        "width": 64,
+        "height": 22,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Ono.",
+        "confidence": 56.0,
+        "left": 719,
+        "top": 457,
+        "width": 76,
+        "height": 22,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "ဟုတ်ကဲ့",
+        "confidence": 95.0,
+        "left": 638,
+        "top": 480,
+        "width": 52,
+        "height": 16,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 1
+      },
+      {
+        "text": "မဟုတ်ပါ",
+        "confidence": 93.0,
+        "left": 752,
+        "top": 480,
+        "width": 56,
+        "height": 16,
+        "block_num": 17,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 3
+      },
+      {
+        "text": "Third",
+        "confidence": 96.0,
+        "left": 50,
+        "top": 614,
+        "width": 45,
+        "height": 14,
+        "block_num": 19,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Party",
+        "confidence": 96.0,
+        "left": 101,
+        "top": 615,
+        "width": 46,
+        "height": 22,
+        "block_num": 19,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Name",
+        "confidence": 94.0,
+        "left": 152,
+        "top": 615,
+        "width": 50,
+        "height": 13,
+        "block_num": 19,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "တတိယပုဂ္ဂိုလ်အမည်",
+        "confidence": 75.0,
+        "left": 51,
+        "top": 631,
+        "width": 141,
+        "height": 24,
+        "block_num": 19,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Third",
+        "confidence": 95.0,
+        "left": 50,
+        "top": 723,
+        "width": 45,
+        "height": 14,
+        "block_num": 20,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Party",
+        "confidence": 95.0,
+        "left": 101,
+        "top": 724,
+        "width": 46,
+        "height": 22,
+        "block_num": 20,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Vehicle",
+        "confidence": 96.0,
+        "left": 152,
+        "top": 723,
+        "width": 63,
+        "height": 14,
+        "block_num": 20,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "No",
+        "confidence": 96.0,
+        "left": 221,
+        "top": 724,
+        "width": 23,
+        "height": 13,
+        "block_num": 20,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "တတိယပုဂ္ဂိုလ်",
+        "confidence": 56.0,
+        "left": 51,
+        "top": 740,
+        "width": 96,
+        "height": 23,
+        "block_num": 20,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "ယာဉ်နံပါတ်",
+        "confidence": 92.0,
+        "left": 153,
+        "top": 740,
+        "width": 76,
+        "height": 23,
+        "block_num": 20,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Insurance",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 834,
+        "width": 85,
+        "height": 13,
+        "block_num": 21,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Company",
+        "confidence": 96.0,
+        "left": 149,
+        "top": 834,
+        "width": 75,
+        "height": 22,
+        "block_num": 21,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "အာမခံကုမ္ပဏီ",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 853,
+        "width": 93,
+        "height": 21,
+        "block_num": 21,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Witness",
+        "confidence": 96.0,
+        "left": 50,
+        "top": 944,
+        "width": 70,
+        "height": 23,
+        "block_num": 22,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Name",
+        "confidence": 96.0,
+        "left": 127,
+        "top": 945,
+        "width": 49,
+        "height": 22,
+        "block_num": 22,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "သက်သေအမည်",
+        "confidence": 53.0,
+        "left": 51,
+        "top": 968,
+        "width": 108,
+        "height": 16,
+        "block_num": 22,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "CLARATION",
+        "confidence": 92.0,
+        "left": 159,
+        "top": 1183,
+        "width": 109,
+        "height": 13,
+        "block_num": 23,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Contact",
+        "confidence": 96.0,
+        "left": 319,
+        "top": 724,
+        "width": 68,
+        "height": 13,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Number",
+        "confidence": 96.0,
+        "left": 392,
+        "top": 724,
+        "width": 69,
+        "height": 13,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ဆက်သွယ်ရန်နံပါတ်",
+        "confidence": 86.0,
+        "left": 319,
+        "top": 740,
+        "width": 133,
+        "height": 23,
+        "block_num": 24,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Witness",
+        "confidence": 96.0,
+        "left": 318,
+        "top": 944,
+        "width": 70,
+        "height": 14,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Contact",
+        "confidence": 96.0,
+        "left": 394,
+        "top": 945,
+        "width": 68,
+        "height": 13,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "သက်သေ",
+        "confidence": 72.0,
+        "left": 319,
+        "top": 961,
+        "width": 62,
+        "height": 16,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "ဆက်သွယ်ရန်နံပါတ်",
+        "confidence": 92.0,
+        "left": 387,
+        "top": 961,
+        "width": 133,
+        "height": 23,
+        "block_num": 25,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Was",
+        "confidence": 96.0,
+        "left": 625,
+        "top": 615,
+        "width": 37,
+        "height": 13,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "report",
+        "confidence": 96.0,
+        "left": 668,
+        "top": 616,
+        "width": 53,
+        "height": 16,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "lodged?",
+        "confidence": 95.0,
+        "left": 726,
+        "top": 615,
+        "width": 68,
+        "height": 17,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "ရဲတိုင်ကြားထားပါသလား2",
+        "confidence": 85.0,
+        "left": 629,
+        "top": 631,
+        "width": 171,
+        "height": 23,
+        "block_num": 26,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "©",
+        "confidence": 77.0,
+        "left": 739,
+        "top": 665,
+        "width": 22,
+        "height": 22,
+        "block_num": 27,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "No",
+        "confidence": 95.0,
+        "left": 772,
+        "top": 666,
+        "width": 23,
+        "height": 13,
+        "block_num": 27,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "မဟုတ်ပါ",
+        "confidence": 96.0,
+        "left": 772,
+        "top": 682,
+        "width": 56,
+        "height": 23,
+        "block_num": 27,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Police",
+        "confidence": 97.0,
+        "left": 626,
+        "top": 721,
+        "width": 51,
+        "height": 14,
+        "block_num": 28,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Station",
+        "confidence": 96.0,
+        "left": 683,
+        "top": 721,
+        "width": 60,
+        "height": 14,
+        "block_num": 28,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ရဲစခန်း",
+        "confidence": 93.0,
+        "left": 626,
+        "top": 740,
+        "width": 45,
+        "height": 23,
+        "block_num": 28,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "Report",
+        "confidence": 92.0,
+        "left": 894,
+        "top": 722,
+        "width": 57,
+        "height": 17,
+        "block_num": 29,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "/",
+        "confidence": 92.0,
+        "left": 956,
+        "top": 721,
+        "width": 6,
+        "height": 16,
+        "block_num": 29,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "FIR",
+        "confidence": 60.0,
+        "left": 968,
+        "top": 722,
+        "width": 26,
+        "height": 13,
+        "block_num": 29,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "No",
+        "confidence": 60.0,
+        "left": 1000,
+        "top": 722,
+        "width": 23,
+        "height": 13,
+        "block_num": 29,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "အမှုနံပါတ်",
+        "confidence": 86.0,
+        "left": 894,
+        "top": 740,
+        "width": 68,
+        "height": 23,
+        "block_num": 29,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "ENTS",
+        "confidence": 96.0,
+        "left": 782,
+        "top": 865,
+        "width": 48,
+        "height": 13,
+        "block_num": 30,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "ATTACHE",
+        "confidence": 96.0,
+        "left": 839,
+        "top": 865,
+        "width": 87,
+        "height": 13,
+        "block_num": 30,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Policy",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 931,
+        "width": 51,
+        "height": 21,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Copy",
+        "confidence": 96.0,
+        "left": 714,
+        "top": 932,
+        "width": 45,
+        "height": 20,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Registration",
+        "confidence": 95.0,
+        "left": 926,
+        "top": 931,
+        "width": 101,
+        "height": 21,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Card",
+        "confidence": 96.0,
+        "left": 1034,
+        "top": 932,
+        "width": 39,
+        "height": 13,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "မှတ်ပုံတင်ကတ်",
+        "confidence": 88.0,
+        "left": 926,
+        "top": 949,
+        "width": 102,
+        "height": 20,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Driving",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 985,
+        "width": 59,
+        "height": 18,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 1
+      },
+      {
+        "text": "License",
+        "confidence": 96.0,
+        "left": 725,
+        "top": 985,
+        "width": 64,
+        "height": 14,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 2
+      },
+      {
+        "text": "Photos",
+        "confidence": 96.0,
+        "left": 926,
+        "top": 986,
+        "width": 58,
+        "height": 13,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 3,
+        "word_num": 3
+      },
+      {
+        "text": "ယာဉ်မောင်းလိုင်စင်",
+        "confidence": 92.0,
+        "left": 654,
+        "top": 997,
+        "width": 132,
+        "height": 31,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 4,
+        "word_num": 1
+      },
+      {
+        "text": "ဓာတ်ပုံများ",
+        "confidence": 94.0,
+        "left": 926,
+        "top": 1001,
+        "width": 73,
+        "height": 23,
+        "block_num": 32,
+        "par_num": 1,
+        "line_num": 4,
+        "word_num": 2
+      },
+      {
+        "text": "Repair",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 1040,
+        "width": 54,
+        "height": 14,
+        "block_num": 32,
+        "par_num": 2,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Estimate",
+        "confidence": 96.0,
+        "left": 718,
+        "top": 1040,
+        "width": 72,
+        "height": 14,
+        "block_num": 32,
+        "par_num": 2,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "Police",
+        "confidence": 96.0,
+        "left": 926,
+        "top": 1040,
+        "width": 59,
+        "height": 21,
+        "block_num": 32,
+        "par_num": 2,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "Report",
+        "confidence": 96.0,
+        "left": 983,
+        "top": 1041,
+        "width": 56,
+        "height": 17,
+        "block_num": 32,
+        "par_num": 2,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "ရဲတိုင်ကြားစာ",
+        "confidence": 70.0,
+        "left": 926,
+        "top": 1057,
+        "width": 90,
+        "height": 23,
+        "block_num": 32,
+        "par_num": 2,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Other",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 1095,
+        "width": 47,
+        "height": 13,
+        "block_num": 34,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "|",
+        "confidence": 75.0,
+        "left": 77,
+        "top": 1277,
+        "width": 2,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "hereby",
+        "confidence": 87.0,
+        "left": 86,
+        "top": 1277,
+        "width": 54,
+        "height": 16,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "declare",
+        "confidence": 96.0,
+        "left": 146,
+        "top": 1277,
+        "width": 58,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "that",
+        "confidence": 96.0,
+        "left": 210,
+        "top": 1277,
+        "width": 30,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "the",
+        "confidence": 96.0,
+        "left": 245,
+        "top": 1277,
+        "width": 25,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 5
+      },
+      {
+        "text": "above",
+        "confidence": 96.0,
+        "left": 276,
+        "top": 1277,
+        "width": 48,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 6
+      },
+      {
+        "text": "information",
+        "confidence": 96.0,
+        "left": 330,
+        "top": 1276,
+        "width": 89,
+        "height": 13,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 7
+      },
+      {
+        "text": "is",
+        "confidence": 96.0,
+        "left": 426,
+        "top": 1276,
+        "width": 12,
+        "height": 13,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 8
+      },
+      {
+        "text": "true",
+        "confidence": 95.0,
+        "left": 443,
+        "top": 1278,
+        "width": 31,
+        "height": 11,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 9
+      },
+      {
+        "text": "and",
+        "confidence": 95.0,
+        "left": 480,
+        "top": 1277,
+        "width": 29,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 10
+      },
+      {
+        "text": "complete",
+        "confidence": 96.0,
+        "left": 515,
+        "top": 1277,
+        "width": 73,
+        "height": 15,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 11
+      },
+      {
+        "text": "to",
+        "confidence": 96.0,
+        "left": 594,
+        "top": 1278,
+        "width": 15,
+        "height": 11,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 12
+      },
+      {
+        "text": "the",
+        "confidence": 97.0,
+        "left": 614,
+        "top": 1277,
+        "width": 25,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 13
+      },
+      {
+        "text": "best",
+        "confidence": 96.0,
+        "left": 646,
+        "top": 1277,
+        "width": 33,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 14
+      },
+      {
+        "text": "of",
+        "confidence": 95.0,
+        "left": 685,
+        "top": 1276,
+        "width": 15,
+        "height": 13,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 15
+      },
+      {
+        "text": "my",
+        "confidence": 95.0,
+        "left": 706,
+        "top": 1280,
+        "width": 23,
+        "height": 13,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 16
+      },
+      {
+        "text": "knowledge",
+        "confidence": 96.0,
+        "left": 735,
+        "top": 1277,
+        "width": 87,
+        "height": 16,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 17
+      },
+      {
+        "text": "and",
+        "confidence": 96.0,
+        "left": 828,
+        "top": 1277,
+        "width": 28,
+        "height": 12,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 18
+      },
+      {
+        "text": "belief.",
+        "confidence": 96.0,
+        "left": 863,
+        "top": 1276,
+        "width": 46,
+        "height": 13,
+        "block_num": 36,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 19
+      },
+      {
+        "text": "ကျွန်ုပ်အထက်တွင်ဖော်ပြထားသောအချက်အလက်များသည်",
+        "confidence": 81.0,
+        "left": 76,
+        "top": 1306,
+        "width": 399,
+        "height": 24,
+        "block_num": 37,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "မှန်ကန်ပြီးပြည့်စုံကြောင်း",
+        "confidence": 77.0,
+        "left": 702,
+        "top": 1306,
+        "width": 163,
+        "height": 23,
+        "block_num": 37,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 3
+      },
+      {
+        "text": "ဧ",
+        "confidence": 52.0,
+        "left": 871,
+        "top": 1313,
+        "width": 9,
+        "height": 9,
+        "block_num": 37,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 4
+      },
+      {
+        "text": "Insured",
+        "confidence": 96.0,
+        "left": 55,
+        "top": 1383,
+        "width": 64,
+        "height": 13,
+        "block_num": 38,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Signature",
+        "confidence": 96.0,
+        "left": 125,
+        "top": 1382,
+        "width": 82,
+        "height": 18,
+        "block_num": 38,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "အာမခံထားသူ",
+        "confidence": 96.0,
+        "left": 55,
+        "top": 1404,
+        "width": 93,
+        "height": 20,
+        "block_num": 38,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "လက်မှတ်",
+        "confidence": 96.0,
+        "left": 154,
+        "top": 1401,
+        "width": 63,
+        "height": 23,
+        "block_num": 38,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Driver",
+        "confidence": 97.0,
+        "left": 432,
+        "top": 1382,
+        "width": 52,
+        "height": 14,
+        "block_num": 39,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      },
+      {
+        "text": "Signature",
+        "confidence": 96.0,
+        "left": 489,
+        "top": 1382,
+        "width": 83,
+        "height": 18,
+        "block_num": 39,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 2
+      },
+      {
+        "text": "ယာဉ်မောင်း",
+        "confidence": 95.0,
+        "left": 432,
+        "top": 1401,
+        "width": 78,
+        "height": 23,
+        "block_num": 39,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 1
+      },
+      {
+        "text": "လက်မှတ်",
+        "confidence": 96.0,
+        "left": 516,
+        "top": 1401,
+        "width": 63,
+        "height": 23,
+        "block_num": 39,
+        "par_num": 1,
+        "line_num": 2,
+        "word_num": 2
+      },
+      {
+        "text": "Date",
+        "confidence": 96.0,
+        "left": 809,
+        "top": 1383,
+        "width": 38,
+        "height": 13,
+        "block_num": 46,
+        "par_num": 1,
+        "line_num": 1,
+        "word_num": 1
+      }
+    ],
+    "lines": [
+      {
+        "key": [
+          2,
+          1,
+          1
+        ],
+        "text": "Future Motor Insurance",
+        "confidence": 95.0,
+        "left": 106,
+        "top": 19,
+        "width": 237,
+        "height": 15,
+        "word_count": 3
+      },
+      {
+        "key": [
+          3,
+          1,
+          1
+        ],
+        "text": "onti",
+        "confidence": 92.0,
+        "left": 322,
+        "top": 50,
+        "width": 20,
+        "height": 8,
+        "word_count": 1
+      },
+      {
+        "key": [
+          13,
+          1,
+          1
+        ],
+        "text": "Nature of Damage",
+        "confidence": 96.0,
+        "left": 607,
+        "top": 185,
+        "width": 155,
+        "height": 18,
+        "word_count": 3
+      },
+      {
+        "key": [
+          5,
+          1,
+          1
+        ],
+        "text": "Damaged Parts",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 186,
+        "width": 131,
+        "height": 17,
+        "word_count": 2
+      },
+      {
+        "key": [
+          6,
+          1,
+          1
+        ],
+        "text": "ပျက်စီးသည့် အစိတ်အပိုင်းများ",
+        "confidence": 88.5,
+        "left": 51,
+        "top": 202,
+        "width": 199,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          13,
+          1,
+          2
+        ],
+        "text": "ပျက်စီးမှုပုံစံ",
+        "confidence": 91.0,
+        "left": 606,
+        "top": 202,
+        "width": 80,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          8,
+          1,
+          1
+        ],
+        "text": "Estimated Repair Cost",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 294,
+        "width": 191,
+        "height": 18,
+        "word_count": 3
+      },
+      {
+        "key": [
+          14,
+          1,
+          1
+        ],
+        "text": "Garage / Workshop Name",
+        "confidence": 94.5,
+        "left": 606,
+        "top": 294,
+        "width": 222,
+        "height": 18,
+        "word_count": 4
+      },
+      {
+        "key": [
+          8,
+          1,
+          2
+        ],
+        "text": "ခန့်မှန်းပြုပြင်ကုန်ကျစရိတ်",
+        "confidence": 82.0,
+        "left": 51,
+        "top": 313,
+        "width": 176,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          14,
+          1,
+          2
+        ],
+        "text": "ပြုပြင်ရေးဆိုင်အမည်",
+        "confidence": 74.0,
+        "left": 607,
+        "top": 313,
+        "width": 142,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          9,
+          1,
+          1
+        ],
+        "text": "Vehicle Drivable?",
+        "confidence": 92.5,
+        "left": 50,
+        "top": 404,
+        "width": 150,
+        "height": 14,
+        "word_count": 2
+      },
+      {
+        "key": [
+          15,
+          1,
+          1
+        ],
+        "text": "Towing Required?",
+        "confidence": 96.0,
+        "left": 606,
+        "top": 404,
+        "width": 154,
+        "height": 18,
+        "word_count": 2
+      },
+      {
+        "key": [
+          9,
+          1,
+          2
+        ],
+        "text": "ယာဉ်မောင်းနိုင်ပါသလား?",
+        "confidence": 50.0,
+        "left": 51,
+        "top": 422,
+        "width": 170,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          17,
+          1,
+          1
+        ],
+        "text": "ဆွဲယာဉ်လိုအပ်ပါသလား?",
+        "confidence": 88.0,
+        "left": 606,
+        "top": 422,
+        "width": 168,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          10,
+          1,
+          1
+        ],
+        "text": "O .",
+        "confidence": 72.5,
+        "left": 51,
+        "top": 457,
+        "width": 188,
+        "height": 22,
+        "word_count": 2
+      },
+      {
+        "key": [
+          17,
+          1,
+          2
+        ],
+        "text": "စြ Ono.",
+        "confidence": 53.0,
+        "left": 606,
+        "top": 457,
+        "width": 189,
+        "height": 22,
+        "word_count": 2
+      },
+      {
+        "key": [
+          10,
+          1,
+          2
+        ],
+        "text": "ဟုတ်ကဲ့",
+        "confidence": 96.0,
+        "left": 83,
+        "top": 480,
+        "width": 52,
+        "height": 16,
+        "word_count": 1
+      },
+      {
+        "key": [
+          11,
+          1,
+          1
+        ],
+        "text": "မဟုတ်ပါ",
+        "confidence": 96.0,
+        "left": 197,
+        "top": 480,
+        "width": 56,
+        "height": 16,
+        "word_count": 1
+      },
+      {
+        "key": [
+          17,
+          1,
+          3
+        ],
+        "text": "ဟုတ်ကဲ့ မဟုတ်ပါ",
+        "confidence": 94.0,
+        "left": 638,
+        "top": 480,
+        "width": 170,
+        "height": 16,
+        "word_count": 2
+      },
+      {
+        "key": [
+          12,
+          1,
+          1
+        ],
+        "text": "@) ၀ THIRD-PARTY / WITNESS DETAILS",
+        "confidence": 83.3333,
+        "left": 61,
+        "top": 546,
+        "width": 399,
+        "height": 21,
+        "word_count": 6
+      },
+      {
+        "key": [
+          19,
+          1,
+          1
+        ],
+        "text": "Third Party Name",
+        "confidence": 95.3333,
+        "left": 50,
+        "top": 614,
+        "width": 152,
+        "height": 23,
+        "word_count": 3
+      },
+      {
+        "key": [
+          26,
+          1,
+          1
+        ],
+        "text": "Was report lodged?",
+        "confidence": 95.6667,
+        "left": 625,
+        "top": 615,
+        "width": 169,
+        "height": 17,
+        "word_count": 3
+      },
+      {
+        "key": [
+          19,
+          1,
+          2
+        ],
+        "text": "တတိယပုဂ္ဂိုလ်အမည်",
+        "confidence": 75.0,
+        "left": 51,
+        "top": 631,
+        "width": 141,
+        "height": 24,
+        "word_count": 1
+      },
+      {
+        "key": [
+          26,
+          1,
+          2
+        ],
+        "text": "ရဲတိုင်ကြားထားပါသလား2",
+        "confidence": 85.0,
+        "left": 629,
+        "top": 631,
+        "width": 171,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          27,
+          1,
+          1
+        ],
+        "text": "© No",
+        "confidence": 86.0,
+        "left": 739,
+        "top": 665,
+        "width": 56,
+        "height": 22,
+        "word_count": 2
+      },
+      {
+        "key": [
+          27,
+          1,
+          2
+        ],
+        "text": "မဟုတ်ပါ",
+        "confidence": 96.0,
+        "left": 772,
+        "top": 682,
+        "width": 56,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          28,
+          1,
+          1
+        ],
+        "text": "Police Station",
+        "confidence": 96.5,
+        "left": 626,
+        "top": 721,
+        "width": 117,
+        "height": 14,
+        "word_count": 2
+      },
+      {
+        "key": [
+          29,
+          1,
+          1
+        ],
+        "text": "Report / FIR No",
+        "confidence": 76.0,
+        "left": 894,
+        "top": 721,
+        "width": 129,
+        "height": 18,
+        "word_count": 4
+      },
+      {
+        "key": [
+          20,
+          1,
+          1
+        ],
+        "text": "Third Party Vehicle No",
+        "confidence": 95.5,
+        "left": 50,
+        "top": 723,
+        "width": 194,
+        "height": 23,
+        "word_count": 4
+      },
+      {
+        "key": [
+          24,
+          1,
+          1
+        ],
+        "text": "Contact Number",
+        "confidence": 96.0,
+        "left": 319,
+        "top": 724,
+        "width": 142,
+        "height": 13,
+        "word_count": 2
+      },
+      {
+        "key": [
+          20,
+          1,
+          2
+        ],
+        "text": "တတိယပုဂ္ဂိုလ် ယာဉ်နံပါတ်",
+        "confidence": 74.0,
+        "left": 51,
+        "top": 740,
+        "width": 178,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          24,
+          1,
+          2
+        ],
+        "text": "ဆက်သွယ်ရန်နံပါတ်",
+        "confidence": 86.0,
+        "left": 319,
+        "top": 740,
+        "width": 133,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          28,
+          1,
+          2
+        ],
+        "text": "ရဲစခန်း",
+        "confidence": 93.0,
+        "left": 626,
+        "top": 740,
+        "width": 45,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          29,
+          1,
+          2
+        ],
+        "text": "အမှုနံပါတ်",
+        "confidence": 86.0,
+        "left": 894,
+        "top": 740,
+        "width": 68,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          21,
+          1,
+          1
+        ],
+        "text": "Insurance Company",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 834,
+        "width": 173,
+        "height": 22,
+        "word_count": 2
+      },
+      {
+        "key": [
+          21,
+          1,
+          2
+        ],
+        "text": "အာမခံကုမ္ပဏီ",
+        "confidence": 96.0,
+        "left": 51,
+        "top": 853,
+        "width": 93,
+        "height": 21,
+        "word_count": 1
+      },
+      {
+        "key": [
+          30,
+          1,
+          1
+        ],
+        "text": "ENTS ATTACHE",
+        "confidence": 96.0,
+        "left": 782,
+        "top": 865,
+        "width": 144,
+        "height": 13,
+        "word_count": 2
+      },
+      {
+        "key": [
+          32,
+          1,
+          1
+        ],
+        "text": "Policy Copy Registration Card",
+        "confidence": 95.75,
+        "left": 658,
+        "top": 931,
+        "width": 415,
+        "height": 21,
+        "word_count": 4
+      },
+      {
+        "key": [
+          22,
+          1,
+          1
+        ],
+        "text": "Witness Name",
+        "confidence": 96.0,
+        "left": 50,
+        "top": 944,
+        "width": 126,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          25,
+          1,
+          1
+        ],
+        "text": "Witness Contact",
+        "confidence": 96.0,
+        "left": 318,
+        "top": 944,
+        "width": 144,
+        "height": 14,
+        "word_count": 2
+      },
+      {
+        "key": [
+          32,
+          1,
+          2
+        ],
+        "text": "မှတ်ပုံတင်ကတ်",
+        "confidence": 88.0,
+        "left": 926,
+        "top": 949,
+        "width": 102,
+        "height": 20,
+        "word_count": 1
+      },
+      {
+        "key": [
+          25,
+          1,
+          2
+        ],
+        "text": "သက်သေ ဆက်သွယ်ရန်နံပါတ်",
+        "confidence": 82.0,
+        "left": 319,
+        "top": 961,
+        "width": 201,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          22,
+          1,
+          2
+        ],
+        "text": "သက်သေအမည်",
+        "confidence": 53.0,
+        "left": 51,
+        "top": 968,
+        "width": 108,
+        "height": 16,
+        "word_count": 1
+      },
+      {
+        "key": [
+          32,
+          1,
+          3
+        ],
+        "text": "Driving License Photos",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 985,
+        "width": 326,
+        "height": 18,
+        "word_count": 3
+      },
+      {
+        "key": [
+          32,
+          1,
+          4
+        ],
+        "text": "ယာဉ်မောင်းလိုင်စင် ဓာတ်ပုံများ",
+        "confidence": 93.0,
+        "left": 654,
+        "top": 997,
+        "width": 345,
+        "height": 31,
+        "word_count": 2
+      },
+      {
+        "key": [
+          32,
+          2,
+          1
+        ],
+        "text": "Repair Estimate Police Report",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 1040,
+        "width": 381,
+        "height": 21,
+        "word_count": 4
+      },
+      {
+        "key": [
+          32,
+          2,
+          2
+        ],
+        "text": "ရဲတိုင်ကြားစာ",
+        "confidence": 70.0,
+        "left": 926,
+        "top": 1057,
+        "width": 90,
+        "height": 23,
+        "word_count": 1
+      },
+      {
+        "key": [
+          34,
+          1,
+          1
+        ],
+        "text": "Other",
+        "confidence": 96.0,
+        "left": 658,
+        "top": 1095,
+        "width": 47,
+        "height": 13,
+        "word_count": 1
+      },
+      {
+        "key": [
+          23,
+          1,
+          1
+        ],
+        "text": "CLARATION",
+        "confidence": 92.0,
+        "left": 159,
+        "top": 1183,
+        "width": 109,
+        "height": 13,
+        "word_count": 1
+      },
+      {
+        "key": [
+          36,
+          1,
+          1
+        ],
+        "text": "| hereby declare that the above information is true and complete to the best of my knowledge and belief.",
+        "confidence": 94.2632,
+        "left": 77,
+        "top": 1276,
+        "width": 832,
+        "height": 17,
+        "word_count": 19
+      },
+      {
+        "key": [
+          37,
+          1,
+          1
+        ],
+        "text": "ကျွန်ုပ်အထက်တွင်ဖော်ပြထားသောအချက်အလက်များသည် မှန်ကန်ပြီးပြည့်စုံကြောင်း ဧ",
+        "confidence": 70.0,
+        "left": 76,
+        "top": 1306,
+        "width": 804,
+        "height": 24,
+        "word_count": 3
+      },
+      {
+        "key": [
+          38,
+          1,
+          1
+        ],
+        "text": "Insured Signature",
+        "confidence": 96.0,
+        "left": 55,
+        "top": 1382,
+        "width": 152,
+        "height": 18,
+        "word_count": 2
+      },
+      {
+        "key": [
+          39,
+          1,
+          1
+        ],
+        "text": "Driver Signature",
+        "confidence": 96.5,
+        "left": 432,
+        "top": 1382,
+        "width": 140,
+        "height": 18,
+        "word_count": 2
+      },
+      {
+        "key": [
+          46,
+          1,
+          1
+        ],
+        "text": "Date",
+        "confidence": 96.0,
+        "left": 809,
+        "top": 1383,
+        "width": 38,
+        "height": 13,
+        "word_count": 1
+      },
+      {
+        "key": [
+          38,
+          1,
+          2
+        ],
+        "text": "အာမခံထားသူ လက်မှတ်",
+        "confidence": 96.0,
+        "left": 55,
+        "top": 1401,
+        "width": 162,
+        "height": 23,
+        "word_count": 2
+      },
+      {
+        "key": [
+          39,
+          1,
+          2
+        ],
+        "text": "ယာဉ်မောင်း လက်မှတ်",
+        "confidence": 95.5,
+        "left": 432,
+        "top": 1401,
+        "width": 147,
+        "height": 23,
+        "word_count": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,4072 @@
+[
+  {
+    "data": {
+      "image": "/data/local-files/?d=data/label_studio_images/Vehicle%20Damage%20Claim%20Form%20-%20Page%281%29.png",
+      "source_filename": "Vehicle Damage Claim Form - Page(1).png",
+      "page_number": 1
+    },
+    "predictions": [
+      {
+        "model_version": "tesseract-5.5.0.20241111-eng+mya-psm3",
+        "score": 0.909552,
+        "result": [
+          {
+            "id": "ocr_p1_0001",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.932773,
+              "y": 1.900238,
+              "width": 27.647059,
+              "height": 1.247031,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0001",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 11.932773,
+              "y": 1.900238,
+              "width": 27.647059,
+              "height": 1.247031,
+              "rotation": 0,
+              "text": [
+                "Future Motor Insurance"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0002",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.932773,
+              "y": 4.453682,
+              "width": 28.823529,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.955
+          },
+          {
+            "id": "ocr_p1_0002",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 11.932773,
+              "y": 4.453682,
+              "width": 28.823529,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "VEHICLE DAMAGE CLAIM FORM"
+              ]
+            },
+            "score": 0.955
+          },
+          {
+            "id": "ocr_p1_0003",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 11.176471,
+              "y": 16.983373,
+              "width": 12.436975,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0003",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 11.176471,
+              "y": 16.983373,
+              "width": 12.436975,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "POLICYHOLDER"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0004",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 59.495798,
+              "y": 16.983373,
+              "width": 14.033613,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0004",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 59.495798,
+              "y": 16.983373,
+              "width": 14.033613,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "VEHICLE DETAILS"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0005",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.521008,
+              "y": 20.783848,
+              "width": 16.97479,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.945
+          },
+          {
+            "id": "ocr_p1_0005",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.521008,
+              "y": 20.783848,
+              "width": 16.97479,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Vehicle e Registration No"
+              ]
+            },
+            "score": 0.945
+          },
+          {
+            "id": "ocr_p1_0006",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 21.08076,
+              "width": 4.117647,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0006",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 21.08076,
+              "width": 4.117647,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Name"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0007",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 22.030879,
+              "width": 3.697479,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.91
+          },
+          {
+            "id": "ocr_p1_0007",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 22.030879,
+              "width": 3.697479,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "အမည်"
+              ]
+            },
+            "score": 0.91
+          },
+          {
+            "id": "ocr_p1_0008",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 22.030879,
+              "width": 12.10084,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p1_0008",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 22.030879,
+              "width": 12.10084,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ယာဉ်မှတ်ပုံတင်နံပါတ်"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p1_0009",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 27.553444,
+              "width": 33.361345,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.834
+          },
+          {
+            "id": "ocr_p1_0009",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 27.553444,
+              "width": 33.361345,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "NRC / [၀ Phone Number"
+              ]
+            },
+            "score": 0.834
+          },
+          {
+            "id": "ocr_p1_0010",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 27.553444,
+              "width": 26.890756,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.935
+          },
+          {
+            "id": "ocr_p1_0010",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 27.553444,
+              "width": 26.890756,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "Make / Brand Model"
+              ]
+            },
+            "score": 0.935
+          },
+          {
+            "id": "ocr_p1_0011",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 28.622328,
+              "width": 28.067227,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.915
+          },
+          {
+            "id": "ocr_p1_0011",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 28.622328,
+              "width": 28.067227,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "မှတ်ပုံတင် / 1D ဖုန်းနံပါတ်"
+              ]
+            },
+            "score": 0.915
+          },
+          {
+            "id": "ocr_p1_0012",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 28.622328,
+              "width": 27.058824,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.905
+          },
+          {
+            "id": "ocr_p1_0012",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 28.622328,
+              "width": 27.058824,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "အမျိုးအစား / ကုန်အမှတ်တံဆိပ် မော်ဒယ်"
+              ]
+            },
+            "score": 0.905
+          },
+          {
+            "id": "ocr_p1_0013",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 34.026128,
+              "width": 3.781513,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.81
+          },
+          {
+            "id": "ocr_p1_0013",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 34.026128,
+              "width": 3.781513,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "Email"
+              ]
+            },
+            "score": 0.81
+          },
+          {
+            "id": "ocr_p1_0014",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 34.085511,
+              "width": 27.310924,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0014",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 34.085511,
+              "width": 27.310924,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Year Colour"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0015",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.268908,
+              "y": 34.7981,
+              "width": 27.394958,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.945
+          },
+          {
+            "id": "ocr_p1_0015",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.268908,
+              "y": 34.7981,
+              "width": 27.394958,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "ခုနှစ် အရောင်"
+              ]
+            },
+            "score": 0.945
+          },
+          {
+            "id": "ocr_p1_0016",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 35.451306,
+              "width": 5.462185,
+              "height": 0.534442,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.95
+          },
+          {
+            "id": "ocr_p1_0016",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 35.451306,
+              "width": 5.462185,
+              "height": 0.534442,
+              "rotation": 0,
+              "text": [
+                "အီးမေးလ်"
+              ]
+            },
+            "score": 0.95
+          },
+          {
+            "id": "ocr_p1_0017",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 40.380048,
+              "width": 30.588235,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0017",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 40.380048,
+              "width": 30.588235,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Engine Chassis No"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0018",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 40.67696,
+              "width": 6.05042,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0018",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 40.67696,
+              "width": 6.05042,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Address"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0019",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 41.627078,
+              "width": 3.781513,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.95
+          },
+          {
+            "id": "ocr_p1_0019",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 41.627078,
+              "width": 3.781513,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "လိပ်စာ"
+              ]
+            },
+            "score": 0.95
+          },
+          {
+            "id": "ocr_p1_0020",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 41.627078,
+              "width": 29.579832,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.9
+          },
+          {
+            "id": "ocr_p1_0020",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 41.627078,
+              "width": 29.579832,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "အင်ဂျင်နံပါတ် ချက်စီနံပါတ်"
+              ]
+            },
+            "score": 0.9
+          },
+          {
+            "id": "ocr_p1_0021",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 46.912114,
+              "width": 31.008403,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0021",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 46.912114,
+              "width": 31.008403,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Odometer Vehicle Use"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0022",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 47.921615,
+              "width": 31.260504,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.915
+          },
+          {
+            "id": "ocr_p1_0022",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 47.921615,
+              "width": 31.260504,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "ခရီးမီတာ ယာဉ်အသုံးပြုမှု"
+              ]
+            },
+            "score": 0.915
+          },
+          {
+            "id": "ocr_p1_0023",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 48.337292,
+              "width": 33.697479,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0023",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 48.337292,
+              "width": 33.697479,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Policy Number Insurance Type"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0024",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 49.584323,
+              "width": 33.109244,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.895
+          },
+          {
+            "id": "ocr_p1_0024",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 49.584323,
+              "width": 33.109244,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ပေါ်လစီနံပါတ် အာမခံအမျိုးအစား"
+              ]
+            },
+            "score": 0.895
+          },
+          {
+            "id": "ocr_p1_0025",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.571429,
+              "y": 57.007126,
+              "width": 15.630252,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.913333
+          },
+          {
+            "id": "ocr_p1_0025",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 8.571429,
+              "y": 57.007126,
+              "width": 15.630252,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "o DRIVER DETAILS"
+              ]
+            },
+            "score": 0.913333
+          },
+          {
+            "id": "ocr_p1_0026",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 53.445378,
+              "y": 57.007126,
+              "width": 14.285714,
+              "height": 1.484561,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.925
+          },
+          {
+            "id": "ocr_p1_0026",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 53.445378,
+              "y": 57.007126,
+              "width": 14.285714,
+              "height": 1.484561,
+              "rotation": 0,
+              "text": [
+                "DA ACCIDENT"
+              ]
+            },
+            "score": 0.925
+          },
+          {
+            "id": "ocr_p1_0027",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.319328,
+              "y": 58.07601,
+              "width": 1.260504,
+              "height": 0.415677,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.51
+          },
+          {
+            "id": "ocr_p1_0027",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 8.319328,
+              "y": 58.07601,
+              "width": 1.260504,
+              "height": 0.415677,
+              "rotation": 0,
+              "text": [
+                "2"
+              ]
+            },
+            "score": 0.51
+          },
+          {
+            "id": "ocr_p1_0028",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 60.807601,
+              "width": 8.991597,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0028",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 60.807601,
+              "width": 8.991597,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Driver Name"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0029",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.521008,
+              "y": 61.045131,
+              "width": 10.252101,
+              "height": 0.831354,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0029",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.521008,
+              "y": 61.045131,
+              "width": 10.252101,
+              "height": 0.831354,
+              "rotation": 0,
+              "text": [
+                "Accident Date"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0030",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 75.042017,
+              "y": 61.045131,
+              "width": 10.504202,
+              "height": 0.831354,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0030",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 75.042017,
+              "y": 61.045131,
+              "width": 10.504202,
+              "height": 0.831354,
+              "rotation": 0,
+              "text": [
+                "Accident Time"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0031",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 62.054632,
+              "width": 10.420168,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.88
+          },
+          {
+            "id": "ocr_p1_0031",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 62.054632,
+              "width": 10.420168,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ယာဉ်မောင်းအမည်"
+              ]
+            },
+            "score": 0.88
+          },
+          {
+            "id": "ocr_p1_0032",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 75.12605,
+              "y": 62.054632,
+              "width": 15.378151,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.58
+          },
+          {
+            "id": "ocr_p1_0032",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 75.12605,
+              "y": 62.054632,
+              "width": 15.378151,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "မတော်တဆဖြစ်သည့်အချိန်"
+              ]
+            },
+            "score": 0.58
+          },
+          {
+            "id": "ocr_p1_0033",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 67.458432,
+              "width": 36.218487,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.9575
+          },
+          {
+            "id": "ocr_p1_0033",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 67.458432,
+              "width": 36.218487,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Age Driving License No"
+              ]
+            },
+            "score": 0.9575
+          },
+          {
+            "id": "ocr_p1_0034",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 67.458432,
+              "width": 11.512605,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.933333
+          },
+          {
+            "id": "ocr_p1_0034",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 67.458432,
+              "width": 11.512605,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "Place / Location"
+              ]
+            },
+            "score": 0.933333
+          },
+          {
+            "id": "ocr_p1_0035",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 68.349169,
+              "width": 36.806723,
+              "height": 1.781473,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.85
+          },
+          {
+            "id": "ocr_p1_0035",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 68.349169,
+              "width": 36.806723,
+              "height": 1.781473,
+              "rotation": 0,
+              "text": [
+                "အသက် ယာဉ်မောင်းလိုင်စင်နံပါတ်"
+              ]
+            },
+            "score": 0.85
+          },
+          {
+            "id": "ocr_p1_0036",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 68.586698,
+              "width": 10.084034,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p1_0036",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 68.586698,
+              "width": 10.084034,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ဖြစ်ပွားသည့်နေရာ"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p1_0037",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 73.812352,
+              "width": 39.159664,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.943333
+          },
+          {
+            "id": "ocr_p1_0037",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 73.812352,
+              "width": 39.159664,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Valid Until Relationship 1 to Insured"
+              ]
+            },
+            "score": 0.943333
+          },
+          {
+            "id": "ocr_p1_0038",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.521008,
+              "y": 74.049881,
+              "width": 33.613445,
+              "height": 0.831354,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0038",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.521008,
+              "y": 74.049881,
+              "width": 33.613445,
+              "height": 0.831354,
+              "rotation": 0,
+              "text": [
+                "Weather Condition Road Condition"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0039",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 3.94958,
+              "y": 74.346793,
+              "width": 39.07563,
+              "height": 2.375297,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.913333
+          },
+          {
+            "id": "ocr_p1_0039",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 3.94958,
+              "y": 74.346793,
+              "width": 39.07563,
+              "height": 2.375297,
+              "rotation": 0,
+              "text": [
+                "သက်တမ်းကုန်ဆုံးရက် အာမခံထားသူနှင့် ဆက်နွယ်မှု"
+              ]
+            },
+            "score": 0.913333
+          },
+          {
+            "id": "ocr_p1_0040",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 74.821853,
+              "width": 11.848739,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.83
+          },
+          {
+            "id": "ocr_p1_0040",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 74.821853,
+              "width": 11.848739,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "ရာသီဥတုအခြေအနေ"
+              ]
+            },
+            "score": 0.83
+          },
+          {
+            "id": "ocr_p1_0041",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 80.581948,
+              "width": 11.092437,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0041",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 80.581948,
+              "width": 11.092437,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "Purpose of Use"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0042",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 80.64133,
+              "width": 11.932773,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0042",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 80.64133,
+              "width": 11.932773,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Contact Number"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p1_0043",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 81.591449,
+              "width": 11.176471,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.87
+          },
+          {
+            "id": "ocr_p1_0043",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 81.591449,
+              "width": 11.176471,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ဆက်သွယ်ရန်နံပါတ်"
+              ]
+            },
+            "score": 0.87
+          },
+          {
+            "id": "ocr_p1_0044",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 81.591449,
+              "width": 16.386555,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.9
+          },
+          {
+            "id": "ocr_p1_0044",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 81.591449,
+              "width": 16.386555,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "အသုံးပြုရသည့်ရည်ရွယ်ချက်"
+              ]
+            },
+            "score": 0.9
+          },
+          {
+            "id": "ocr_p1_0045",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 86.935867,
+              "width": 17.142857,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p1_0045",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 86.935867,
+              "width": 17.142857,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "Description | of Accident"
+              ]
+            },
+            "score": 0.92
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "data": {
+      "image": "/data/local-files/?d=data/label_studio_images/Vehicle%20Damage%20Claim%20Form%20-%20Page%282%29.png",
+      "source_filename": "Vehicle Damage Claim Form - Page(2).png",
+      "page_number": 2
+    },
+    "predictions": [
+      {
+        "model_version": "tesseract-5.5.0.20241111-eng+mya-psm3",
+        "score": 0.883633,
+        "result": [
+          {
+            "id": "ocr_p2_0001",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 8.907563,
+              "y": 1.128266,
+              "width": 19.915966,
+              "height": 0.890736,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.95
+          },
+          {
+            "id": "ocr_p2_0001",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 8.907563,
+              "y": 1.128266,
+              "width": 19.915966,
+              "height": 0.890736,
+              "rotation": 0,
+              "text": [
+                "Future Motor Insurance"
+              ]
+            },
+            "score": 0.95
+          },
+          {
+            "id": "ocr_p2_0002",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 27.058824,
+              "y": 2.969121,
+              "width": 1.680672,
+              "height": 0.475059,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p2_0002",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 27.058824,
+              "y": 2.969121,
+              "width": 1.680672,
+              "height": 0.475059,
+              "rotation": 0,
+              "text": [
+                "onti"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p2_0003",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 51.008403,
+              "y": 10.985748,
+              "width": 13.02521,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0003",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 51.008403,
+              "y": 10.985748,
+              "width": 13.02521,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Nature of Damage"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0004",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 11.045131,
+              "width": 11.008403,
+              "height": 1.009501,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0004",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 11.045131,
+              "width": 11.008403,
+              "height": 1.009501,
+              "rotation": 0,
+              "text": [
+                "Damaged Parts"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0005",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 11.995249,
+              "width": 16.722689,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.885
+          },
+          {
+            "id": "ocr_p2_0005",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 11.995249,
+              "width": 16.722689,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ပျက်စီးသည့် အစိတ်အပိုင်းများ"
+              ]
+            },
+            "score": 0.885
+          },
+          {
+            "id": "ocr_p2_0006",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 50.92437,
+              "y": 11.995249,
+              "width": 6.722689,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.91
+          },
+          {
+            "id": "ocr_p2_0006",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 50.92437,
+              "y": 11.995249,
+              "width": 6.722689,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ပျက်စီးမှုပုံစံ"
+              ]
+            },
+            "score": 0.91
+          },
+          {
+            "id": "ocr_p2_0007",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 17.458432,
+              "width": 16.05042,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0007",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 17.458432,
+              "width": 16.05042,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Estimated Repair Cost"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0008",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 50.92437,
+              "y": 17.458432,
+              "width": 18.655462,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.945
+          },
+          {
+            "id": "ocr_p2_0008",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 50.92437,
+              "y": 17.458432,
+              "width": 18.655462,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Garage / Workshop Name"
+              ]
+            },
+            "score": 0.945
+          },
+          {
+            "id": "ocr_p2_0009",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 18.586698,
+              "width": 14.789916,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.82
+          },
+          {
+            "id": "ocr_p2_0009",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 18.586698,
+              "width": 14.789916,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ခန့်မှန်းပြုပြင်ကုန်ကျစရိတ်"
+              ]
+            },
+            "score": 0.82
+          },
+          {
+            "id": "ocr_p2_0010",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 51.008403,
+              "y": 18.586698,
+              "width": 11.932773,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.74
+          },
+          {
+            "id": "ocr_p2_0010",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 51.008403,
+              "y": 18.586698,
+              "width": 11.932773,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ပြုပြင်ရေးဆိုင်အမည်"
+              ]
+            },
+            "score": 0.74
+          },
+          {
+            "id": "ocr_p2_0011",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 23.990499,
+              "width": 12.605042,
+              "height": 0.831354,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.925
+          },
+          {
+            "id": "ocr_p2_0011",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 23.990499,
+              "width": 12.605042,
+              "height": 0.831354,
+              "rotation": 0,
+              "text": [
+                "Vehicle Drivable?"
+              ]
+            },
+            "score": 0.925
+          },
+          {
+            "id": "ocr_p2_0012",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 50.92437,
+              "y": 23.990499,
+              "width": 12.941176,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0012",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 50.92437,
+              "y": 23.990499,
+              "width": 12.941176,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Towing Required?"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0013",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 25.059382,
+              "width": 14.285714,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.5
+          },
+          {
+            "id": "ocr_p2_0013",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 25.059382,
+              "width": 14.285714,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ယာဉ်မောင်းနိုင်ပါသလား?"
+              ]
+            },
+            "score": 0.5
+          },
+          {
+            "id": "ocr_p2_0014",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 50.92437,
+              "y": 25.059382,
+              "width": 14.117647,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.88
+          },
+          {
+            "id": "ocr_p2_0014",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 50.92437,
+              "y": 25.059382,
+              "width": 14.117647,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ဆွဲယာဉ်လိုအပ်ပါသလား?"
+              ]
+            },
+            "score": 0.88
+          },
+          {
+            "id": "ocr_p2_0015",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 27.137767,
+              "width": 15.798319,
+              "height": 1.306413,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.725
+          },
+          {
+            "id": "ocr_p2_0015",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 27.137767,
+              "width": 15.798319,
+              "height": 1.306413,
+              "rotation": 0,
+              "text": [
+                "O ."
+              ]
+            },
+            "score": 0.725
+          },
+          {
+            "id": "ocr_p2_0016",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 50.92437,
+              "y": 27.137767,
+              "width": 15.882353,
+              "height": 1.306413,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.53
+          },
+          {
+            "id": "ocr_p2_0016",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 50.92437,
+              "y": 27.137767,
+              "width": 15.882353,
+              "height": 1.306413,
+              "rotation": 0,
+              "text": [
+                "စြ Ono."
+              ]
+            },
+            "score": 0.53
+          },
+          {
+            "id": "ocr_p2_0017",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 6.97479,
+              "y": 28.503563,
+              "width": 4.369748,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0017",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 6.97479,
+              "y": 28.503563,
+              "width": 4.369748,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "ဟုတ်ကဲ့"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0018",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 16.554622,
+              "y": 28.503563,
+              "width": 4.705882,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0018",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 16.554622,
+              "y": 28.503563,
+              "width": 4.705882,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "မဟုတ်ပါ"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0019",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 53.613445,
+              "y": 28.503563,
+              "width": 14.285714,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.94
+          },
+          {
+            "id": "ocr_p2_0019",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 53.613445,
+              "y": 28.503563,
+              "width": 14.285714,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "ဟုတ်ကဲ့ မဟုတ်ပါ"
+              ]
+            },
+            "score": 0.94
+          },
+          {
+            "id": "ocr_p2_0020",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 5.12605,
+              "y": 32.422803,
+              "width": 33.529412,
+              "height": 1.247031,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.833333
+          },
+          {
+            "id": "ocr_p2_0020",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 5.12605,
+              "y": 32.422803,
+              "width": 33.529412,
+              "height": 1.247031,
+              "rotation": 0,
+              "text": [
+                "@) ၀ THIRD-PARTY / WITNESS DETAILS"
+              ]
+            },
+            "score": 0.833333
+          },
+          {
+            "id": "ocr_p2_0021",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 36.460808,
+              "width": 12.773109,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.953333
+          },
+          {
+            "id": "ocr_p2_0021",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 36.460808,
+              "width": 12.773109,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "Third Party Name"
+              ]
+            },
+            "score": 0.953333
+          },
+          {
+            "id": "ocr_p2_0022",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.521008,
+              "y": 36.52019,
+              "width": 14.201681,
+              "height": 1.009501,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.956667
+          },
+          {
+            "id": "ocr_p2_0022",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.521008,
+              "y": 36.52019,
+              "width": 14.201681,
+              "height": 1.009501,
+              "rotation": 0,
+              "text": [
+                "Was report lodged?"
+              ]
+            },
+            "score": 0.956667
+          },
+          {
+            "id": "ocr_p2_0023",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 37.470309,
+              "width": 11.848739,
+              "height": 1.425178,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.75
+          },
+          {
+            "id": "ocr_p2_0023",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 37.470309,
+              "width": 11.848739,
+              "height": 1.425178,
+              "rotation": 0,
+              "text": [
+                "တတိယပုဂ္ဂိုလ်အမည်"
+              ]
+            },
+            "score": 0.75
+          },
+          {
+            "id": "ocr_p2_0024",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.857143,
+              "y": 37.470309,
+              "width": 14.369748,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.85
+          },
+          {
+            "id": "ocr_p2_0024",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.857143,
+              "y": 37.470309,
+              "width": 14.369748,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ရဲတိုင်ကြားထားပါသလား2"
+              ]
+            },
+            "score": 0.85
+          },
+          {
+            "id": "ocr_p2_0025",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 62.10084,
+              "y": 39.489311,
+              "width": 4.705882,
+              "height": 1.306413,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.86
+          },
+          {
+            "id": "ocr_p2_0025",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 62.10084,
+              "y": 39.489311,
+              "width": 4.705882,
+              "height": 1.306413,
+              "rotation": 0,
+              "text": [
+                "© No"
+              ]
+            },
+            "score": 0.86
+          },
+          {
+            "id": "ocr_p2_0026",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 64.87395,
+              "y": 40.498812,
+              "width": 4.705882,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0026",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 64.87395,
+              "y": 40.498812,
+              "width": 4.705882,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "မဟုတ်ပါ"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0027",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 42.814727,
+              "width": 9.831933,
+              "height": 0.831354,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.965
+          },
+          {
+            "id": "ocr_p2_0027",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 42.814727,
+              "width": 9.831933,
+              "height": 0.831354,
+              "rotation": 0,
+              "text": [
+                "Police Station"
+              ]
+            },
+            "score": 0.965
+          },
+          {
+            "id": "ocr_p2_0028",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 75.12605,
+              "y": 42.814727,
+              "width": 10.840336,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.76
+          },
+          {
+            "id": "ocr_p2_0028",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 75.12605,
+              "y": 42.814727,
+              "width": 10.840336,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Report / FIR No"
+              ]
+            },
+            "score": 0.76
+          },
+          {
+            "id": "ocr_p2_0029",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 42.933492,
+              "width": 16.302521,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.955
+          },
+          {
+            "id": "ocr_p2_0029",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 42.933492,
+              "width": 16.302521,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "Third Party Vehicle No"
+              ]
+            },
+            "score": 0.955
+          },
+          {
+            "id": "ocr_p2_0030",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.806723,
+              "y": 42.992874,
+              "width": 11.932773,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0030",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 26.806723,
+              "y": 42.992874,
+              "width": 11.932773,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Contact Number"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0031",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 43.942993,
+              "width": 14.957983,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.74
+          },
+          {
+            "id": "ocr_p2_0031",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 43.942993,
+              "width": 14.957983,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "တတိယပုဂ္ဂိုလ် ယာဉ်နံပါတ်"
+              ]
+            },
+            "score": 0.74
+          },
+          {
+            "id": "ocr_p2_0032",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.806723,
+              "y": 43.942993,
+              "width": 11.176471,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.86
+          },
+          {
+            "id": "ocr_p2_0032",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 26.806723,
+              "y": 43.942993,
+              "width": 11.176471,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ဆက်သွယ်ရန်နံပါတ်"
+              ]
+            },
+            "score": 0.86
+          },
+          {
+            "id": "ocr_p2_0033",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 52.605042,
+              "y": 43.942993,
+              "width": 3.781513,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.93
+          },
+          {
+            "id": "ocr_p2_0033",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 52.605042,
+              "y": 43.942993,
+              "width": 3.781513,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ရဲစခန်း"
+              ]
+            },
+            "score": 0.93
+          },
+          {
+            "id": "ocr_p2_0034",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 75.12605,
+              "y": 43.942993,
+              "width": 5.714286,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.86
+          },
+          {
+            "id": "ocr_p2_0034",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 75.12605,
+              "y": 43.942993,
+              "width": 5.714286,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "အမှုနံပါတ်"
+              ]
+            },
+            "score": 0.86
+          },
+          {
+            "id": "ocr_p2_0035",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 49.524941,
+              "width": 14.537815,
+              "height": 1.306413,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0035",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 49.524941,
+              "width": 14.537815,
+              "height": 1.306413,
+              "rotation": 0,
+              "text": [
+                "Insurance Company"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0036",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 50.653207,
+              "width": 7.815126,
+              "height": 1.247031,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0036",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 50.653207,
+              "width": 7.815126,
+              "height": 1.247031,
+              "rotation": 0,
+              "text": [
+                "အာမခံကုမ္ပဏီ"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0037",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 65.714286,
+              "y": 51.365796,
+              "width": 12.10084,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0037",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 65.714286,
+              "y": 51.365796,
+              "width": 12.10084,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "ENTS ATTACHE"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0038",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 55.294118,
+              "y": 55.285036,
+              "width": 34.87395,
+              "height": 1.247031,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.9575
+          },
+          {
+            "id": "ocr_p2_0038",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 55.294118,
+              "y": 55.285036,
+              "width": 34.87395,
+              "height": 1.247031,
+              "rotation": 0,
+              "text": [
+                "Policy Copy Registration Card"
+              ]
+            },
+            "score": 0.9575
+          },
+          {
+            "id": "ocr_p2_0039",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.201681,
+              "y": 56.057007,
+              "width": 10.588235,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0039",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.201681,
+              "y": 56.057007,
+              "width": 10.588235,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "Witness Name"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0040",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.722689,
+              "y": 56.057007,
+              "width": 12.10084,
+              "height": 0.831354,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0040",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 26.722689,
+              "y": 56.057007,
+              "width": 12.10084,
+              "height": 0.831354,
+              "rotation": 0,
+              "text": [
+                "Witness Contact"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0041",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 77.815126,
+              "y": 56.353919,
+              "width": 8.571429,
+              "height": 1.187648,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.88
+          },
+          {
+            "id": "ocr_p2_0041",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 77.815126,
+              "y": 56.353919,
+              "width": 8.571429,
+              "height": 1.187648,
+              "rotation": 0,
+              "text": [
+                "မှတ်ပုံတင်ကတ်"
+              ]
+            },
+            "score": 0.88
+          },
+          {
+            "id": "ocr_p2_0042",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 26.806723,
+              "y": 57.066508,
+              "width": 16.890756,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.82
+          },
+          {
+            "id": "ocr_p2_0042",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 26.806723,
+              "y": 57.066508,
+              "width": 16.890756,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "သက်သေ ဆက်သွယ်ရန်နံပါတ်"
+              ]
+            },
+            "score": 0.82
+          },
+          {
+            "id": "ocr_p2_0043",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.285714,
+              "y": 57.482185,
+              "width": 9.07563,
+              "height": 0.950119,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.53
+          },
+          {
+            "id": "ocr_p2_0043",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.285714,
+              "y": 57.482185,
+              "width": 9.07563,
+              "height": 0.950119,
+              "rotation": 0,
+              "text": [
+                "သက်သေအမည်"
+              ]
+            },
+            "score": 0.53
+          },
+          {
+            "id": "ocr_p2_0044",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 55.294118,
+              "y": 58.491686,
+              "width": 27.394958,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0044",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 55.294118,
+              "y": 58.491686,
+              "width": 27.394958,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Driving License Photos"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0045",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 54.957983,
+              "y": 59.204276,
+              "width": 28.991597,
+              "height": 1.840855,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.93
+          },
+          {
+            "id": "ocr_p2_0045",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 54.957983,
+              "y": 59.204276,
+              "width": 28.991597,
+              "height": 1.840855,
+              "rotation": 0,
+              "text": [
+                "ယာဉ်မောင်းလိုင်စင် ဓာတ်ပုံများ"
+              ]
+            },
+            "score": 0.93
+          },
+          {
+            "id": "ocr_p2_0046",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 55.294118,
+              "y": 61.75772,
+              "width": 32.016807,
+              "height": 1.247031,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0046",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 55.294118,
+              "y": 61.75772,
+              "width": 32.016807,
+              "height": 1.247031,
+              "rotation": 0,
+              "text": [
+                "Repair Estimate Police Report"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0047",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 77.815126,
+              "y": 62.767221,
+              "width": 7.563025,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.7
+          },
+          {
+            "id": "ocr_p2_0047",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 77.815126,
+              "y": 62.767221,
+              "width": 7.563025,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ရဲတိုင်ကြားစာ"
+              ]
+            },
+            "score": 0.7
+          },
+          {
+            "id": "ocr_p2_0048",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 55.294118,
+              "y": 65.023753,
+              "width": 3.94958,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0048",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 55.294118,
+              "y": 65.023753,
+              "width": 3.94958,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Other"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0049",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 13.361345,
+              "y": 70.249406,
+              "width": 9.159664,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p2_0049",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 13.361345,
+              "y": 70.249406,
+              "width": 9.159664,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "CLARATION"
+              ]
+            },
+            "score": 0.92
+          },
+          {
+            "id": "ocr_p2_0050",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 6.470588,
+              "y": 75.771971,
+              "width": 69.915966,
+              "height": 1.009501,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.942632
+          },
+          {
+            "id": "ocr_p2_0050",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 6.470588,
+              "y": 75.771971,
+              "width": 69.915966,
+              "height": 1.009501,
+              "rotation": 0,
+              "text": [
+                "| hereby declare that the above information is true and complete to the best of my knowledge and belief."
+              ]
+            },
+            "score": 0.942632
+          },
+          {
+            "id": "ocr_p2_0051",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 6.386555,
+              "y": 77.553444,
+              "width": 67.563025,
+              "height": 1.425178,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.7
+          },
+          {
+            "id": "ocr_p2_0051",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 6.386555,
+              "y": 77.553444,
+              "width": 67.563025,
+              "height": 1.425178,
+              "rotation": 0,
+              "text": [
+                "ကျွန်ုပ်အထက်တွင်ဖော်ပြထားသောအချက်အလက်များသည် မှန်ကန်ပြီးပြည့်စုံကြောင်း ဧ"
+              ]
+            },
+            "score": 0.7
+          },
+          {
+            "id": "ocr_p2_0052",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.621849,
+              "y": 82.066508,
+              "width": 12.773109,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0052",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.621849,
+              "y": 82.066508,
+              "width": 12.773109,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Insured Signature"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0053",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 36.302521,
+              "y": 82.066508,
+              "width": 11.764706,
+              "height": 1.068884,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.965
+          },
+          {
+            "id": "ocr_p2_0053",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 36.302521,
+              "y": 82.066508,
+              "width": 11.764706,
+              "height": 1.068884,
+              "rotation": 0,
+              "text": [
+                "Driver Signature"
+              ]
+            },
+            "score": 0.965
+          },
+          {
+            "id": "ocr_p2_0054",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 67.983193,
+              "y": 82.125891,
+              "width": 3.193277,
+              "height": 0.771971,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0054",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 67.983193,
+              "y": 82.125891,
+              "width": 3.193277,
+              "height": 0.771971,
+              "rotation": 0,
+              "text": [
+                "Date"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0055",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 4.621849,
+              "y": 83.194774,
+              "width": 13.613445,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0055",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 4.621849,
+              "y": 83.194774,
+              "width": 13.613445,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "အာမခံထားသူ လက်မှတ်"
+              ]
+            },
+            "score": 0.96
+          },
+          {
+            "id": "ocr_p2_0056",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "region_labels",
+            "type": "rectanglelabels",
+            "value": {
+              "x": 36.302521,
+              "y": 83.194774,
+              "width": 12.352941,
+              "height": 1.365796,
+              "rotation": 0,
+              "rectanglelabels": [
+                "OCR_TEXT"
+              ]
+            },
+            "score": 0.955
+          },
+          {
+            "id": "ocr_p2_0056",
+            "to_name": "image",
+            "original_width": 1190,
+            "original_height": 1684,
+            "image_rotation": 0,
+            "from_name": "transcription",
+            "type": "textarea",
+            "value": {
+              "x": 36.302521,
+              "y": 83.194774,
+              "width": 12.352941,
+              "height": 1.365796,
+              "rotation": 0,
+              "text": [
+                "ယာဉ်မောင်း လက်မှတ်"
+              ]
+            },
+            "score": 0.955
+          }
+        ]
+      }
+    ]
+  }
+]
