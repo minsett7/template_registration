@@ -1,0 +1,5149 @@
+{
+  "schema_version": "1.0.0",
+  "template_id": "tpl_health001_auto_draft",
+  "template_name": "Health Insurance",
+  "template_code": "health001",
+  "version": "0.1",
+  "document_class": "health",
+  "status": "review_required",
+  "description": "Automatically generated rule-based baseline template draft.",
+  "languages": [
+    "my",
+    "en"
+  ],
+  "coordinate_system": {
+    "type": "normalized_0_1",
+    "origin": "top_left",
+    "bbox_order": "x_min_y_min_x_max_y_max"
+  },
+  "source": {
+    "blank_document_id": "health001_automatic_input",
+    "original_filename": "health_insure_page_1.png",
+    "mime_type": "image/png"
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "page_number": 1,
+      "source_file": "health_insure_page_1.png",
+      "width_px": 1190,
+      "height_px": 1684,
+      "rotation_degrees": 0,
+      "anchors": [],
+      "sections": [],
+      "fields": [
+        {
+          "field_id": "auto_p1_025",
+          "key": "submission_date",
+          "label": {
+            "label_id": "auto_label_p1_025",
+            "primary_text": "Submission Date တင်သွင်းသောနေ့စွဲ တင်",
+            "primary_language": "en",
+            "translations": {
+              "en": "Submission Date တင်သွင်းသောနေ့စွဲ တင်",
+              "my": "ပေါ်လစီ အချက်အလက်များ"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.07479,
+              0.09323,
+              0.27395,
+              0.191211
+            ],
+            "ocr_confidence": 0.9225
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_025",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.110924,
+              0.194181,
+              0.273109,
+              0.186461
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_025",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.8445,
+          "confidence_breakdown": {
+            "label": 0.9225,
+            "region": 0.82,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_hough_line"
+          }
+        },
+        {
+          "field_id": "auto_p1_001",
+          "key": "submission_date_2",
+          "label": {
+            "label_id": "auto_label_p1_001",
+            "primary_text": "Submission Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Submission Date"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.07479,
+              0.095012,
+              0.172269,
+              0.101544
+            ],
+            "ocr_confidence": 0.95
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_001",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.07395,
+              0.107482,
+              0.276471,
+              0.129454
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_001",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.866,
+          "confidence_breakdown": {
+            "label": 0.95,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_002",
+          "key": "submission_date_3",
+          "label": {
+            "label_id": "auto_label_p1_002",
+            "primary_text": "Submission Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Submission Date"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.07479,
+              0.095012,
+              0.172269,
+              0.101544
+            ],
+            "ocr_confidence": 0.95
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_002",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.157957,
+              0.95042,
+              0.199525
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_002",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.866,
+          "confidence_breakdown": {
+            "label": 0.95,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_003",
+          "key": "number",
+          "label": {
+            "label_id": "auto_label_p1_003",
+            "primary_text": "Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Number"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.093277,
+              0.208432,
+              0.135294,
+              0.224466
+            ],
+            "ocr_confidence": 0.95
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_003",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.229216,
+              0.336975,
+              0.253563
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_003",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.816,
+          "confidence_breakdown": {
+            "label": 0.95,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_004",
+          "key": "claim_number",
+          "label": {
+            "label_id": "auto_label_p1_004",
+            "primary_text": "Claim Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claim Number"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.357983,
+              0.208432,
+              0.440336,
+              0.214964
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_004",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.356303,
+              0.229216,
+              0.644538,
+              0.253563
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_004",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.818,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_005",
+          "key": "insurance_product",
+          "label": {
+            "label_id": "auto_label_p1_005",
+            "primary_text": "Insurance Product",
+            "primary_language": "en",
+            "translations": {
+              "en": "Insurance Product"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.664706,
+              0.208432,
+              0.771429,
+              0.214964
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_005",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.663866,
+              0.229216,
+              0.951261,
+              0.253563
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_005",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.818,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_006",
+          "key": "claim_type",
+          "label": {
+            "label_id": "auto_label_p1_006",
+            "primary_text": "Claim Type",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claim Type"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.265439,
+              0.114286,
+              0.273753
+            ],
+            "ocr_confidence": 0.895
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_006",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.286223,
+              0.336975,
+              0.31057
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_006",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.805,
+          "confidence_breakdown": {
+            "label": 0.895,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_008",
+          "key": "claim_type_2",
+          "label": {
+            "label_id": "auto_label_p1_008",
+            "primary_text": "Claim Type",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claim Type"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.265439,
+              0.114286,
+              0.273753
+            ],
+            "ocr_confidence": 0.895
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_008",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.331948,
+              0.95042,
+              0.373515
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_008",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.855,
+          "confidence_breakdown": {
+            "label": 0.895,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_007",
+          "key": "reference_number",
+          "label": {
+            "label_id": "auto_label_p1_007",
+            "primary_text": "Reference Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Reference Number"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.357983,
+              0.265439,
+              0.466387,
+              0.271971
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_007",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.356303,
+              0.286223,
+              0.951261,
+              0.31057
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_007",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.818,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_009",
+          "key": "policyholder_name",
+          "label": {
+            "label_id": "auto_label_p1_009",
+            "primary_text": "Policyholder Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Policyholder Name",
+              "my": "ပေါ်လစီပိုင်ရှင်အမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.05042,
+              0.381829,
+              0.160504,
+              0.400831
+            ],
+            "ocr_confidence": 0.905
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_009",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.402019,
+              0.490756,
+              0.426366
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_009",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.857,
+          "confidence_breakdown": {
+            "label": 0.905,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_010",
+          "key": "claimant_name",
+          "label": {
+            "label_id": "auto_label_p1_010",
+            "primary_text": "Claimant Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claimant Name"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.510924,
+              0.381829,
+              0.6,
+              0.388361
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_010",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.510084,
+              0.402019,
+              0.951261,
+              0.426366
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_010",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_011",
+          "key": "relationship_to_policyholder",
+          "label": {
+            "label_id": "auto_label_p1_011",
+            "primary_text": "Relationship to Policyholder",
+            "primary_language": "en",
+            "translations": {
+              "en": "Relationship to Policyholder"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.438242,
+              0.214286,
+              0.446556
+            ],
+            "ocr_confidence": 0.913333
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_011",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.459026,
+              0.490756,
+              0.483373
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_011",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.808667,
+          "confidence_breakdown": {
+            "label": 0.913333,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_012",
+          "key": "nrc_passport_number",
+          "label": {
+            "label_id": "auto_label_p1_012",
+            "primary_text": "NRC Passport Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "NRC Passport Number",
+              "my": "မှတ်ပုံတင် ပတ်စ်ပို့နံပါတ်"
+            },
+            "semantic_class": "NRC_LABEL",
+            "bbox": [
+              0.510924,
+              0.438242,
+              0.648739,
+              0.457838
+            ],
+            "ocr_confidence": 0.943333
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_012",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.510084,
+              0.459026,
+              0.951261,
+              0.483373
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_012",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "nrc_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "rule_nrc_passport_number_nrc_number",
+                "type": "nrc_number",
+                "parameters": {},
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 0.864667,
+          "confidence_breakdown": {
+            "label": 0.943333,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_013",
+          "key": "date_of_birth",
+          "label": {
+            "label_id": "auto_label_p1_013",
+            "primary_text": "Date of Birth",
+            "primary_language": "en",
+            "translations": {
+              "en": "Date of Birth"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.051261,
+              0.495249,
+              0.123529,
+              0.501781
+            ],
+            "ocr_confidence": 0.926667
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_013",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.516033,
+              0.490756,
+              0.54038
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_013",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.861333,
+          "confidence_breakdown": {
+            "label": 0.926667,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_014",
+          "key": "gender",
+          "label": {
+            "label_id": "auto_label_p1_014",
+            "primary_text": "Gender",
+            "primary_language": "en",
+            "translations": {
+              "en": "Gender",
+              "my": "ကျား/မ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.510924,
+              0.495249,
+              0.552941,
+              0.514252
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_014",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.510084,
+              0.516033,
+              0.951261,
+              0.54038
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_014",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.818,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_026",
+          "key": "male",
+          "label": {
+            "label_id": "auto_label_p1_026",
+            "primary_text": "Male",
+            "primary_language": "en",
+            "translations": {
+              "en": "Male",
+              "my": "အီးမေးလ်လိပ်စာ"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.510924,
+              0.524941,
+              0.584034,
+              0.567696
+            ],
+            "ocr_confidence": 0.73
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_026",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.521008,
+              0.522565,
+              0.537815,
+              0.533848
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_026",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.794,
+          "confidence_breakdown": {
+            "label": 0.73,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_027",
+          "key": "female",
+          "label": {
+            "label_id": "auto_label_p1_027",
+            "primary_text": "Female",
+            "primary_language": "en",
+            "translations": {
+              "en": "Female"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.647899,
+              0.524941,
+              0.684034,
+              0.530879
+            ],
+            "ocr_confidence": 0.93
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_027",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.623529,
+              0.522565,
+              0.639496,
+              0.533848
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_027",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.834,
+          "confidence_breakdown": {
+            "label": 0.93,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_028",
+          "key": "other",
+          "label": {
+            "label_id": "auto_label_p1_028",
+            "primary_text": "Other",
+            "primary_language": "en",
+            "translations": {
+              "en": "Other"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.747059,
+              0.524941,
+              0.77563,
+              0.530879
+            ],
+            "ocr_confidence": 0.92
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_028",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.722689,
+              0.522565,
+              0.739496,
+              0.533848
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_028",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.832,
+          "confidence_breakdown": {
+            "label": 0.92,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_015",
+          "key": "phone_number",
+          "label": {
+            "label_id": "auto_label_p1_015",
+            "primary_text": "Phone Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Phone Number"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.552257,
+              0.137815,
+              0.558789
+            ],
+            "ocr_confidence": 0.955
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_015",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.57304,
+              0.490756,
+              0.597387
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_015",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "phone_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "rule_phone_number_phone_number",
+                "type": "phone_number",
+                "parameters": {},
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 0.867,
+          "confidence_breakdown": {
+            "label": 0.955,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_016",
+          "key": "email_address",
+          "label": {
+            "label_id": "auto_label_p1_016",
+            "primary_text": "Email Address",
+            "primary_language": "en",
+            "translations": {
+              "en": "Email Address",
+              "my": "အီးမေးလ်လိပ်စာ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.510924,
+              0.552257,
+              0.594118,
+              0.567696
+            ],
+            "ocr_confidence": 0.89
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_016",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.510084,
+              0.57304,
+              0.951261,
+              0.597387
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_016",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "email",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "rule_email_address_email",
+                "type": "email",
+                "parameters": {},
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 0.854,
+          "confidence_breakdown": {
+            "label": 0.89,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_017",
+          "key": "residential_address",
+          "label": {
+            "label_id": "auto_label_p1_017",
+            "primary_text": "Residential Address",
+            "primary_language": "en",
+            "translations": {
+              "en": "Residential Address",
+              "my": "နေရပ်လိပ်စာ"
+            },
+            "semantic_class": "ADDRESS_LABEL",
+            "bbox": [
+              0.05042,
+              0.609264,
+              0.167227,
+              0.628266
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_017",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.629454,
+              0.951261,
+              0.678147
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_017",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "address",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_018",
+          "key": "hospital_name",
+          "label": {
+            "label_id": "auto_label_p1_018",
+            "primary_text": "Hospital Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Hospital Name"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.742874,
+              0.136134,
+              0.751188
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_018",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.763658,
+              0.644538,
+              0.788005
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_018",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_019",
+          "key": "department",
+          "label": {
+            "label_id": "auto_label_p1_019",
+            "primary_text": "Department",
+            "primary_language": "en",
+            "translations": {
+              "en": "Department",
+              "my": "ဌာန"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.663866,
+              0.742874,
+              0.733613,
+              0.76247
+            ],
+            "ocr_confidence": 0.94
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_019",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.663866,
+              0.763658,
+              0.951261,
+              0.788005
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_019",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.814,
+          "confidence_breakdown": {
+            "label": 0.94,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_020",
+          "key": "doctor_name",
+          "label": {
+            "label_id": "auto_label_p1_020",
+            "primary_text": "Doctor Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Doctor Name"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.799881,
+              0.12605,
+              0.806413
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_020",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.820665,
+              0.336975,
+              0.845012
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_020",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_021",
+          "key": "admission_date",
+          "label": {
+            "label_id": "auto_label_p1_021",
+            "primary_text": "Admission Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Admission Date"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.357143,
+              0.799881,
+              0.447899,
+              0.806413
+            ],
+            "ocr_confidence": 0.88
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_021",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.356303,
+              0.820665,
+              0.644538,
+              0.845012
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_021",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.852,
+          "confidence_breakdown": {
+            "label": 0.88,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_022",
+          "key": "discharge_date",
+          "label": {
+            "label_id": "auto_label_p1_022",
+            "primary_text": "Discharge Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Discharge Date",
+              "my": "ဆင်းခွင့်ရသောနေ့"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.663866,
+              0.799881,
+              0.752101,
+              0.819477
+            ],
+            "ocr_confidence": 0.955
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_022",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.663866,
+              0.820665,
+              0.951261,
+              0.845012
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_022",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.867,
+          "confidence_breakdown": {
+            "label": 0.955,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_023",
+          "key": "medical_registration_number",
+          "label": {
+            "label_id": "auto_label_p1_023",
+            "primary_text": "Medical Registration No.",
+            "primary_language": "en",
+            "translations": {
+              "en": "Medical Registration No.",
+              "my": "ဆေးပညာမှတ်ပိုတင်နံပါတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.05042,
+              0.856888,
+              0.191597,
+              0.875891
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_023",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.877672,
+              0.336975,
+              0.902019
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_023",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.818,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p1_024",
+          "key": "diagnosis",
+          "label": {
+            "label_id": "auto_label_p1_024",
+            "primary_text": "Diagnosis",
+            "primary_language": "en",
+            "translations": {
+              "en": "Diagnosis",
+              "my": "ရောဂါရှာဖွေတွေ့ရှိချက်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.05042,
+              0.913895,
+              0.151261,
+              0.932898
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p1_024",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.934086,
+              0.951261,
+              0.972684
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p1_024",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        }
+      ],
+      "unassigned_regions": []
+    },
+    {
+      "page_id": "page_2",
+      "page_number": 2,
+      "source_file": "health_insure_page_2.png",
+      "width_px": 1190,
+      "height_px": 1684,
+      "rotation_degrees": 0,
+      "anchors": [],
+      "sections": [],
+      "fields": [
+        {
+          "field_id": "auto_p2_001",
+          "key": "policy_number",
+          "label": {
+            "label_id": "auto_label_p2_001",
+            "primary_text": "POLICY NO.",
+            "primary_language": "en",
+            "translations": {
+              "en": "POLICY NO."
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.689916,
+              0.033254,
+              0.756303,
+              0.038599
+            ],
+            "ocr_confidence": 0.95
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_001",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.610924,
+              0.042162,
+              0.763025,
+              0.070665
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_001",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "policy_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.866,
+          "confidence_breakdown": {
+            "label": 0.95,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_002",
+          "key": "claim_number_2",
+          "label": {
+            "label_id": "auto_label_p2_002",
+            "primary_text": "CLAIM NO.",
+            "primary_language": "en",
+            "translations": {
+              "en": "CLAIM NO."
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.862185,
+              0.033254,
+              0.922689,
+              0.038599
+            ],
+            "ocr_confidence": 0.945
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_002",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.777311,
+              0.042162,
+              0.929412,
+              0.070665
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_002",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.815,
+          "confidence_breakdown": {
+            "label": 0.945,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_003",
+          "key": "health_insurance_claim_form_page",
+          "label": {
+            "label_id": "auto_label_p2_003",
+            "primary_text": "HEALTH INSURANCE CLAIM FORM PAGE",
+            "primary_language": "en",
+            "translations": {
+              "en": "HEALTH INSURANCE CLAIM FORM PAGE",
+              "my": "ကျန်းမာရေးအာမခံ :အာမႈ လျော်ကြေးတောင်းခံလွှာ လျော်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.072269,
+              0.038599,
+              0.417647,
+              0.062352
+            ],
+            "ocr_confidence": 0.952
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_003",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.095606,
+              0.95042,
+              0.137173
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_003",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.8664,
+          "confidence_breakdown": {
+            "label": 0.952,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_004",
+          "key": "amount_mmk",
+          "label": {
+            "label_id": "auto_label_p2_004",
+            "primary_text": "Amount (MMK)",
+            "primary_language": "en",
+            "translations": {
+              "en": "Amount (MMK)"
+            },
+            "semantic_class": "AMOUNT_LABEL",
+            "bbox": [
+              0.814286,
+              0.147862,
+              0.891597,
+              0.164489
+            ],
+            "ocr_confidence": 0.805
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_004",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.178147,
+              0.951261,
+              0.227435
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_004",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "currency",
+          "input_style": "numeric_handwriting",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.837,
+          "confidence_breakdown": {
+            "label": 0.805,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_006",
+          "key": "amount_mmk_2",
+          "label": {
+            "label_id": "auto_label_p2_006",
+            "primary_text": "Amount (MMK)",
+            "primary_language": "en",
+            "translations": {
+              "en": "Amount (MMK)"
+            },
+            "semantic_class": "AMOUNT_LABEL",
+            "bbox": [
+              0.814286,
+              0.147862,
+              0.891597,
+              0.164489
+            ],
+            "ocr_confidence": 0.805
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_006",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.809244,
+              0.185273,
+              0.94958,
+              0.206057
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_006",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "currency",
+          "input_style": "numeric_handwriting",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.837,
+          "confidence_breakdown": {
+            "label": 0.805,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_015",
+          "key": "procedure",
+          "label": {
+            "label_id": "auto_label_p2_015",
+            "primary_text": "/ Procedure",
+            "primary_language": "en",
+            "translations": {
+              "en": "/ Procedure"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.590756,
+              0.152613,
+              0.652101,
+              0.159739
+            ],
+            "ocr_confidence": 0.895
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_015",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.677311,
+              0.144893,
+              0.77563,
+              0.159739
+            ],
+            "detection_confidence": 0.78
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_015",
+            "type": "RIGHT_OF",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.769,
+          "confidence_breakdown": {
+            "label": 0.895,
+            "region": 0.78,
+            "relationship": 0.82,
+            "field_type": 0.65,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_hough_line"
+          }
+        },
+        {
+          "field_id": "auto_p2_005",
+          "key": "treatment_date",
+          "label": {
+            "label_id": "auto_label_p2_005",
+            "primary_text": "Treatment Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Treatment Date"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.057143,
+              0.153207,
+              0.137815,
+              0.158551
+            ],
+            "ocr_confidence": 0.965
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_005",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.051261,
+              0.185273,
+              0.181513,
+              0.206057
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_005",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.869,
+          "confidence_breakdown": {
+            "label": 0.965,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_007",
+          "key": "mmk",
+          "label": {
+            "label_id": "auto_label_p2_007",
+            "primary_text": "(MMK)",
+            "primary_language": "en",
+            "translations": {
+              "en": "(MMK)"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.763866,
+              0.213183,
+              0.797479,
+              0.220309
+            ],
+            "ocr_confidence": 0.9
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_007",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.245249,
+              0.95042,
+              0.286817
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_007",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.856,
+          "confidence_breakdown": {
+            "label": 0.9,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_016",
+          "key": "accident_relate_related",
+          "label": {
+            "label_id": "auto_label_p2_016",
+            "primary_text": "Accident relate related?",
+            "primary_language": "en",
+            "translations": {
+              "en": "Accident relate related?",
+              "my": "ဆမှု,"
+            },
+            "semantic_class": "RADIO_LABEL",
+            "bbox": [
+              0.515966,
+              0.289786,
+              0.663866,
+              0.311164
+            ],
+            "ocr_confidence": 0.94
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_016",
+            "region_type": "RADIO_GROUP",
+            "bbox": [
+              0.513445,
+              0.317696,
+              0.664706,
+              0.345012
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_016",
+            "type": "GROUP_BELOW",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "radio_group",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "radio",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.836,
+          "confidence_breakdown": {
+            "label": 0.94,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_hough_circles"
+          },
+          "options": [
+            {
+              "option_id": "auto_p2_016_opt_1",
+              "value": "yes",
+              "label": {
+                "label_id": "auto_p2_016_opt_label_1",
+                "primary_text": "Yes",
+                "primary_language": "en",
+                "translations": {
+                  "en": "Yes"
+                },
+                "semantic_class": "RADIO_LABEL",
+                "bbox": [
+                  0.536134,
+                  0.31829,
+                  0.594958,
+                  0.345606
+                ],
+                "ocr_confidence": 0.6
+              },
+              "input_region": {
+                "region_id": "auto_p2_016_opt_region_1",
+                "region_type": "RADIO_BUTTON",
+                "bbox": [
+                  0.513445,
+                  0.31829,
+                  0.531933,
+                  0.331354
+                ],
+                "detection_confidence": 0.86
+              },
+              "relationship": {
+                "relationship_id": "auto_p2_016_opt_rel_1",
+                "type": "RADIO_BEFORE",
+                "confidence": 0.8,
+                "method": "rule_based"
+              }
+            },
+            {
+              "option_id": "auto_p2_016_opt_2",
+              "value": "no",
+              "label": {
+                "label_id": "auto_p2_016_opt_label_2",
+                "primary_text": "No",
+                "primary_language": "en",
+                "translations": {
+                  "en": "No"
+                },
+                "semantic_class": "RADIO_LABEL",
+                "bbox": [
+                  0.601681,
+                  0.317696,
+                  0.660504,
+                  0.3462
+                ],
+                "ocr_confidence": 0.6
+              },
+              "input_region": {
+                "region_id": "auto_p2_016_opt_region_2",
+                "region_type": "RADIO_BUTTON",
+                "bbox": [
+                  0.577311,
+                  0.317696,
+                  0.597479,
+                  0.331948
+                ],
+                "detection_confidence": 0.86
+              },
+              "relationship": {
+                "relationship_id": "auto_p2_016_opt_rel_2",
+                "type": "RADIO_BEFORE",
+                "confidence": 0.8,
+                "method": "rule_based"
+              }
+            }
+          ]
+        },
+        {
+          "field_id": "auto_p2_017",
+          "key": "outside_151_myanmar_myanmar",
+          "label": {
+            "label_id": "auto_label_p2_017",
+            "primary_text": "Outside [151 Myanmar: Myanmar?",
+            "primary_language": "en",
+            "translations": {
+              "en": "Outside [151 Myanmar: Myanmar?",
+              "my": "ကုသမ္မုသည် မူသ"
+            },
+            "semantic_class": "RADIO_LABEL",
+            "bbox": [
+              0.05042,
+              0.295724,
+              0.158824,
+              0.314133
+            ],
+            "ocr_confidence": 0.8075
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_017",
+            "region_type": "RADIO_GROUP",
+            "bbox": [
+              0.047899,
+              0.317696,
+              0.2,
+              0.345012
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_017",
+            "type": "GROUP_BELOW",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "radio_group",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "radio",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.8095,
+          "confidence_breakdown": {
+            "label": 0.8075,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_hough_circles"
+          },
+          "options": [
+            {
+              "option_id": "auto_p2_017_opt_1",
+              "value": "yes",
+              "label": {
+                "label_id": "auto_p2_017_opt_label_1",
+                "primary_text": "Yes",
+                "primary_language": "en",
+                "translations": {
+                  "en": "Yes"
+                },
+                "semantic_class": "RADIO_LABEL",
+                "bbox": [
+                  0.072269,
+                  0.317696,
+                  0.131092,
+                  0.3462
+                ],
+                "ocr_confidence": 0.6
+              },
+              "input_region": {
+                "region_id": "auto_p2_017_opt_region_1",
+                "region_type": "RADIO_BUTTON",
+                "bbox": [
+                  0.047899,
+                  0.317696,
+                  0.068067,
+                  0.331948
+                ],
+                "detection_confidence": 0.86
+              },
+              "relationship": {
+                "relationship_id": "auto_p2_017_opt_rel_1",
+                "type": "RADIO_BEFORE",
+                "confidence": 0.8,
+                "method": "rule_based"
+              }
+            },
+            {
+              "option_id": "auto_p2_017_opt_2",
+              "value": "no",
+              "label": {
+                "label_id": "auto_p2_017_opt_label_2",
+                "primary_text": "No",
+                "primary_language": "en",
+                "translations": {
+                  "en": "No"
+                },
+                "semantic_class": "RADIO_LABEL",
+                "bbox": [
+                  0.136975,
+                  0.317696,
+                  0.195798,
+                  0.3462
+                ],
+                "ocr_confidence": 0.6
+              },
+              "input_region": {
+                "region_id": "auto_p2_017_opt_region_2",
+                "region_type": "RADIO_BUTTON",
+                "bbox": [
+                  0.112605,
+                  0.317696,
+                  0.132773,
+                  0.331948
+                ],
+                "detection_confidence": 0.86
+              },
+              "relationship": {
+                "relationship_id": "auto_p2_017_opt_rel_2",
+                "type": "RADIO_BEFORE",
+                "confidence": 0.8,
+                "method": "rule_based"
+              }
+            }
+          ]
+        },
+        {
+          "field_id": "auto_p2_018",
+          "key": "admitted_overnight",
+          "label": {
+            "label_id": "auto_label_p2_018",
+            "primary_text": "Admitted overnight?",
+            "primary_language": "en",
+            "translations": {
+              "en": "Admitted overnight?",
+              "my": "လူနာသည် တစ်ညထက်ပို နေရာသလား?"
+            },
+            "semantic_class": "RADIO_LABEL",
+            "bbox": [
+              0.515966,
+              0.343824,
+              0.692437,
+              0.362827
+            ],
+            "ocr_confidence": 0.945
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_018",
+            "region_type": "RADIO_GROUP",
+            "bbox": [
+              0.513445,
+              0.36639,
+              0.662185,
+              0.392518
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_018",
+            "type": "GROUP_BELOW",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "radio_group",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "radio",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.837,
+          "confidence_breakdown": {
+            "label": 0.945,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_hough_circles"
+          },
+          "options": [
+            {
+              "option_id": "auto_p2_018_opt_1",
+              "value": "yes",
+              "label": {
+                "label_id": "auto_p2_018_opt_label_1",
+                "primary_text": "Yes",
+                "primary_language": "en",
+                "translations": {
+                  "en": "Yes"
+                },
+                "semantic_class": "RADIO_LABEL",
+                "bbox": [
+                  0.536134,
+                  0.36639,
+                  0.594958,
+                  0.393705
+                ],
+                "ocr_confidence": 0.6
+              },
+              "input_region": {
+                "region_id": "auto_p2_018_opt_region_1",
+                "region_type": "RADIO_BUTTON",
+                "bbox": [
+                  0.513445,
+                  0.36639,
+                  0.531933,
+                  0.379454
+                ],
+                "detection_confidence": 0.86
+              },
+              "relationship": {
+                "relationship_id": "auto_p2_018_opt_rel_1",
+                "type": "RADIO_BEFORE",
+                "confidence": 0.8,
+                "method": "rule_based"
+              }
+            },
+            {
+              "option_id": "auto_p2_018_opt_2",
+              "value": "no",
+              "label": {
+                "label_id": "auto_p2_018_opt_label_2",
+                "primary_text": "No",
+                "primary_language": "en",
+                "translations": {
+                  "en": "No"
+                },
+                "semantic_class": "RADIO_LABEL",
+                "bbox": [
+                  0.59916,
+                  0.367577,
+                  0.657983,
+                  0.392518
+                ],
+                "ocr_confidence": 0.6
+              },
+              "input_region": {
+                "region_id": "auto_p2_018_opt_region_2",
+                "region_type": "RADIO_BUTTON",
+                "bbox": [
+                  0.579832,
+                  0.367577,
+                  0.594958,
+                  0.378266
+                ],
+                "detection_confidence": 0.86
+              },
+              "relationship": {
+                "relationship_id": "auto_p2_018_opt_rel_2",
+                "type": "RADIO_BEFORE",
+                "confidence": 0.8,
+                "method": "rule_based"
+              }
+            }
+          ]
+        },
+        {
+          "field_id": "auto_p2_019",
+          "key": "number_2",
+          "label": {
+            "label_id": "auto_label_p2_019",
+            "primary_text": "No",
+            "primary_language": "en",
+            "translations": {
+              "en": "No",
+              "my": "ရှင်းလင်းချက်"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.132773,
+              0.370546,
+              0.2,
+              0.401425
+            ],
+            "ocr_confidence": 0.93
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_019",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.114286,
+              0.367577,
+              0.131933,
+              0.380048
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_019",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.834,
+          "confidence_breakdown": {
+            "label": 0.93,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_008",
+          "key": "explanation",
+          "label": {
+            "label_id": "auto_label_p2_008",
+            "primary_text": "Explanation",
+            "primary_language": "en",
+            "translations": {
+              "en": "Explanation"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.390736,
+              0.119328,
+              0.39905
+            ],
+            "ocr_confidence": 0.93
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_008",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.447743,
+              0.95042,
+              0.489311
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_008",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.862,
+          "confidence_breakdown": {
+            "label": 0.93,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_020",
+          "key": "medical_certificate",
+          "label": {
+            "label_id": "auto_label_p2_020",
+            "primary_text": "Medical Certificate",
+            "primary_language": "en",
+            "translations": {
+              "en": "Medical Certificate",
+              "my": "ဆေးဘက်ဆိုင်ရာ အစီရင်ခံစာ"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078151,
+              0.497625,
+              0.209244,
+              0.547506
+            ],
+            "ocr_confidence": 0.955
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_020",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.497625,
+              0.068908,
+              0.510689
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_020",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.839,
+          "confidence_breakdown": {
+            "label": 0.955,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_021",
+          "key": "hospital_invoice",
+          "label": {
+            "label_id": "auto_label_p2_021",
+            "primary_text": "Hospital Invoice",
+            "primary_language": "en",
+            "translations": {
+              "en": "Hospital Invoice",
+              "my": "ဆေးရုံ ငွေတောင်းခံလွှာ"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.391597,
+              0.497625,
+              0.494118,
+              0.517221
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_021",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.363866,
+              0.497625,
+              0.382353,
+              0.510689
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_021",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.84,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_022",
+          "key": "prescription",
+          "label": {
+            "label_id": "auto_label_p2_022",
+            "primary_text": "Prescription",
+            "primary_language": "en",
+            "translations": {
+              "en": "Prescription",
+              "my": "ဆေးညွှန်းချက်"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.705042,
+              0.497625,
+              0.77479,
+              0.517815
+            ],
+            "ocr_confidence": 0.93
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_022",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.676471,
+              0.497625,
+              0.694958,
+              0.510689
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_022",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.834,
+          "confidence_breakdown": {
+            "label": 0.93,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_023",
+          "key": "medical_report",
+          "label": {
+            "label_id": "auto_label_p2_023",
+            "primary_text": "Medical Report",
+            "primary_language": "en",
+            "translations": {
+              "en": "Medical Report"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078992,
+              0.526128,
+              0.164706,
+              0.534442
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_023",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.526128,
+              0.068908,
+              0.539192
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_023",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.84,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_024",
+          "key": "laboratory_report",
+          "label": {
+            "label_id": "auto_label_p2_024",
+            "primary_text": "Laboratory Report",
+            "primary_language": "en",
+            "translations": {
+              "en": "Laboratory Report",
+              "my": "စီတီ စကင်"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.391597,
+              0.526128,
+              0.495798,
+              0.57601
+            ],
+            "ocr_confidence": 0.94
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_024",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.363866,
+              0.526128,
+              0.382353,
+              0.539192
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_024",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.836,
+          "confidence_breakdown": {
+            "label": 0.94,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_025",
+          "key": "x_ray",
+          "label": {
+            "label_id": "auto_label_p2_025",
+            "primary_text": "X-Ray.",
+            "primary_language": "en",
+            "translations": {
+              "en": "X-Ray.",
+              "my": "ဓာတ်မှန်"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.705042,
+              0.526128,
+              0.742017,
+              0.544537
+            ],
+            "ocr_confidence": 0.77
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_025",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.676471,
+              0.526128,
+              0.694958,
+              0.539192
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_025",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.802,
+          "confidence_breakdown": {
+            "label": 0.77,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_026",
+          "key": "mri",
+          "label": {
+            "label_id": "auto_label_p2_026",
+            "primary_text": "MRI",
+            "primary_language": "en",
+            "translations": {
+              "en": "MRI"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078992,
+              0.554632,
+              0.101681,
+              0.561164
+            ],
+            "ocr_confidence": 0.95
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_026",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.554632,
+              0.068908,
+              0.567696
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_026",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.838,
+          "confidence_breakdown": {
+            "label": 0.95,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_027",
+          "key": "ct_scan",
+          "label": {
+            "label_id": "auto_label_p2_027",
+            "primary_text": "CT Scan",
+            "primary_language": "en",
+            "translations": {
+              "en": "CT Scan"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.392437,
+              0.554632,
+              0.436975,
+              0.561164
+            ],
+            "ocr_confidence": 0.72
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_027",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.363866,
+              0.554632,
+              0.382353,
+              0.567696
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_027",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.792,
+          "confidence_breakdown": {
+            "label": 0.72,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_028",
+          "key": "other_2",
+          "label": {
+            "label_id": "auto_label_p2_028",
+            "primary_text": "Other",
+            "primary_language": "en",
+            "translations": {
+              "en": "Other",
+              "my": "အခြား"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.705042,
+              0.554632,
+              0.737815,
+              0.57304
+            ],
+            "ocr_confidence": 0.94
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_028",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.676471,
+              0.554632,
+              0.694958,
+              0.567696
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_028",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.836,
+          "confidence_breakdown": {
+            "label": 0.94,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_009",
+          "key": "ls",
+          "label": {
+            "label_id": "auto_label_p2_009",
+            "primary_text": "LS",
+            "primary_language": "en",
+            "translations": {
+              "en": "LS"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.051261,
+              0.566508,
+              0.067227,
+              0.567102
+            ],
+            "ocr_confidence": 0.55
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_009",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.587292,
+              0.95042,
+              0.62886
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_009",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.786,
+          "confidence_breakdown": {
+            "label": 0.55,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_029",
+          "key": "identity_verified",
+          "label": {
+            "label_id": "auto_label_p2_029",
+            "primary_text": "Identity Verified",
+            "primary_language": "en",
+            "translations": {
+              "en": "Identity Verified",
+              "my": "စစ်နေ"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078992,
+              0.637767,
+              0.170588,
+              0.6538
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_029",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.637173,
+              0.068908,
+              0.650831
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_029",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.84,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_030",
+          "key": "policy_verified",
+          "label": {
+            "label_id": "auto_label_p2_030",
+            "primary_text": "Policy Verified",
+            "primary_language": "en",
+            "translations": {
+              "en": "Policy Verified",
+              "my": "ပေါ်လစီ စစ်ဆေးပြီး"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.548739,
+              0.637767,
+              0.634454,
+              0.65677
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_030",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.520168,
+              0.637173,
+              0.538655,
+              0.650831
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_030",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.84,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_031",
+          "key": "medical_ical_documents_received",
+          "label": {
+            "label_id": "auto_label_p2_031",
+            "primary_text": "Medical ical Documents Received",
+            "primary_language": "en",
+            "translations": {
+              "en": "Medical ical Documents Received",
+              "my": "ဆေးဘက်ဆိုင်ရာ စာရွက်စာတမ်းများ လက်ခံရရှိပြီး"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078151,
+              0.666271,
+              0.298319,
+              0.685867
+            ],
+            "ocr_confidence": 0.9575
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_031",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.665677,
+              0.068908,
+              0.679335
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_031",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.8395,
+          "confidence_breakdown": {
+            "label": 0.9575,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_032",
+          "key": "invoice_received",
+          "label": {
+            "label_id": "auto_label_p2_032",
+            "primary_text": "Invoice Received",
+            "primary_language": "en",
+            "translations": {
+              "en": "Invoice Received",
+              "my": "ငွေတောင်းခံလွှာ လက်ခံရရှိပြီး"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.548739,
+              0.666271,
+              0.678151,
+              0.685273
+            ],
+            "ocr_confidence": 0.955
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_032",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.520168,
+              0.665677,
+              0.538655,
+              0.679335
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_032",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.839,
+          "confidence_breakdown": {
+            "label": 0.955,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_033",
+          "key": "doctor_signature_received",
+          "label": {
+            "label_id": "auto_label_p2_033",
+            "primary_text": "Doctor Signature Received",
+            "primary_language": "en",
+            "translations": {
+              "en": "Doctor Signature Received",
+              "my": "လက်ခံရရှိပြီး"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078992,
+              0.694774,
+              0.230252,
+              0.713183
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_033",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.694181,
+              0.068908,
+              0.707838
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_033",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.84,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_034",
+          "key": "payment_approved",
+          "label": {
+            "label_id": "auto_label_p2_034",
+            "primary_text": "Payment Approved",
+            "primary_language": "en",
+            "translations": {
+              "en": "Payment Approved",
+              "my": "ငွေပေးချေမှု အတည်ပြုပြီး"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.548739,
+              0.694774,
+              0.660504,
+              0.713183
+            ],
+            "ocr_confidence": 0.905
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_034",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.520168,
+              0.694181,
+              0.538655,
+              0.707838
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_034",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.829,
+          "confidence_breakdown": {
+            "label": 0.905,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_035",
+          "key": "claim_completed",
+          "label": {
+            "label_id": "auto_label_p2_035",
+            "primary_text": "Claim Completed",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claim Completed",
+              "my": "ပြီးစီး"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.078992,
+              0.723278,
+              0.176471,
+              0.741686
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_035",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.04958,
+              0.722684,
+              0.068908,
+              0.736342
+            ],
+            "detection_confidence": 0.82
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_035",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 0.82,
+            "method": "rule_based"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.84,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.82,
+            "relationship": 0.82,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_square_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_010",
+          "key": "j",
+          "label": {
+            "label_id": "auto_label_p2_010",
+            "primary_text": "J",
+            "primary_language": "en",
+            "translations": {
+              "en": "J"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.052101,
+              0.735154,
+              0.066387,
+              0.735748
+            ],
+            "ocr_confidence": 0.56
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_010",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.04958,
+              0.763658,
+              0.95042,
+              0.805226
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_010",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.788,
+          "confidence_breakdown": {
+            "label": 0.56,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_011",
+          "key": "declaration",
+          "label": {
+            "label_id": "auto_label_p2_011",
+            "primary_text": "DECLARATION",
+            "primary_language": "en",
+            "translations": {
+              "en": "DECLARATION",
+              "my": "ကြေညာချက်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.110924,
+              0.772565,
+              0.229412,
+              0.796912
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_011",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.051261,
+              0.812945,
+              0.94958,
+              0.864014
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_011",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_012",
+          "key": "claimant_signature",
+          "label": {
+            "label_id": "auto_label_p2_012",
+            "primary_text": "Claimant Signature",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claimant Signature",
+              "my": "တောင်းခံသူ လက်မှတ်"
+            },
+            "semantic_class": "SIGNATURE_LABEL",
+            "bbox": [
+              0.05042,
+              0.880641,
+              0.162185,
+              0.900238
+            ],
+            "ocr_confidence": 0.945
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_012",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.04958,
+              0.902019,
+              0.336975,
+              0.925772
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_012",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "signature",
+          "input_style": "signature",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_signature_presence",
+            "mode": "signature_presence",
+            "languages": [],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.865,
+          "confidence_breakdown": {
+            "label": 0.945,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_013",
+          "key": "printed_name",
+          "label": {
+            "label_id": "auto_label_p2_013",
+            "primary_text": "Printed Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Printed Name"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.357983,
+              0.880641,
+              0.436975,
+              0.887173
+            ],
+            "ocr_confidence": 0.96
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_013",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.356303,
+              0.902019,
+              0.644538,
+              0.925772
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_013",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.868,
+          "confidence_breakdown": {
+            "label": 0.96,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        },
+        {
+          "field_id": "auto_p2_014",
+          "key": "date",
+          "label": {
+            "label_id": "auto_label_p2_014",
+            "primary_text": "Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Date",
+              "my": "နေ့စွဲ"
+            },
+            "semantic_class": "DATE_LABEL",
+            "bbox": [
+              0.663866,
+              0.880641,
+              0.690756,
+              0.900238
+            ],
+            "ocr_confidence": 0.95
+          },
+          "input_region": {
+            "region_id": "auto_region_p2_014",
+            "region_type": "TEXT_INPUT_BOX",
+            "bbox": [
+              0.663866,
+              0.902019,
+              0.951261,
+              0.925772
+            ],
+            "detection_confidence": 0.9
+          },
+          "relationship": {
+            "relationship_id": "auto_rel_p2_014",
+            "type": "BELOW",
+            "confidence": 0.88,
+            "method": "rule_based"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 0.866,
+          "confidence_breakdown": {
+            "label": 0.95,
+            "region": 0.9,
+            "relationship": 0.88,
+            "field_type": 0.9,
+            "key_generation": 0.7,
+            "ocr_selection": 0.55
+          },
+          "review": {
+            "status": "pending",
+            "notes": "Automatically generated; human review required."
+          },
+          "metadata": {
+            "generator": "rule_based_baseline",
+            "visual_detection_source": "opencv_contour"
+          }
+        }
+      ],
+      "unassigned_regions": []
+    }
+  ],
+  "ocr_config": {
+    "default_engine": "tesseract",
+    "languages": [
+      "my",
+      "en"
+    ],
+    "confidence_threshold": 0.45,
+    "digit_normalization": "preserve",
+    "unicode_normalization": "NFC",
+    "preprocessing": [
+      "deskew",
+      "denoise",
+      "contrast",
+      "orientation_correction"
+    ],
+    "engine_options": {
+      "tesseract_languages": "eng+mya",
+      "psm": 3
+    }
+  },
+  "recognition": {
+    "page_count": 2,
+    "auto_match_threshold": 0.9,
+    "manual_review_threshold": 0.75
+  },
+  "review": {
+    "status": "pending",
+    "required": true,
+    "total_fields": 63,
+    "reviewed_fields": 0,
+    "notes": "Rule-based automatic draft. Review every label, region, key, type, relationship, and OCR route before approval."
+  },
+  "metadata": {
+    "generator": "scripts/automatic_template_registration.py",
+    "baseline": "tesseract_opencv_spatial_rules_v1",
+    "tesseract_executable": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe"
+  }
+}

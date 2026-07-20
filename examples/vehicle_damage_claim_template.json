@@ -205,10 +205,10 @@
             "region_id": "region_l-Qij7e7ll",
             "region_type": "INPUT_LINE",
             "bbox": [
-              0.870068,
-              0.046311,
-              0.955471,
-              0.058558
+              0.845702,
+              0.044179,
+              0.954704,
+              0.059548
             ],
             "detection_confidence": 1.0
           },
@@ -278,10 +278,10 @@
             "region_id": "region_frea9wYGtE",
             "region_type": "INPUT_LINE",
             "bbox": [
-              0.868746,
-              0.065279,
-              0.955227,
-              0.077779
+              0.84409,
+              0.063841,
+              0.953269,
+              0.07877
             ],
             "detection_confidence": 1.0
           },
@@ -351,9 +351,9 @@
             "region_id": "region_NYcA7NsiA-",
             "region_type": "INPUT_LINE",
             "bbox": [
-              0.868091,
-              0.083335,
-              0.955882,
+              0.844773,
+              0.082988,
+              0.952031,
               0.097224
             ],
             "detection_confidence": 1.0
@@ -424,9 +424,9 @@
             "region_id": "region_z9oDgrLbrh",
             "region_type": "INPUT_LINE",
             "bbox": [
-              0.868091,
-              0.10278,
-              0.955227,
+              0.843221,
+              0.101045,
+              0.951867,
               0.114354
             ],
             "detection_confidence": 1.0

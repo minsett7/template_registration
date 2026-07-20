@@ -36,3 +36,9 @@ Thumbs.db
 *.log
 *.tmp
 *.temp
+
+#artifacts
+artifacts/
+
+#folders
+data/
