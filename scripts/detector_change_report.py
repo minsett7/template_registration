@@ -175,6 +175,13 @@ def remaining_fire_input_false_positives(report: Path) -> list[dict[str, str]]:
     ]
 
 
+def checkbox_false_positives(report: Path) -> list[dict[str, str]]:
+    return [
+        row for row in read_csv(report / "false_positive_predictions.csv")
+        if row["form_id"] in DEVELOPMENT_IDS and row["prediction_region_type"] == "CHECKBOX"
+    ]
+
+
 def main() -> int:
     args = parse_args()
     before, after = args.before.resolve(), args.after.resolve()
@@ -207,6 +214,10 @@ def main() -> int:
     vehicle_checkboxes = type_comparison["CHECKBOX"]["vehicle_damage_claim"]
     life_checkboxes = type_comparison["CHECKBOX"]["life_insurance_death_claim"]
     remaining_fire = remaining_fire_input_false_positives(after)
+    before_checkbox_rejections = checkbox_rejection_counts(before)
+    after_checkbox_rejections = checkbox_rejection_counts(after)
+    before_checkbox_fp = checkbox_false_positives(before)
+    after_checkbox_fp = checkbox_false_positives(after)
     result = {
         "schema_version": "1.0.0",
         "before_report": str(before),
@@ -215,7 +226,15 @@ def main() -> int:
         "development_aggregate": {"before": aggregate_metrics(before), "after": aggregate_metrics(after)},
         "region_type_detection": type_comparison,
         "candidate_diagnostics": candidate_diagnostics(after),
-        "checkbox_rejection_reason_counts": checkbox_rejection_counts(after),
+        "checkbox_rejection_reason_counts": after_checkbox_rejections,
+        "checkbox_rejection_changes": {
+            reason: {
+                "before": before_checkbox_rejections.get(reason, 0),
+                "after": after_checkbox_rejections.get(reason, 0),
+                "delta": after_checkbox_rejections.get(reason, 0) - before_checkbox_rejections.get(reason, 0),
+            }
+            for reason in sorted(set(before_checkbox_rejections) | set(after_checkbox_rejections))
+        },
         "new_input_line_rejection_reason_counts": emitted_input_rejections(after),
         "vehicle_regression": {
             "f1_delta": vehicle["delta"]["region_f1"],
@@ -242,6 +261,21 @@ def main() -> int:
             "fire": fire_checkboxes,
             "fire_true_positives_recovered": max(0, fire_checkboxes["after"]["tp"] - fire_checkboxes["before"]["tp"]),
             "life": life_checkboxes,
+            "life_true_positives_recovered": max(0, life_checkboxes["after"]["tp"] - life_checkboxes["before"]["tp"]),
+            "vehicle_regression": vehicle_checkboxes["after"] != vehicle_checkboxes["before"],
+            "fire_regression": fire_checkboxes["after"] != {"tp": 11, "fp": 0, "fn": 0},
+            "new_false_positive_count": max(0, len(after_checkbox_fp) - len(before_checkbox_fp)),
+            "after_false_positives": after_checkbox_fp,
+        },
+        "radio_candidate_rejection_change": {
+            "before": before_checkbox_rejections.get("RADIO_CONTROL_CANDIDATE", 0),
+            "after": after_checkbox_rejections.get("RADIO_CONTROL_CANDIDATE", 0),
+            "delta": after_checkbox_rejections.get("RADIO_CONTROL_CANDIDATE", 0) - before_checkbox_rejections.get("RADIO_CONTROL_CANDIDATE", 0),
+        },
+        "ocr_overlap_rejection_change": {
+            "before": before_checkbox_rejections.get("OVERLAPS_OCR_TEXT", 0),
+            "after": after_checkbox_rejections.get("OVERLAPS_OCR_TEXT", 0),
+            "delta": after_checkbox_rejections.get("OVERLAPS_OCR_TEXT", 0) - before_checkbox_rejections.get("OVERLAPS_OCR_TEXT", 0),
         },
         "unrelated_field_changes": unrelated_type_changes(before, after),
         "schema_validation": {"passed": True, "basis": "Benchmark exits non-zero for schema-invalid predictions."},
@@ -293,6 +327,13 @@ def main() -> int:
     ])
     lines.extend(f"- `{key}`: {value}" for key, value in result["checkbox_rejection_reason_counts"].items())
     lines.extend([
+        "", "## Checkbox recovery and arbitration", "",
+        f"- Vehicle checkbox regression: {result['checkbox_change']['vehicle_regression']}",
+        f"- Fire checkbox regression: {result['checkbox_change']['fire_regression']}",
+        f"- Life checkbox true positives recovered: {result['checkbox_change']['life_true_positives_recovered']}",
+        f"- New checkbox false positives: {result['checkbox_change']['new_false_positive_count']}",
+        f"- Radio-candidate rejections before/after/delta: {result['radio_candidate_rejection_change']['before']} / {result['radio_candidate_rejection_change']['after']} / {result['radio_candidate_rejection_change']['delta']:+d}",
+        f"- OCR-overlap rejections before/after/delta: {result['ocr_overlap_rejection_change']['before']} / {result['ocr_overlap_rejection_change']['after']} / {result['ocr_overlap_rejection_change']['delta']:+d}",
         "", "## Vehicle regression", "",
         f"- F1 delta: {result['vehicle_regression']['f1_delta']:+.6f}",
         f"- Mean IoU delta: {result['vehicle_regression']['mean_iou_delta']:+.6f}",

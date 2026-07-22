@@ -1281,7 +1281,7 @@ def main() -> int:
         },
         "metadata": {
             "generator": "scripts/automatic_template_registration.py",
-            "baseline": "tesseract_opencv_spatial_rules_v2_1_checkbox_v1",
+            "baseline": "tesseract_opencv_spatial_rules_v2_1_life_checkbox_recovery_v1",
             "tesseract_executable": command,
         },
     }

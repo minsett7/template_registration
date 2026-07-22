@@ -38,10 +38,13 @@ from candidate_detection import (  # noqa: E402
     merge_line_segments,
 )
 from run_baseline_benchmark import filter_forms, verify_required_files  # noqa: E402
+from automatic_template_registration import detect_radio_circles  # noqa: E402
 from checkbox_detection import (  # noqa: E402
     REJECTION_CHARACTER,
     REJECTION_OCR,
     REJECTION_TABLE,
+    arbitrate_control_shape,
+    calculate_control_shape_features,
     detect_checkboxes,
 )
 from analyze_residual_geometry import (  # noqa: E402
@@ -442,6 +445,65 @@ class CheckboxDetectionTests(unittest.TestCase):
         result = detect_checkboxes(image)
         self.assertEqual(len(result["filtered"]), 1)
 
+    def test_loose_ocr_box_does_not_reject_square_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (142, 182), (0, 0, 0), 2)
+        result = detect_checkboxes(image, ocr_items=[("option", (116, 156, 205, 187))])
+        self.assertEqual(len(result["filtered"]), 1)
+        self.assertTrue(result["filtered"][0].features["ocr_likely_adjacent_option_text"])
+
+    def test_ocr_touching_border_is_not_hard_rejection(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (142, 182), (0, 0, 0), 2)
+        result = detect_checkboxes(image, ocr_items=[("edge", (116, 158, 123, 184))])
+        self.assertEqual(len(result["filtered"]), 1)
+        self.assertTrue(result["filtered"][0].features["ocr_border_only_overlap"])
+
+    def test_adjacent_option_ocr_may_slightly_overlap_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (142, 182), (0, 0, 0), 2)
+        result = detect_checkboxes(image, ocr_items=[("Home", (139, 158, 205, 185))])
+        self.assertEqual(len(result["filtered"]), 1)
+        self.assertTrue(result["filtered"][0].features["ocr_likely_adjacent_option_text"])
+
+    def test_ocr_centered_inside_ink_rejects_text_glyph(self) -> None:
+        image = self.canvas()
+        cv2.putText(image, "O", (120, 185), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 2, cv2.LINE_AA)
+        result = detect_checkboxes(image, ocr_items=[("O", (118, 160, 142, 188))])
+        self.assertEqual(result["filtered"], [])
+        self.assertTrue(any(REJECTION_OCR in item.rejection_reasons for item in result["rejected"]))
+
+    @staticmethod
+    def shape_for(image: np.ndarray) -> dict[str, float | int]:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        edges = cv2.Canny(gray, 35, 120)
+        contours, _ = cv2.findContours(edges, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        contour = max(contours, key=cv2.contourArea)
+        x, y, width, height = cv2.boundingRect(contour)
+        return calculate_control_shape_features(contour, (x, y, x + width, y + height))
+
+    def test_square_scores_higher_as_checkbox_than_radio(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (144, 184), (0, 0, 0), 2)
+        result = arbitrate_control_shape(self.shape_for(image), 1.0, 1.0, 1.0, 1.0, True)
+        self.assertGreater(result["checkbox_score"], result["radio_score"])
+        self.assertEqual(result["selected_control_type"], "CHECKBOX")
+
+    def test_circle_scores_higher_as_radio_than_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.circle(image, (132, 172), 12, (0, 0, 0), 2)
+        result = arbitrate_control_shape(self.shape_for(image), 1.0, 1.0, 1.0, 1.0, True)
+        self.assertGreater(result["radio_score"], result["checkbox_score"])
+        self.assertEqual(result["selected_control_type"], "RADIO_CONTROL_CANDIDATE")
+
+    def test_ambiguous_control_arbitration_is_deterministic(self) -> None:
+        image = self.canvas()
+        cv2.ellipse(image, (132, 172), (12, 10), 0, 0, 360, (0, 0, 0), 2)
+        shape = self.shape_for(image)
+        first = arbitrate_control_shape(shape, 0.9, 0.8, 1.0, 0.9, False)
+        second = arbitrate_control_shape(shape, 0.9, 0.8, 1.0, 0.9, False)
+        self.assertEqual(first, second)
+
     def test_rectangular_text_field_is_not_checkbox(self) -> None:
         image = self.canvas()
         cv2.rectangle(image, (100, 160), (360, 205), (0, 0, 0), 2)
@@ -505,6 +567,44 @@ class CheckboxDetectionTests(unittest.TestCase):
         fixture[920:965, 610:665] = source[920:965, 610:665]
         result = detect_checkboxes(fixture)
         self.assertTrue(any(item.bbox[0] <= 624 <= item.bbox[2] and item.bbox[1] <= 930 <= item.bbox[3] for item in result["filtered"]))
+
+    def assert_development_checkbox_matches(self, image_path: Path, truth_path: Path, page_number: int, expected: int) -> None:
+        image = cv2.imread(str(image_path))
+        self.assertIsNotNone(image)
+        result = detect_checkboxes(image, radio_circles=detect_radio_circles(image))
+        height, width = image.shape[:2]
+        predicted = [
+            (item.bbox[0] / width, item.bbox[1] / height, item.bbox[2] / width, item.bbox[3] / height)
+            for item in result["filtered"]
+        ]
+        template = json.loads(truth_path.read_text(encoding="utf-8"))
+        page = next(item for item in template["pages"] if item["page_number"] == page_number)
+        truth = [tuple(field["input_region"]["bbox"]) for field in page["fields"] if field["input_region"]["region_type"] == "CHECKBOX"]
+        matched = sum(any(self.normalized_iou(expected_box, actual_box) >= 0.4 for actual_box in predicted) for expected_box in truth)
+        self.assertEqual((len(truth), matched), (expected, expected))
+
+    @staticmethod
+    def normalized_iou(first, second) -> float:
+        overlap = max(0.0, min(first[2], second[2]) - max(first[0], second[0])) * max(0.0, min(first[3], second[3]) - max(first[1], second[1]))
+        first_area = (first[2] - first[0]) * (first[3] - first[1])
+        second_area = (second[2] - second[0]) * (second[3] - second[1])
+        return overlap / max(1e-12, first_area + second_area - overlap)
+
+    def test_vehicle_seven_checkbox_regions_remain_detectable(self) -> None:
+        self.assert_development_checkbox_matches(
+            ROOT / "data" / "Vehicle Damage Claim Form - Page(2).png",
+            ROOT / "examples" / "vehicle_damage_claim_template.json",
+            2,
+            7,
+        )
+
+    def test_fire_eleven_checkbox_regions_remain_detectable(self) -> None:
+        self.assert_development_checkbox_matches(
+            ROOT / "data" / "evaluation_pages" / "fire_insurance_claim_page_1.png",
+            ROOT / "examples" / "fire_insurance_claim_template.json",
+            1,
+            11,
+        )
 
     def test_checkbox_results_are_deterministic(self) -> None:
         image = self.canvas()

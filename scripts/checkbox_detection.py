@@ -31,6 +31,19 @@ CHECKBOX_PARAMETERS = {
     "min_side_occupancy": 0.18,
     "min_closed_sides": 3,
     "max_ocr_overlap_ratio": 0.97,
+    "ocr_border_only_min_fraction": 0.6,
+    "ocr_border_only_max_interior_ink": 0.08,
+    "ocr_adjacent_min_token_width_ratio": 1.35,
+    "ocr_glyph_min_checkbox_overlap": 0.75,
+    "ocr_glyph_min_token_overlap": 0.65,
+    "ocr_glyph_min_interior_ink": 0.18,
+    "ocr_glyph_min_size_ratio": 0.6,
+    "ocr_glyph_max_size_ratio": 1.5,
+    "ocr_penalty_weight": 0.16,
+    "ocr_border_only_penalty_multiplier": 0.15,
+    "ocr_adjacent_penalty_multiplier": 0.25,
+    "ocr_control_misread_penalty_multiplier": 0.2,
+    "ocr_hard_rejection_penalty": 0.1,
     "table_containment_ratio": 0.9,
     "duplicate_min_iou": 0.62,
     "duplicate_min_containment": 0.86,
@@ -50,6 +63,24 @@ CHECKBOX_PARAMETERS = {
     "group_max_gap_normalized": 0.18,
     "nearby_ocr_max_distance_normalized": 0.12,
     "radio_exclusion_distance_ratio": 1.2,
+    "shape_approximation_epsilon_ratio": 0.035,
+    "corner_score_tolerance": 4.0,
+    "radial_cv_tolerance": 0.28,
+    "min_checkbox_shape_score": 0.58,
+    "min_radio_shape_score": 0.58,
+    "control_arbitration_margin": 0.08,
+    "radio_hough_bonus": 0.08,
+    "checkbox_weight_rectangularity": 0.2,
+    "checkbox_weight_corners": 0.2,
+    "checkbox_weight_straight_edges": 0.1,
+    "checkbox_weight_aspect": 0.1,
+    "checkbox_weight_border": 0.15,
+    "checkbox_weight_blank_interior": 0.15,
+    "checkbox_weight_solidity": 0.1,
+    "radio_weight_circularity": 0.35,
+    "radio_weight_ellipse_fit": 0.25,
+    "radio_weight_radial_distribution": 0.2,
+    "radio_weight_lack_of_corners": 0.2,
     "aspect_score_tolerance": 0.5,
     "border_score_target_multiplier": 2.0,
     "score_weight_aspect": 0.25,
@@ -212,6 +243,194 @@ def _nearest_ocr(bbox: BBox, ocr_items: Sequence[tuple[str, BBox]], diagonal: fl
     return text, _bbox_distance(bbox, text_bbox) / max(1.0, diagonal), _intersection(bbox, text_bbox) / _area(bbox)
 
 
+def calculate_ocr_overlap_features(
+    bbox: BBox,
+    ocr_items: Sequence[tuple[str, BBox]],
+    interior_ink_density: float,
+) -> dict[str, object]:
+    """Describe OCR/control overlap without assuming every overlap is text."""
+    checkbox_area = _area(bbox)
+    cx, cy = _center(bbox)
+    width, height = max(1, bbox[2] - bbox[0]), max(1, bbox[3] - bbox[1])
+    band = max(1, round(min(width, height) * CHECKBOX_PARAMETERS["border_band_ratio"]))
+    interior_bbox = (bbox[0] + band, bbox[1] + band, bbox[2] - band, bbox[3] - band)
+    overlaps = []
+    for text, token_bbox in ocr_items:
+        overlap = _intersection(bbox, token_bbox)
+        if overlap <= 0:
+            continue
+        token_area = _area(token_bbox)
+        token_center = _center(token_bbox)
+        interior_overlap = _intersection(interior_bbox, token_bbox)
+        overlaps.append({
+            "text": text,
+            "bbox": token_bbox,
+            "intersection": overlap,
+            "over_checkbox": overlap / checkbox_area,
+            "over_token": overlap / token_area,
+            "center_inside": bbox[0] <= token_center[0] <= bbox[2] and bbox[1] <= token_center[1] <= bbox[3],
+            "border_fraction": max(0.0, overlap - interior_overlap) / overlap,
+            "width_ratio": (token_bbox[2] - token_bbox[0]) / width,
+            "height_ratio": (token_bbox[3] - token_bbox[1]) / height,
+            "center_distance": float(np.hypot(cx - token_center[0], cy - token_center[1])) / max(1.0, float(np.hypot(width, height))),
+        })
+    best = max(overlaps, key=lambda item: (item["intersection"], item["over_checkbox"], item["text"]), default=None)
+    if best is None:
+        return {
+            "checkbox_area": checkbox_area,
+            "ocr_intersection_area": 0, "ocr_over_checkbox_ratio": 0.0,
+            "ocr_over_token_ratio": 0.0, "ocr_center_inside_control": False,
+            "ocr_interior_ink_overlap": 0.0, "ocr_border_only_overlap": False,
+            "ocr_token_width_ratio": 0.0, "ocr_token_height_ratio": 0.0,
+            "ocr_center_distance_ratio": 1.0, "ocr_likely_adjacent_option_text": False,
+            "ocr_overlapping_box_count": 0, "ocr_genuine_content_inside": False,
+            "ocr_control_misread_as_glyph": False,
+            "final_ocr_penalty": 0.0,
+        }
+    border_only = (
+        best["border_fraction"] >= CHECKBOX_PARAMETERS["ocr_border_only_min_fraction"]
+        and interior_ink_density <= CHECKBOX_PARAMETERS["ocr_border_only_max_interior_ink"]
+    )
+    adjacent = (
+        not best["center_inside"]
+        or best["width_ratio"] >= CHECKBOX_PARAMETERS["ocr_adjacent_min_token_width_ratio"]
+    ) and interior_ink_density <= CHECKBOX_PARAMETERS["ocr_glyph_min_interior_ink"]
+    comparable_size = (
+        CHECKBOX_PARAMETERS["ocr_glyph_min_size_ratio"] <= best["width_ratio"] <= CHECKBOX_PARAMETERS["ocr_glyph_max_size_ratio"]
+        and CHECKBOX_PARAMETERS["ocr_glyph_min_size_ratio"] <= best["height_ratio"] <= CHECKBOX_PARAMETERS["ocr_glyph_max_size_ratio"]
+    )
+    genuine_inside = (
+        best["center_inside"]
+        and comparable_size
+        and best["over_checkbox"] >= CHECKBOX_PARAMETERS["ocr_glyph_min_checkbox_overlap"]
+        and best["over_token"] >= CHECKBOX_PARAMETERS["ocr_glyph_min_token_overlap"]
+        and interior_ink_density >= CHECKBOX_PARAMETERS["ocr_glyph_min_interior_ink"]
+    )
+    control_misread = (
+        best["center_inside"]
+        and comparable_size
+        and best["over_checkbox"] >= CHECKBOX_PARAMETERS["ocr_glyph_min_checkbox_overlap"]
+        and interior_ink_density <= CHECKBOX_PARAMETERS["ocr_border_only_max_interior_ink"]
+    )
+    penalty_multiplier = 1.0
+    if border_only:
+        penalty_multiplier *= CHECKBOX_PARAMETERS["ocr_border_only_penalty_multiplier"]
+    if adjacent:
+        penalty_multiplier *= CHECKBOX_PARAMETERS["ocr_adjacent_penalty_multiplier"]
+    if control_misread:
+        penalty_multiplier *= CHECKBOX_PARAMETERS["ocr_control_misread_penalty_multiplier"]
+    penalty = best["over_checkbox"] * CHECKBOX_PARAMETERS["ocr_penalty_weight"] * penalty_multiplier
+    return {
+        "checkbox_area": checkbox_area,
+        "ocr_intersection_area": int(best["intersection"]),
+        "ocr_over_checkbox_ratio": round(float(best["over_checkbox"]), 6),
+        "ocr_over_token_ratio": round(float(best["over_token"]), 6),
+        "ocr_center_inside_control": bool(best["center_inside"]),
+        "ocr_interior_ink_overlap": round(float(interior_ink_density if best["over_checkbox"] else 0.0), 6),
+        "ocr_border_only_overlap": bool(border_only),
+        "ocr_token_width_ratio": round(float(best["width_ratio"]), 6),
+        "ocr_token_height_ratio": round(float(best["height_ratio"]), 6),
+        "ocr_center_distance_ratio": round(float(best["center_distance"]), 6),
+        "ocr_likely_adjacent_option_text": bool(adjacent),
+        "ocr_overlapping_box_count": len(overlaps),
+        "ocr_genuine_content_inside": bool(genuine_inside),
+        "ocr_control_misread_as_glyph": bool(control_misread),
+        "final_ocr_penalty": round(float(penalty), 6),
+    }
+
+
+def calculate_control_shape_features(contour: np.ndarray, bbox: BBox) -> dict[str, float | int]:
+    contour_area = float(cv2.contourArea(contour))
+    perimeter = float(cv2.arcLength(contour, True))
+    width, height = max(1, bbox[2] - bbox[0]), max(1, bbox[3] - bbox[1])
+    rectangularity = min(1.0, contour_area / max(1.0, width * height))
+    circularity = min(1.0, 4.0 * np.pi * contour_area / max(1.0, perimeter * perimeter))
+    polygon = cv2.approxPolyDP(contour, CHECKBOX_PARAMETERS["shape_approximation_epsilon_ratio"] * perimeter, True)
+    corner_count = len(polygon)
+    corner_score = max(0.0, 1.0 - abs(corner_count - 4) / CHECKBOX_PARAMETERS["corner_score_tolerance"])
+    points = contour.reshape(-1, 2).astype(np.float32)
+    center = np.mean(points, axis=0) if len(points) else np.array([0.0, 0.0])
+    distances = np.linalg.norm(points - center, axis=1) if len(points) else np.array([0.0])
+    radial_cv = float(np.std(distances) / max(0.001, np.mean(distances)))
+    radial_distribution = max(0.0, 1.0 - radial_cv / CHECKBOX_PARAMETERS["radial_cv_tolerance"])
+    ellipse_fit_quality = 0.0
+    if len(contour) >= 5:
+        _, axes, _ = cv2.fitEllipse(contour)
+        ellipse_area = np.pi * axes[0] * axes[1] / 4.0
+        ellipse_fit_quality = max(0.0, 1.0 - abs(contour_area - ellipse_area) / max(1.0, contour_area, ellipse_area))
+    return {
+        "rectangularity": round(rectangularity, 6),
+        "circularity": round(circularity, 6),
+        "corner_count": corner_count,
+        "corner_score": round(corner_score, 6),
+        "straight_edge_evidence": round(corner_score, 6),
+        "rectangle_fit_quality": round(rectangularity, 6),
+        "rectangle_fit_error": round(1.0 - rectangularity, 6),
+        "ellipse_fit_quality": round(ellipse_fit_quality, 6),
+        "circle_fit_error": round(1.0 - radial_distribution, 6),
+        "radial_border_distribution": round(radial_distribution, 6),
+        "rounded_contour_evidence": round(radial_distribution * (1.0 - corner_score), 6),
+    }
+
+
+def arbitrate_control_shape(
+    shape: dict[str, float | int],
+    aspect_score: float,
+    border_score: float,
+    blank_interior_score: float,
+    solidity: float,
+    overlaps_hough_circle: bool,
+) -> dict[str, object]:
+    # Some thin/broken rectangular borders have near-zero signed contour area
+    # even though their four border bands are strong. Combine contour fit with
+    # border/aspect evidence so those controls are not treated as absent.
+    rectangularity_evidence = max(float(shape["rectangularity"]), border_score * aspect_score)
+    straight_edge_evidence = max(float(shape["straight_edge_evidence"]), border_score * aspect_score)
+    checkbox_score = (
+        CHECKBOX_PARAMETERS["checkbox_weight_rectangularity"] * rectangularity_evidence
+        + CHECKBOX_PARAMETERS["checkbox_weight_corners"] * float(shape["corner_score"])
+        + CHECKBOX_PARAMETERS["checkbox_weight_straight_edges"] * straight_edge_evidence
+        + CHECKBOX_PARAMETERS["checkbox_weight_aspect"] * aspect_score
+        + CHECKBOX_PARAMETERS["checkbox_weight_border"] * border_score
+        + CHECKBOX_PARAMETERS["checkbox_weight_blank_interior"] * blank_interior_score
+        + CHECKBOX_PARAMETERS["checkbox_weight_solidity"] * min(1.0, solidity)
+    )
+    radio_score = (
+        CHECKBOX_PARAMETERS["radio_weight_circularity"] * float(shape["circularity"])
+        + CHECKBOX_PARAMETERS["radio_weight_ellipse_fit"] * float(shape["ellipse_fit_quality"])
+        + CHECKBOX_PARAMETERS["radio_weight_radial_distribution"] * float(shape["radial_border_distribution"])
+        + CHECKBOX_PARAMETERS["radio_weight_lack_of_corners"] * (1.0 - float(shape["corner_score"]))
+        + (CHECKBOX_PARAMETERS["radio_hough_bonus"] if overlaps_hough_circle else 0.0)
+    )
+    checkbox_score, radio_score = min(1.0, checkbox_score), min(1.0, radio_score)
+    margin = CHECKBOX_PARAMETERS["control_arbitration_margin"]
+    reasons = []
+    if checkbox_score >= CHECKBOX_PARAMETERS["min_checkbox_shape_score"] and checkbox_score - radio_score >= margin:
+        selected = "CHECKBOX"
+        reasons.append("CHECKBOX_GEOMETRY_STRONGER")
+    elif radio_score >= CHECKBOX_PARAMETERS["min_radio_shape_score"] and radio_score - checkbox_score >= margin:
+        selected = "RADIO_CONTROL_CANDIDATE"
+        reasons.append("RADIO_GEOMETRY_STRONGER")
+    elif max(checkbox_score, radio_score) >= min(CHECKBOX_PARAMETERS["min_checkbox_shape_score"], CHECKBOX_PARAMETERS["min_radio_shape_score"]):
+        selected = "CHECKBOX" if checkbox_score >= radio_score else "RADIO_CONTROL_CANDIDATE"
+        reasons.append("AMBIGUOUS_CONTROL_SHAPE")
+    else:
+        selected = "NEITHER"
+        reasons.append("INSUFFICIENT_CONTROL_SHAPE_EVIDENCE")
+    if overlaps_hough_circle:
+        reasons.append("HOUGH_CIRCLE_OVERLAP")
+    return {
+        "checkbox_score": round(float(checkbox_score), 6),
+        "radio_score": round(float(radio_score), 6),
+        "selected_control_type": selected,
+        "arbitration_confidence": round(abs(float(checkbox_score) - float(radio_score)), 6),
+        "arbitration_reasons": reasons,
+        "arbitration_review_required": "AMBIGUOUS_CONTROL_SHAPE" in reasons,
+        "rectangularity_evidence": round(float(rectangularity_evidence), 6),
+        "straight_edge_arbitration_evidence": round(float(straight_edge_evidence), 6),
+    }
+
+
 def _similar_neighbors(candidate: CheckboxCandidate, candidates: Sequence[CheckboxCandidate]) -> tuple[int, int, int]:
     row, column, total = 0, 0, 0
     cx, cy = _center(candidate.bbox)
@@ -267,6 +486,22 @@ def _duplicates(first: CheckboxCandidate, second: CheckboxCandidate) -> bool:
             and _center_distance(first.bbox, second.bbox)
             <= max(first.width, first.height, second.width, second.height) * CHECKBOX_PARAMETERS["duplicate_max_center_distance_ratio"]
         )
+    )
+
+
+def _duplicate_priority(candidate: CheckboxCandidate) -> tuple[float | int | str, ...]:
+    """Prefer inner rectangular evidence when Hough falsely overlaps a square."""
+    arbitrated_hough_checkbox = (
+        bool(candidate.features.get("overlaps_radio_candidate"))
+        and candidate.features.get("selected_control_type") == "CHECKBOX"
+    )
+    return (
+        0 if arbitrated_hough_checkbox else 1,
+        _area(candidate.bbox) if arbitrated_hough_checkbox else -_area(candidate.bbox),
+        -candidate.confidence,
+        candidate.bbox[1],
+        candidate.bbox[0],
+        candidate.candidate_id,
     )
 
 
@@ -336,15 +571,18 @@ def detect_checkboxes(
         aspect_score = max(0.0, 1.0 - abs(1.0 - candidate.aspect_ratio) / CHECKBOX_PARAMETERS["aspect_score_tolerance"])
         border_score = min(1.0, border_density / max(0.001, CHECKBOX_PARAMETERS["min_border_density"] * CHECKBOX_PARAMETERS["border_score_target_multiplier"]))
         interior_score = max(0.0, 1.0 - interior_density / max(0.001, CHECKBOX_PARAMETERS["max_interior_ink_density"]))
-        score = (
-            CHECKBOX_PARAMETERS["score_weight_aspect"] * aspect_score
-            + CHECKBOX_PARAMETERS["score_weight_border"] * border_score
-            + CHECKBOX_PARAMETERS["score_weight_interior"] * interior_score
-            + CHECKBOX_PARAMETERS["score_weight_closed_sides"] * (closed_sides / 4.0)
-            + CHECKBOX_PARAMETERS["score_weight_solidity"] * min(1.0, solidity)
-            + CHECKBOX_PARAMETERS["score_weight_ocr_clearance"] * (1.0 - min(1.0, ocr_overlap))
+        shape_features = calculate_control_shape_features(contour, candidate.bbox)
+        arbitration = arbitrate_control_shape(
+            shape_features,
+            aspect_score,
+            border_score,
+            interior_score,
+            solidity,
+            overlaps_radio,
         )
-        candidate.confidence = round(score, 6)
+        ocr_features = calculate_ocr_overlap_features(candidate.bbox, ocr_items, interior_density)
+        final_score = max(0.0, float(arbitration["checkbox_score"]) - float(ocr_features["final_ocr_penalty"]))
+        candidate.confidence = round(final_score, 6)
         candidate.features.update({
             "border_density": round(border_density, 6),
             "interior_ink_density": round(interior_density, 6),
@@ -363,7 +601,12 @@ def detect_checkboxes(
             "inside_section_container": inside_section,
             "character_box_pattern": character_pattern,
             "overlaps_radio_candidate": overlaps_radio,
+            **shape_features,
+            **arbitration,
+            **ocr_features,
         })
+        # Rejection order is deliberate: impossible dimensions and geometric
+        # shape evidence are resolved before control arbitration and OCR.
         if candidate.width < CHECKBOX_PARAMETERS["min_width_px"] or candidate.height < CHECKBOX_PARAMETERS["min_height_px"] or candidate.normalized_width < CHECKBOX_PARAMETERS["min_normalized_width"] or candidate.normalized_height < CHECKBOX_PARAMETERS["min_normalized_height"]:
             candidate.reject(REJECTION_TOO_SMALL)
         if candidate.normalized_width > CHECKBOX_PARAMETERS["max_normalized_width"] or candidate.normalized_height > CHECKBOX_PARAMETERS["max_normalized_height"]:
@@ -376,19 +619,22 @@ def detect_checkboxes(
             candidate.reject(REJECTION_INTERIOR)
         if not closed_contour:
             candidate.reject(REJECTION_OPEN)
-        if ocr_overlap > CHECKBOX_PARAMETERS["max_ocr_overlap_ratio"]:
+        if arbitration["selected_control_type"] == "RADIO_CONTROL_CANDIDATE":
+            candidate.reject(REJECTION_RADIO)
+        if (
+            ocr_features["ocr_genuine_content_inside"]
+            and float(ocr_features["final_ocr_penalty"]) >= CHECKBOX_PARAMETERS["ocr_hard_rejection_penalty"]
+        ):
             candidate.reject(REJECTION_OCR)
         if inside_table:
             candidate.reject(REJECTION_TABLE)
         if character_pattern:
             candidate.reject(REJECTION_CHARACTER)
-        if overlaps_radio:
-            candidate.reject(REJECTION_RADIO)
-        if score < CHECKBOX_PARAMETERS["min_checkbox_score"]:
+        if final_score < CHECKBOX_PARAMETERS["min_checkbox_score"]:
             candidate.reject(REJECTION_SCORE)
 
     accepted: list[CheckboxCandidate] = []
-    for candidate in sorted(candidates, key=lambda item: (-item.confidence, item.bbox[1], item.bbox[0], item.candidate_id)):
+    for candidate in sorted(candidates, key=_duplicate_priority):
         if not candidate.accepted:
             continue
         duplicate = next((item for item in accepted if _duplicates(candidate, item)), None)
