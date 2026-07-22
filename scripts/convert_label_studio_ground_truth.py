@@ -58,7 +58,7 @@ class Relation:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", choices=["fire", "health", "health_new", "all"], default="all")
+    parser.add_argument("--profile", choices=["fire", "health", "health_new", "death", "all"], default="all")
     parser.add_argument("--profiles", type=Path, default=ROOT / "configs" / "ground_truth_profiles.json")
     parser.add_argument("--schema", type=Path, default=ROOT / "schemas" / "template.schema.json")
     return parser.parse_args()

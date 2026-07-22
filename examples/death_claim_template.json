@@ -1,0 +1,2375 @@
+{
+  "schema_version": "1.0.0",
+  "template_id": "tpl_life_insurance_death_claim_v1",
+  "template_name": "Life Insurance Death Claim Form",
+  "template_code": "life_insurance_death_claim",
+  "version": "1.0",
+  "document_class": "life_insurance_death_claim",
+  "status": "testing",
+  "description": "Two-page bilingual life insurance death claim form.",
+  "department": "Life Claims",
+  "languages": [
+    "my",
+    "en"
+  ],
+  "coordinate_system": {
+    "type": "normalized_0_1",
+    "origin": "top_left",
+    "bbox_order": "x_min_y_min_x_max_y_max"
+  },
+  "source": {
+    "blank_document_id": "life_insurance_death_claim_blank_v1",
+    "original_filename": "life_insurance_claim_form.pdf",
+    "mime_type": "application/pdf"
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "page_number": 1,
+      "source_file": "life_insurance_claim_form_rendered/life_insurance_claim_form_page_1.png",
+      "width_px": 1654,
+      "height_px": 2339,
+      "rotation_degrees": 0,
+      "anchors": [
+        {
+          "anchor_id": "anchor_p1_01",
+          "text": "Life Insurance Death Claim Form",
+          "language": "en",
+          "bbox": [
+            0.277646,
+            0.041805,
+            0.722091,
+            0.061961
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 1.0
+        },
+        {
+          "anchor_id": "anchor_p1_02",
+          "text": "အာမခံထားသူနှင့် တောင်းခံမှုဆိုင်ရာအချက်အလက်များ (Policy & Claim Information)",
+          "language": "en",
+          "bbox": [
+            0.093956,
+            0.114964,
+            0.681975,
+            0.134373
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p1_03",
+          "text": "သေဆုံးမှုဆိုင်ရာ အသေးစိတ်အချက်အလက်များ (Deceased Details)",
+          "language": "en",
+          "bbox": [
+            0.093956,
+            0.28965,
+            0.565849,
+            0.308313
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p1_04",
+          "text": "ဆေးကုသမှုနှင့် ဆေးရုံတက်ရောက်မှုအခြေအနေ (Medical & Hospitalization Details)",
+          "language": "en",
+          "bbox": [
+            0.093956,
+            0.489717,
+            0.684086,
+            0.509873
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p1_05",
+          "text": "အကျိူးခံစားခွင့်တောင်းခံသူ၏ အချက်အလက်များ ( Claimant Information)",
+          "language": "en",
+          "bbox": [
+            0.093956,
+            0.718898,
+            0.612299,
+            0.738308
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p1_06",
+          "text": "ငွေလွှဲပြောင်းပေးရမည့် ဘဏ်စာရင်းအချက်အလက်များ (Bank Account Details)",
+          "language": "en",
+          "bbox": [
+            0.091703,
+            0.874448,
+            0.655814,
+            0.897046
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "sec_p1_policy_claim_information",
+          "title": "အာမခံထားသူနှင့် တောင်းခံမှုဆိုင်ရာအချက်အလက်များ (Policy & Claim Information)",
+          "bbox": [
+            0.093956,
+            0.114964,
+            0.681975,
+            0.134373
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p1_deceased_details",
+          "title": "သေဆုံးမှုဆိုင်ရာ အသေးစိတ်အချက်အလက်များ (Deceased Details)",
+          "bbox": [
+            0.093956,
+            0.28965,
+            0.565849,
+            0.308313
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p1_medical_hospitalization_details",
+          "title": "ဆေးကုသမှုနှင့် ဆေးရုံတက်ရောက်မှုအခြေအနေ (Medical & Hospitalization Details)",
+          "bbox": [
+            0.093956,
+            0.489717,
+            0.684086,
+            0.509873
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p1_claimant_information",
+          "title": "အကျိူးခံစားခွင့်တောင်းခံသူ၏ အချက်အလက်များ ( Claimant Information)",
+          "bbox": [
+            0.093956,
+            0.718898,
+            0.612299,
+            0.738308
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p1_bank_account_details",
+          "title": "ငွေလွှဲပြောင်းပေးရမည့် ဘဏ်စာရင်းအချက်အလက်များ (Bank Account Details)",
+          "bbox": [
+            0.091703,
+            0.874448,
+            0.655814,
+            0.897046
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "fields": [
+        {
+          "field_id": "fld_policy_number",
+          "key": "policy_number",
+          "label": {
+            "label_id": "label_MSMCQ-l9gA",
+            "primary_text": "Policy Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Policy Number",
+              "my": "ပေါ်လစီအမှတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.507722,
+              0.147117,
+              0.612871,
+              0.177391
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_NELDVv69q5",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.722812,
+              0.143503,
+              0.937148,
+              0.179782
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_policy_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "policy_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_policy_claim_information"
+        },
+        {
+          "field_id": "fld_claim_number",
+          "key": "claim_number",
+          "label": {
+            "label_id": "label_39RCS41LzJ",
+            "primary_text": "Claim Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claim Number",
+              "my": "တောင်းခံမှုအမှတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066039,
+              0.148103,
+              0.174532,
+              0.177456
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_1ljgrZ33r9",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.143503,
+              0.495936,
+              0.179782
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claim_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "claim_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_policy_claim_information"
+        },
+        {
+          "field_id": "fld_life_insured_name",
+          "key": "life_insured_name",
+          "label": {
+            "label_id": "label_eZzOZBdyv6",
+            "primary_text": "Life Insured Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Life Insured Name",
+              "my": "အာမခံထားသူအမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.065096,
+              0.187463,
+              0.194344,
+              0.218151
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_cMun9-jr9j",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.28388,
+              0.183813,
+              0.498216,
+              0.220092
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_life_insured_name",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_policy_claim_information"
+        },
+        {
+          "field_id": "fld_sum_insured",
+          "key": "sum_insured",
+          "label": {
+            "label_id": "label_ZjVf75mqA0",
+            "primary_text": "Sum Insured",
+            "primary_language": "en",
+            "translations": {
+              "en": "Sum Insured",
+              "my": "အာမခံထားငွေ (ကျပ်)"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.50622,
+              0.187482,
+              0.63991,
+              0.217755
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_KgetYhOTp7",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.725092,
+              0.184619,
+              0.939428,
+              0.220898
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_sum_insured",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "currency",
+          "input_style": "numeric_handwriting",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "digits",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_policy_claim_information"
+        },
+        {
+          "field_id": "fld_life_insured_nrc_national_id",
+          "key": "life_insured_nrc_national_id",
+          "label": {
+            "label_id": "label_klth_gH8Ns",
+            "primary_text": "Insured NRC / National ID",
+            "primary_language": "en",
+            "translations": {
+              "en": "Insured NRC / National ID",
+              "my": "အာမခံထားသူ၏မှတ်ပုံတင်အမှတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.067203,
+              0.228158,
+              0.244345,
+              0.273269
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_35A02_yxTu",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.226772,
+              0.495936,
+              0.275027
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_life_insured_nrc_national_id",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "nrc_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_life_insured_nrc_national_id_nrc",
+                "type": "nrc_number",
+                "parameters": {
+                  "allow_myanmar_digits": true
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_policy_claim_information"
+        },
+        {
+          "field_id": "fld_life_insured_date_of_birth_age",
+          "key": "life_insured_date_of_birth_age",
+          "label": {
+            "label_id": "label_XkRO-pqCRB",
+            "primary_text": "Insured Date of Birth / Age",
+            "primary_language": "en",
+            "translations": {
+              "en": "Insured Date of Birth / Age",
+              "my": "မွေးသက္ကရာဇ် / အသက်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.508473,
+              0.236344,
+              0.692485,
+              0.269273
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_f2Q3e9XHHf",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.723952,
+              0.226581,
+              0.938288,
+              0.272839
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_life_insured_date_of_birth_age",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_policy_claim_information"
+        },
+        {
+          "field_id": "fld_time_of_death",
+          "key": "time_of_death",
+          "label": {
+            "label_id": "label_J09z8J9CCG",
+            "primary_text": "Time of Death",
+            "primary_language": "en",
+            "translations": {
+              "en": "Time of Death",
+              "my": "သေဆုံးသည့်အချိန်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.504718,
+              0.318666,
+              0.630897,
+              0.351595
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_h18QjKnR_z",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.723952,
+              0.318256,
+              0.938288,
+              0.355533
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_time_of_death",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "time",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_deceased_details"
+        },
+        {
+          "field_id": "fld_date_of_death",
+          "key": "date_of_death",
+          "label": {
+            "label_id": "label_kCPsjS4v1g",
+            "primary_text": "Date of Death",
+            "primary_language": "en",
+            "translations": {
+              "en": "Date of Death",
+              "my": "သေဆုံးသည့်နေ့စွဲ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066094,
+              0.320259,
+              0.178754,
+              0.353188
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_JuCFSX7pic",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.28046,
+              0.316836,
+              0.494796,
+              0.353115
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_date_of_death",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_date_of_death_date",
+                "type": "date_format",
+                "parameters": {
+                  "accepted_formats": [
+                    "YYYY-MM-DD",
+                    "DD/MM/YYYY",
+                    "MM/DD/YYYY"
+                  ]
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_deceased_details"
+        },
+        {
+          "field_id": "fld_place_of_death_hospital",
+          "key": "place_of_death_hospital",
+          "label": {
+            "label_id": "label_TFiWtVrXfL",
+            "primary_text": "(Hospital)",
+            "primary_language": "en",
+            "translations": {
+              "en": "(Hospital)",
+              "my": "ဆေးရုံ"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.313702,
+              0.366418,
+              0.422237,
+              0.384243
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_rxEU6pkGB_",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.289194,
+              0.370874,
+              0.304599,
+              0.380777
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_place_of_death_hospital",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_deceased_details"
+        },
+        {
+          "field_id": "fld_place_of_death_home",
+          "key": "place_of_death_home",
+          "label": {
+            "label_id": "label_k8MbzK3qS6",
+            "primary_text": "(Home)",
+            "primary_language": "en",
+            "translations": {
+              "en": "(Home)",
+              "my": "နေအိမ်"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.475455,
+              0.366418,
+              0.572786,
+              0.384739
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_e9tVsfOJFj",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.452347,
+              0.371864,
+              0.464951,
+              0.380777
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_place_of_death_home",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_deceased_details"
+        },
+        {
+          "field_id": "fld_death_registration_place",
+          "key": "death_registration_place",
+          "label": {
+            "label_id": "label_dN7xaRAC-p",
+            "primary_text": "Death Registration Place",
+            "primary_language": "en",
+            "translations": {
+              "en": "Death Registration Place",
+              "my": "သေဆုံးမှုမှတ်ပုံတင်သည့်နေရာ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066094,
+              0.403644,
+              0.250857,
+              0.433917
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_5xx3wc5IMv",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.285021,
+              0.401486,
+              0.938288,
+              0.435347
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_death_registration_place",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_deceased_details"
+        },
+        {
+          "field_id": "fld_cause_of_death",
+          "key": "cause_of_death",
+          "label": {
+            "label_id": "label_LqZJAcigt4",
+            "primary_text": "Specify Cause of Death",
+            "primary_language": "en",
+            "translations": {
+              "en": "Specify Cause of Death",
+              "my": "သေဆုံးရသည့်အကြောင်းအရင်း"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066845,
+              0.444539,
+              0.261372,
+              0.476406
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_vyrMBB7_wh",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.28274,
+              0.44099,
+              0.936008,
+              0.47485
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_cause_of_death",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_deceased_details"
+        },
+        {
+          "field_id": "fld_hospital_name",
+          "key": "hospital_name",
+          "label": {
+            "label_id": "label_Oc_JKvpwNa",
+            "primary_text": "Hospital Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Hospital Name",
+              "my": "ဆေးရုံအမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.067596,
+              0.521019,
+              0.169741,
+              0.552354
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_SvRLXm3tjD",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.516773,
+              0.495936,
+              0.553052
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_hospital_name",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_medical_hospitalization_details"
+        },
+        {
+          "field_id": "fld_hospital_admission_date_time",
+          "key": "hospital_admission_date_time",
+          "label": {
+            "label_id": "label_pe_pH6PUIz",
+            "primary_text": "Admission Date/Time",
+            "primary_language": "en",
+            "translations": {
+              "en": "Admission Date/Time",
+              "my": "ဆေးရုံတက်သည့် နေ့/အချိန်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.50622,
+              0.521019,
+              0.676712,
+              0.552354
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_MILT5sdhOg",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.725092,
+              0.517579,
+              0.939428,
+              0.553858
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_hospital_admission_date_time",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_medical_hospitalization_details"
+        },
+        {
+          "field_id": "fld_attending_doctor_details",
+          "key": "attending_doctor_details",
+          "label": {
+            "label_id": "label_SS5PI8y1rq",
+            "primary_text": "Attending Doctor Details",
+            "primary_language": "en",
+            "translations": {
+              "en": "Attending Doctor Details",
+              "my": "တာဝန်ခံဆရာဝန်အသေးစိတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066845,
+              0.561914,
+              0.242595,
+              0.59325
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_KNDmy30d28",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.285021,
+              0.559501,
+              0.938288,
+              0.593361
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_attending_doctor_details",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_medical_hospitalization_details"
+        },
+        {
+          "field_id": "fld_hospital_death_details",
+          "key": "hospital_death_details",
+          "label": {
+            "label_id": "label_ThKcvFivcW",
+            "primary_text": "In Case of Death at Hospital",
+            "primary_language": "en",
+            "translations": {
+              "en": "In Case of Death at Hospital",
+              "my": "ဆေးရုံ၌ သေဆုံးခြင်းဖြစ်ပါက ကုသမှုအခြေအနေ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.067596,
+              0.603872,
+              0.258367,
+              0.649016
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_iDhNsaYogi",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.601423,
+              0.934867,
+              0.644958
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_hospital_death_details",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_medical_hospitalization_details"
+        },
+        {
+          "field_id": "fld_home_death_details",
+          "key": "home_death_details",
+          "label": {
+            "label_id": "label_rgEyHiGjNi",
+            "primary_text": "In Case of Death at Home",
+            "primary_language": "en",
+            "translations": {
+              "en": "In Case of Death at Home",
+              "my": "နေအိမ်၌ သေဆုံးခြင်းဖြစ်ပါက ကုသမှုအခြေအနေ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.064592,
+              0.658045,
+              0.25311,
+              0.702659
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_JALehNn262",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.288441,
+              0.656245,
+              0.941708,
+              0.700586
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_home_death_details",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_medical_hospitalization_details"
+        },
+        {
+          "field_id": "fld_claimant_name",
+          "key": "claimant_name",
+          "label": {
+            "label_id": "label__UCzewUp2_",
+            "primary_text": "Claimant Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claimant Name",
+              "my": "တောင်းခံသူအမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066094,
+              0.748865,
+              0.187016,
+              0.782325
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_AJYDAD8V0M",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.748151,
+              0.495936,
+              0.78443
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claimant_name",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_claimant_information"
+        },
+        {
+          "field_id": "fld_claimant_nrc",
+          "key": "claimant_nrc",
+          "label": {
+            "label_id": "label_x9c5ZQ7mAa",
+            "primary_text": "Claimant NRC",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claimant NRC",
+              "my": "တောင်းခံသူ၏ မှတ်ပုံတင်အမှတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.50622,
+              0.750458,
+              0.706004,
+              0.780732
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_oLEI1EDtoz",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.725092,
+              0.746539,
+              0.939428,
+              0.782818
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claimant_nrc",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "nrc_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_claimant_nrc_nrc",
+                "type": "nrc_number",
+                "parameters": {
+                  "allow_myanmar_digits": true
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_claimant_information"
+        },
+        {
+          "field_id": "fld_claimant_relationship",
+          "key": "claimant_relationship",
+          "label": {
+            "label_id": "label_ZhqpRmg7eF",
+            "primary_text": "Claimant Relationship",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claimant Relationship",
+              "my": "သေဆုံးသူနှင့် တော်စပ်ပုံ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.068347,
+              0.788167,
+              0.223067,
+              0.823752
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_48z_sZz_kU",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.786849,
+              0.495936,
+              0.823128
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claimant_relationship",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_claimant_information"
+        },
+        {
+          "field_id": "fld_claimant_contact_number",
+          "key": "claimant_contact_number",
+          "label": {
+            "label_id": "label_zqnQ5vTRMf",
+            "primary_text": "Contact Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Contact Number",
+              "my": "ဆက်သွယ်ရန်ဖုန်းနံပါတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.507722,
+              0.791354,
+              0.65418,
+              0.821096
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_deP9vNtee9",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.725092,
+              0.787655,
+              0.939428,
+              0.823934
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claimant_contact_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "phone_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_claimant_contact_number_phone",
+                "type": "phone_number",
+                "parameters": {
+                  "country": "MM",
+                  "allow_myanmar_digits": true
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_claimant_information"
+        },
+        {
+          "field_id": "fld_claimant_address",
+          "key": "claimant_address",
+          "label": {
+            "label_id": "label_pn7w59wZFU",
+            "primary_text": "Claimant Address",
+            "primary_language": "en",
+            "translations": {
+              "en": "Claimant Address",
+              "my": "နေရပ်လိပ်စာအပြည့်အစုံ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.064679,
+              0.830764,
+              0.219484,
+              0.864504
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_9mpiuoGagS",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2842,
+              0.827196,
+              0.937467,
+              0.864039
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claimant_address",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "address",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_claimant_information"
+        },
+        {
+          "field_id": "fld_bank_account_number",
+          "key": "bank_account_number",
+          "label": {
+            "label_id": "label_MmZVKgU_Hz",
+            "primary_text": "Bank Account No",
+            "primary_language": "en",
+            "translations": {
+              "en": "Bank Account No",
+              "my": "ဘဏ်စာရင်းနံပါတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.507722,
+              0.90926,
+              0.628644,
+              0.941127
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_le1uxbZRSS",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.723952,
+              0.906972,
+              0.938288,
+              0.943251
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_bank_account_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_bank_account_details"
+        },
+        {
+          "field_id": "fld_bank_name",
+          "key": "bank_name",
+          "label": {
+            "label_id": "label_n5YGxrFuey",
+            "primary_text": "Bank Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Bank Name",
+              "my": "ဘဏ်အမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.064592,
+              0.909791,
+              0.14796,
+              0.940596
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_ljBjJmUrcd",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.2816,
+              0.906972,
+              0.495936,
+              0.943251
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_bank_name",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_bank_account_details"
+        }
+      ],
+      "unassigned_regions": []
+    },
+    {
+      "page_id": "page_2",
+      "page_number": 2,
+      "source_file": "life_insurance_claim_form_rendered/life_insurance_claim_form_page_2.png",
+      "width_px": 1654,
+      "height_px": 2339,
+      "rotation_degrees": 0,
+      "anchors": [
+        {
+          "anchor_id": "anchor_p2_01",
+          "text": "ဝန်ခံကတိပြုချက်နှင့် လက်မှတ် (Declaration & Signature)",
+          "language": "en",
+          "bbox": [
+            0.093397,
+            0.090893,
+            0.505822,
+            0.111164
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p2_02",
+          "text": "တောင်းခံသူ၏ ဝန်ခံချက်(Claimant Declaration)",
+          "language": "en",
+          "bbox": [
+            0.055002,
+            0.116364,
+            0.367349,
+            0.131852
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "sec_p2_declaration_signature",
+          "title": "ဝန်ခံကတိပြုချက်နှင့် လက်မှတ် (Declaration & Signature)",
+          "bbox": [
+            0.093397,
+            0.090893,
+            0.505822,
+            0.111164
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p2_claimant_declaration",
+          "title": "တောင်းခံသူ၏ ဝန်ခံချက်(Claimant Declaration)",
+          "bbox": [
+            0.055002,
+            0.116364,
+            0.367349,
+            0.131852
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "fields": [
+        {
+          "field_id": "fld_bank_account_holder_name",
+          "key": "bank_account_holder_name",
+          "label": {
+            "label_id": "label__W0n46zba9",
+            "primary_text": "Account Holder Name",
+            "primary_language": "en",
+            "translations": {
+              "en": "Account Holder Name",
+              "my": "ဘဏ်စာရင်းပိုင်ရှင်အမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.066412,
+              0.045179,
+              0.222858,
+              0.077815
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_bEj3NVSnfW",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.291774,
+              0.04359,
+              0.640055,
+              0.079188
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_bank_account_holder_name",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          }
+        },
+        {
+          "field_id": "fld_declaration_date",
+          "key": "declaration_date",
+          "label": {
+            "label_id": "label_qZTlbEa9q_",
+            "primary_text": "(Date)",
+            "primary_language": "en",
+            "translations": {
+              "en": "(Date)",
+              "my": "နေ့စွဲ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.37615,
+              0.21616,
+              0.419955,
+              0.248483
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_1cou0i44pG",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.375198,
+              0.187877,
+              0.618982,
+              0.212119
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_declaration_date",
+            "type": "BELOW",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_declaration_date_date",
+                "type": "date_format",
+                "parameters": {
+                  "accepted_formats": [
+                    "YYYY-MM-DD",
+                    "DD/MM/YYYY",
+                    "MM/DD/YYYY"
+                  ]
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p2_claimant_declaration"
+        },
+        {
+          "field_id": "fld_claimant_signature",
+          "key": "claimant_signature",
+          "label": {
+            "label_id": "label_bwYd7vknbv",
+            "primary_text": "(Claimant Signature)",
+            "primary_language": "en",
+            "translations": {
+              "en": "(Claimant Signature)",
+              "my": "တောင်းခံသူလက်မှတ်"
+            },
+            "semantic_class": "SIGNATURE_LABEL",
+            "bbox": [
+              0.669005,
+              0.217065,
+              0.815825,
+              0.250158
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_iliXy7nL18",
+            "region_type": "SIGNATURE_AREA",
+            "bbox": [
+              0.675372,
+              0.184285,
+              0.937813,
+              0.21024
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claimant_signature",
+            "type": "SIGNATURE_BELOW",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "signature",
+          "input_style": "signature",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_signature_presence",
+            "mode": "signature_presence",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p2_claimant_declaration"
+        },
+        {
+          "field_id": "fld_declaration_claimant_name",
+          "key": "declaration_claimant_name",
+          "label": {
+            "label_id": "label_-TMzsvplM9",
+            "primary_text": "(Claimant Name)",
+            "primary_language": "en",
+            "translations": {
+              "en": "(Claimant Name)",
+              "my": "တောင်းဆိုသူအမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.055232,
+              0.217506,
+              0.179981,
+              0.248483
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region__V1K2HaYOv",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.079039,
+              0.187204,
+              0.322823,
+              0.211446
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_declaration_claimant_name",
+            "type": "BELOW",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p2_claimant_declaration"
+        }
+      ],
+      "unassigned_regions": []
+    }
+  ],
+  "ocr_config": {
+    "default_engine": "tesseract",
+    "languages": [
+      "my",
+      "en"
+    ],
+    "confidence_threshold": 0.5,
+    "digit_normalization": "preserve",
+    "unicode_normalization": "NFC",
+    "preprocessing": [
+      "deskew",
+      "denoise",
+      "contrast",
+      "orientation_correction"
+    ],
+    "engine_options": {
+      "tesseract_languages": "eng+mya",
+      "psm": 3
+    }
+  },
+  "recognition": {
+    "page_count": 2,
+    "auto_match_threshold": 0.9,
+    "manual_review_threshold": 0.75
+  },
+  "review": {
+    "status": "approved",
+    "required": true,
+    "total_fields": 28,
+    "reviewed_fields": 28,
+    "notes": "Geometry, transcriptions, and relationships came from the corrected Label Studio export. Business keys and field types are defined in configs/ground_truth_profiles.json."
+  },
+  "metadata": {
+    "ground_truth": true,
+    "annotation_source": "Label Studio",
+    "annotation_file": "data/annotations/death_claim_annotation.json",
+    "business_mapping": "configs/ground_truth_profiles.json",
+    "converter": "scripts/convert_label_studio_ground_truth.py"
+  }
+}

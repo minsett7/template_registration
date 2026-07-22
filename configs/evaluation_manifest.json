@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "checksum_algorithm": "sha256",
+  "generator_script": "scripts/automatic_template_registration.py",
+  "template_schema": "schemas/template.schema.json",
+  "default_iou_threshold": 0.5,
+  "forms": [
+    {
+      "form_id": "vehicle_damage_claim",
+      "form_family": "vehicle_damage_claim",
+      "split": "development",
+      "page_images": [
+        "data/Vehicle Damage Claim Form - Page(1).png",
+        "data/Vehicle Damage Claim Form - Page(2).png"
+      ],
+      "annotation_source": "data/annotations/vehicle_damage_claim_label_studio.json",
+      "ground_truth_template": "examples/vehicle_damage_claim_template.json",
+      "ground_truth_sha256": "e7943f0a110821cca12ffa343ffe39c1647ff89a1f9d3bf99eefad6673e8388a",
+      "predicted_template_output": "artifacts/benchmark_predictions/vehicle_damage_claim_auto_draft.json",
+      "template_name": "Vehicle Damage Claim Form",
+      "template_code": "vehicle_damage_claim",
+      "document_class": "vehicle_damage_claim"
+    },
+    {
+      "form_id": "fire_insurance_claim",
+      "form_family": "fire_insurance_claim",
+      "split": "development",
+      "page_images": [
+        "data/evaluation_pages/fire_insurance_claim_page_1.png",
+        "data/evaluation_pages/fire_insurance_claim_page_2.png"
+      ],
+      "annotation_source": "data/annotations/fire_insurance_claim_form.json",
+      "ground_truth_template": "examples/fire_insurance_claim_template.json",
+      "ground_truth_sha256": "5858d9c911ad2564c6851b807930be3d18905b502b8166e6d297759e5491daa6",
+      "predicted_template_output": "artifacts/benchmark_predictions/fire_insurance_claim_auto_draft.json",
+      "template_name": "Fire & Allied Perils Insurance Claim Form",
+      "template_code": "fire_insurance_claim",
+      "document_class": "fire_insurance_claim"
+    },
+    {
+      "form_id": "life_insurance_death_claim",
+      "form_family": "life_insurance_death_claim",
+      "split": "development",
+      "page_images": [
+        "data/life_insurance_claim_form_rendered/life_insurance_claim_form_page_1.png",
+        "data/life_insurance_claim_form_rendered/life_insurance_claim_form_page_2.png"
+      ],
+      "annotation_source": "data/annotations/death_claim_annotation.json",
+      "ground_truth_template": "examples/death_claim_template.json",
+      "ground_truth_sha256": "d794f80a88d448259a6e9abb5cdf8363e6457a6506aadd08d1ae08aae3692ee3",
+      "predicted_template_output": "artifacts/benchmark_predictions/death_claim_auto_draft.json",
+      "template_name": "Life Insurance Death Claim Form",
+      "template_code": "life_insurance_death_claim",
+      "document_class": "life_insurance_death_claim"
+    },
+    {
+      "form_id": "health_insurance_claim",
+      "form_family": "health_insurance_claim",
+      "split": "held_out",
+      "page_images": [
+        "data/evaluation_pages/health_insurance_claim_page_1.png",
+        "data/evaluation_pages/health_insurance_claim_page_2.png"
+      ],
+      "annotation_source": "data/annotations/health_insurance_claim_label_studio.json",
+      "ground_truth_template": "examples/health_insurance_claim_template.json",
+      "ground_truth_sha256": "84e7211aca1032322ffe1ea8d61396bfc9e1b8d8b1705c6eb103f22e788f899a",
+      "predicted_template_output": "artifacts/benchmark_predictions/health_insurance_claim_auto_draft.json",
+      "template_name": "Health Insurance Claim Form",
+      "template_code": "health_insurance_claim",
+      "document_class": "health_insurance_claim"
+    },
+    {
+      "form_id": "health_insurance_claim_v2",
+      "form_family": "health_insurance_claim",
+      "split": "held_out",
+      "page_images": [
+        "data/evaluation_pages/health_insurance_claim_new_page_1.png",
+        "data/evaluation_pages/health_insurance_claim_new_page_2.png"
+      ],
+      "annotation_source": "data/annotations/health-insurance_json(new).json",
+      "ground_truth_template": "examples/health_insurance_claim_new_template.json",
+      "ground_truth_sha256": "339e419fd54934134cc07149db4dec5c0da041df34054a1fba96778052842bd8",
+      "predicted_template_output": "artifacts/benchmark_predictions/health_insurance_claim_new_auto_draft.json",
+      "template_name": "Health Insurance Claim Form v2",
+      "template_code": "health_insurance_claim_new",
+      "document_class": "health_insurance_claim"
+    }
+  ]
+}

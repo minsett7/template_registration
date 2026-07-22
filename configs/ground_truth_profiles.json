@@ -173,5 +173,50 @@
       "2|Printed Name": ["claimant_printed_name", "person_name"],
       "2|Date": ["declaration_date", "date"]
     }
+  },
+  "death": {
+    "input": "data/annotations/death_claim_annotation.json",
+    "output": "examples/death_claim_template.json",
+    "template_id": "tpl_life_insurance_death_claim_v1",
+    "template_name": "Life Insurance Death Claim Form",
+    "template_code": "life_insurance_death_claim",
+    "document_class": "life_insurance_death_claim",
+    "description": "Two-page bilingual life insurance death claim form.",
+    "department": "Life Claims",
+    "source_pdf": "data/life_insurance_claim_form.pdf",
+    "source_files": [
+      "life_insurance_claim_form_rendered/life_insurance_claim_form_page_1.png",
+      "life_insurance_claim_form_rendered/life_insurance_claim_form_page_2.png"
+    ],
+    "fields": {
+      "1|Claim Number": ["claim_number", "claim_number"],
+      "1|Life Insured Name": ["life_insured_name", "person_name"],
+      "1|Insured NRC / National ID": ["life_insured_nrc_national_id", "nrc_number"],
+      "1|Policy Number": ["policy_number", "policy_number"],
+      "1|Sum Insured": ["sum_insured", "currency"],
+      "1|Insured Date of Birth / Age": ["life_insured_date_of_birth_age", "text"],
+      "1|Date of Death": ["date_of_death", "date"],
+      "1|Time of Death": ["time_of_death", "time"],
+      "1|Death Registration Place": ["death_registration_place", "text"],
+      "1|Specify Cause of Death": ["cause_of_death", "long_text"],
+      "1|Hospital Name": ["hospital_name", "text"],
+      "1|Admission Date/Time": ["hospital_admission_date_time", "text"],
+      "1|Attending Doctor Details": ["attending_doctor_details", "long_text"],
+      "1|In Case of Death at Hospital": ["hospital_death_details", "long_text"],
+      "1|In Case of Death at Home": ["home_death_details", "long_text"],
+      "1|Claimant Name": ["claimant_name", "person_name"],
+      "1|Claimant NRC": ["claimant_nrc", "nrc_number"],
+      "1|Claimant Relationship": ["claimant_relationship", "text"],
+      "1|Contact Number": ["claimant_contact_number", "phone_number"],
+      "1|Claimant Address": ["claimant_address", "address"],
+      "1|Bank Name": ["bank_name", "text"],
+      "1|Bank Account No": ["bank_account_number", "text"],
+      "1|(Hospital)": ["place_of_death_hospital", "checkbox"],
+      "1|(Home)": ["place_of_death_home", "checkbox"],
+      "2|Account Holder Name": ["bank_account_holder_name", "person_name"],
+      "2|(Claimant Name)": ["declaration_claimant_name", "person_name"],
+      "2|(Date)": ["declaration_date", "date"],
+      "2|(Claimant Signature)": ["claimant_signature", "signature"]
+    }
   }
 }
