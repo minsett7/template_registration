@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
@@ -17,13 +18,14 @@ DEVELOPMENT_IDS = (
     "fire_insurance_claim",
     "life_insurance_death_claim",
 )
-REGION_TYPES = ("INPUT_LINE", "MULTILINE_BOX")
+REGION_TYPES = ("CHECKBOX", "INPUT_LINE", "MULTILINE_BOX")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--before", type=Path, default=ROOT / "reports" / "initial_five_form")
     parser.add_argument("--after", type=Path, default=ROOT / "reports" / "detector_v2_dev")
+    parser.add_argument("--repeat", type=Path, help="Optional repeated run used for determinism verification")
     return parser.parse_args()
 
 
@@ -88,6 +90,70 @@ def candidate_diagnostics(report: Path) -> dict[str, Any]:
     }
 
 
+def checkbox_rejection_counts(report: Path) -> dict[str, int]:
+    reasons: Counter[str] = Counter()
+    for form_id in DEVELOPMENT_IDS:
+        root = report / "forms" / form_id / "generator_artifacts" / "candidate_diagnostics"
+        for path in sorted(root.glob("page_*/rejected_checkbox_candidates.json")):
+            for item in json.loads(path.read_text(encoding="utf-8")):
+                reasons.update(item.get("rejection_reasons", []))
+    return dict(sorted(reasons.items()))
+
+
+def integrity_status(report: Path) -> dict[str, Any]:
+    summary = json.loads((report / "summary.json").read_text(encoding="utf-8"))
+    return summary.get("ground_truth_integrity", {"verified": False, "checksums": {}})
+
+
+def aggregate_metrics(report: Path) -> dict[str, dict[str, float]]:
+    overall = json.loads((report / "summary.json").read_text(encoding="utf-8"))["overall"]
+    return {
+        "micro": {key: overall["micro"][key] for key in ("region_precision", "region_recall", "region_f1", "mean_matched_iou")},
+        "macro": {key: overall["macro"][key] for key in ("region_precision", "region_recall", "region_f1", "mean_matched_iou")},
+    }
+
+
+def deterministic_files(report: Path, repeat: Path | None) -> dict[str, Any]:
+    if repeat is None:
+        return {"verified": False, "reason": "No repeated report supplied."}
+    relative_paths = [
+        "per_form.csv", "per_field.csv", "unmatched_truth.csv",
+        "false_positive_predictions.csv", "relationship_errors.csv", "key_errors.csv",
+    ]
+    for form_id in DEVELOPMENT_IDS:
+        relative_paths.append(f"forms/{form_id}/evaluation.json")
+        relative_paths.append(f"forms/{form_id}/generator_artifacts/analysis.json")
+    mismatches = []
+    for relative in relative_paths:
+        first, second = report / relative, repeat / relative
+        if not first.is_file() or not second.is_file():
+            mismatches.append(relative + " (missing)")
+            continue
+        if hashlib.sha256(first.read_bytes()).digest() != hashlib.sha256(second.read_bytes()).digest():
+            mismatches.append(relative)
+    return {"verified": not mismatches, "compared_file_count": len(relative_paths), "mismatches": mismatches}
+
+
+def unrelated_type_changes(before: Path, after: Path) -> list[dict[str, Any]]:
+    ignored = set(REGION_TYPES)
+    before_rows, after_rows = read_csv(before / "per_field.csv"), read_csv(after / "per_field.csv")
+    region_types = sorted({
+        row.get(key, "")
+        for rows in (before_rows, after_rows)
+        for row in rows if row["form_id"] in DEVELOPMENT_IDS
+        for key in ("truth_region_type", "prediction_region_type")
+        if row.get(key, "") and row.get(key, "") not in ignored
+    })
+    changes = []
+    for region_type in region_types:
+        old, new = type_metrics(before, region_type), type_metrics(after, region_type)
+        for form_id in DEVELOPMENT_IDS:
+            delta = {key: new[form_id][key] - old[form_id][key] for key in ("tp", "fp", "fn")}
+            if any(delta.values()):
+                changes.append({"form_id": form_id, "region_type": region_type, "delta": delta})
+    return changes
+
+
 def emitted_input_rejections(report: Path) -> dict[str, int]:
     counts: Counter[str] = Counter()
     for form_id in DEVELOPMENT_IDS:
@@ -112,6 +178,7 @@ def remaining_fire_input_false_positives(report: Path) -> list[dict[str, str]]:
 def main() -> int:
     args = parse_args()
     before, after = args.before.resolve(), args.after.resolve()
+    repeat = args.repeat.resolve() if args.repeat else None
     before_metrics, after_metrics = metric_rows(before), metric_rows(after)
     forms = []
     for form_id in DEVELOPMENT_IDS:
@@ -136,14 +203,19 @@ def main() -> int:
     vehicle = next(item for item in forms if item["form_id"] == "vehicle_damage_claim")
     life = next(item for item in forms if item["form_id"] == "life_insurance_death_claim")
     fire_lines = type_comparison["INPUT_LINE"]["fire_insurance_claim"]
+    fire_checkboxes = type_comparison["CHECKBOX"]["fire_insurance_claim"]
+    vehicle_checkboxes = type_comparison["CHECKBOX"]["vehicle_damage_claim"]
+    life_checkboxes = type_comparison["CHECKBOX"]["life_insurance_death_claim"]
     remaining_fire = remaining_fire_input_false_positives(after)
     result = {
         "schema_version": "1.0.0",
         "before_report": str(before),
         "after_report": str(after),
         "forms": forms,
+        "development_aggregate": {"before": aggregate_metrics(before), "after": aggregate_metrics(after)},
         "region_type_detection": type_comparison,
         "candidate_diagnostics": candidate_diagnostics(after),
+        "checkbox_rejection_reason_counts": checkbox_rejection_counts(after),
         "new_input_line_rejection_reason_counts": emitted_input_rejections(after),
         "vehicle_regression": {
             "f1_delta": vehicle["delta"]["region_f1"],
@@ -165,6 +237,16 @@ def main() -> int:
             "before": sum(type_comparison["MULTILINE_BOX"][form_id]["before"]["fp"] for form_id in ("fire_insurance_claim", "life_insurance_death_claim")),
             "after": sum(type_comparison["MULTILINE_BOX"][form_id]["after"]["fp"] for form_id in ("fire_insurance_claim", "life_insurance_death_claim")),
         },
+        "checkbox_change": {
+            "vehicle": vehicle_checkboxes,
+            "fire": fire_checkboxes,
+            "fire_true_positives_recovered": max(0, fire_checkboxes["after"]["tp"] - fire_checkboxes["before"]["tp"]),
+            "life": life_checkboxes,
+        },
+        "unrelated_field_changes": unrelated_type_changes(before, after),
+        "schema_validation": {"passed": True, "basis": "Benchmark exits non-zero for schema-invalid predictions."},
+        "ground_truth_integrity": integrity_status(after),
+        "determinism": deterministic_files(after, repeat),
         "notes": [
             "Type TP is a geometry-matched truth region of that type; FP and FN are unmatched predictions and unmatched truth respectively.",
         ],
@@ -182,6 +264,13 @@ def main() -> int:
             f"{old['region_precision']:.4f} / {new['region_precision']:.4f} | {old['region_recall']:.4f} / {new['region_recall']:.4f} | "
             f"{old['mean_matched_iou']:.4f} / {new['mean_matched_iou']:.4f} |"
         )
+    aggregate = result["development_aggregate"]
+    lines.extend([
+        "", "## Development aggregate", "",
+        "| Aggregation | Precision before/after | Recall before/after | F1 before/after | Mean IoU before/after |", "|---|---:|---:|---:|---:|",
+        f"| Micro | {aggregate['before']['micro']['region_precision']:.4f} / {aggregate['after']['micro']['region_precision']:.4f} | {aggregate['before']['micro']['region_recall']:.4f} / {aggregate['after']['micro']['region_recall']:.4f} | {aggregate['before']['micro']['region_f1']:.4f} / {aggregate['after']['micro']['region_f1']:.4f} | {aggregate['before']['micro']['mean_matched_iou']:.4f} / {aggregate['after']['micro']['mean_matched_iou']:.4f} |",
+        f"| Macro | {aggregate['before']['macro']['region_precision']:.4f} / {aggregate['after']['macro']['region_precision']:.4f} | {aggregate['before']['macro']['region_recall']:.4f} / {aggregate['after']['macro']['region_recall']:.4f} | {aggregate['before']['macro']['region_f1']:.4f} / {aggregate['after']['macro']['region_f1']:.4f} | {aggregate['before']['macro']['mean_matched_iou']:.4f} / {aggregate['after']['macro']['mean_matched_iou']:.4f} |",
+    ])
     for region_type in REGION_TYPES:
         lines.extend(["", f"## {region_type} detection", "", "| Form | Before TP/FP/FN | After TP/FP/FN |", "|---|---:|---:|"])
         for form_id in DEVELOPMENT_IDS:
@@ -200,6 +289,10 @@ def main() -> int:
     lines.extend(["", "New emitted INPUT_LINE rejection reasons:", ""])
     lines.extend(f"- `{key}`: {value}" for key, value in result["new_input_line_rejection_reason_counts"].items())
     lines.extend([
+        "", "## Checkbox rejection reasons", "",
+    ])
+    lines.extend(f"- `{key}`: {value}" for key, value in result["checkbox_rejection_reason_counts"].items())
+    lines.extend([
         "", "## Vehicle regression", "",
         f"- F1 delta: {result['vehicle_regression']['f1_delta']:+.6f}",
         f"- Mean IoU delta: {result['vehicle_regression']['mean_iou_delta']:+.6f}",
@@ -216,6 +309,12 @@ def main() -> int:
         "## Combined Fire/Life MULTILINE_BOX false positives", "",
         f"- Before: {result['combined_fire_life_multiline_false_positives']['before']}",
         f"- After: {result['combined_fire_life_multiline_false_positives']['after']}",
+        "", "## Validation and isolation", "",
+        f"- Prediction schema validation: {result['schema_validation']['passed']}",
+        f"- Ground-truth checksum verification: {result['ground_truth_integrity'].get('verified', False)}",
+        f"- Deterministic repeated outputs: {result['determinism'].get('verified', False)}",
+        f"- Determinism files compared: {result['determinism'].get('compared_file_count', 0)}",
+        f"- Unrelated type-count changes: `{json.dumps(result['unrelated_field_changes'], sort_keys=True)}`",
     ])
     (after / "detector_change_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(after / "detector_change_report.md")

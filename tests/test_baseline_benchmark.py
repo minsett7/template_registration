@@ -38,6 +38,12 @@ from candidate_detection import (  # noqa: E402
     merge_line_segments,
 )
 from run_baseline_benchmark import filter_forms, verify_required_files  # noqa: E402
+from checkbox_detection import (  # noqa: E402
+    REJECTION_CHARACTER,
+    REJECTION_OCR,
+    REJECTION_TABLE,
+    detect_checkboxes,
+)
 
 
 def valid_manifest() -> dict:
@@ -319,6 +325,97 @@ class CandidateDetectionTests(unittest.TestCase):
         first_json = json.dumps([item.to_dict() for item in first["merged"]], sort_keys=True)
         second_json = json.dumps([item.to_dict() for item in second["merged"]], sort_keys=True)
         self.assertEqual(first_json, second_json)
+
+
+class CheckboxDetectionTests(unittest.TestCase):
+    @staticmethod
+    def canvas() -> np.ndarray:
+        return np.full((1000, 1000, 3), 255, dtype=np.uint8)
+
+    def test_clean_empty_square_is_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (142, 182), (0, 0, 0), 2)
+        result = detect_checkboxes(image)
+        self.assertEqual(len(result["filtered"]), 1)
+
+    def test_rectangular_text_field_is_not_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (100, 160), (360, 205), (0, 0, 0), 2)
+        self.assertEqual(detect_checkboxes(image)["filtered"], [])
+
+    def test_table_cell_is_not_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (142, 182), (0, 0, 0), 2)
+        result = detect_checkboxes(image, possible_tables=[(80, 100, 500, 500)])
+        self.assertEqual(result["filtered"], [])
+        self.assertTrue(any(REJECTION_TABLE in item.rejection_reasons for item in result["rejected"]))
+
+    def test_character_box_group_is_rejected(self) -> None:
+        image = self.canvas()
+        for x in (100, 130, 160, 190):
+            cv2.rectangle(image, (x, 160), (x + 20, 180), (0, 0, 0), 2)
+        result = detect_checkboxes(image)
+        self.assertEqual(result["filtered"], [])
+        self.assertTrue(any(REJECTION_CHARACTER in item.rejection_reasons for item in result["rejected"]))
+
+    def test_small_broken_border_is_detected(self) -> None:
+        image = self.canvas()
+        cv2.line(image, (120, 160), (130, 160), (0, 0, 0), 2)
+        cv2.line(image, (134, 160), (142, 160), (0, 0, 0), 2)
+        cv2.line(image, (120, 160), (120, 182), (0, 0, 0), 2)
+        cv2.line(image, (142, 160), (142, 182), (0, 0, 0), 2)
+        cv2.line(image, (120, 182), (142, 182), (0, 0, 0), 2)
+        self.assertTrue(detect_checkboxes(image)["filtered"])
+
+    def test_printed_o_glyph_is_rejected(self) -> None:
+        image = self.canvas()
+        cv2.putText(image, "O", (120, 185), cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 0, 0), 2, cv2.LINE_AA)
+        result = detect_checkboxes(image, ocr_items=[("O", (118, 160, 142, 188))])
+        self.assertEqual(result["filtered"], [])
+        self.assertTrue(any(REJECTION_OCR in item.rejection_reasons for item in result["rejected"]))
+
+    def test_inner_outer_contours_produce_one_checkbox(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (120, 160), (144, 184), (0, 0, 0), 3)
+        result = detect_checkboxes(image)
+        self.assertEqual(len(result["filtered"]), 1)
+
+    def test_checkbox_without_ocr_label_remains_accepted(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (220, 260), (242, 282), (0, 0, 0), 2)
+        result = detect_checkboxes(image, ocr_items=[])
+        self.assertEqual(len(result["filtered"]), 1)
+
+    def test_similar_nearby_controls_are_grouped(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (100, 200), (122, 222), (0, 0, 0), 2)
+        cv2.rectangle(image, (260, 200), (282, 222), (0, 0, 0), 2)
+        result = detect_checkboxes(image)
+        self.assertEqual(len(result["filtered"]), 2)
+        self.assertEqual(len(result["groups"]), 1)
+
+    def test_vehicle_checkbox_fixture_remains_detected(self) -> None:
+        source = cv2.imread(str(ROOT / "data" / "Vehicle Damage Claim Form - Page(2).png"))
+        self.assertIsNotNone(source)
+        fixture = np.full_like(source, 255)
+        fixture[920:965, 610:665] = source[920:965, 610:665]
+        result = detect_checkboxes(fixture)
+        self.assertTrue(any(item.bbox[0] <= 624 <= item.bbox[2] and item.bbox[1] <= 930 <= item.bbox[3] for item in result["filtered"]))
+
+    def test_checkbox_results_are_deterministic(self) -> None:
+        image = self.canvas()
+        cv2.rectangle(image, (100, 200), (122, 222), (0, 0, 0), 2)
+        cv2.rectangle(image, (260, 200), (282, 222), (0, 0, 0), 2)
+        first = detect_checkboxes(image)
+        second = detect_checkboxes(image)
+        serialize = lambda result: json.dumps(
+            {
+                "raw": [item.to_dict() for item in result["raw"]],
+                "groups": result["groups"],
+            },
+            sort_keys=True,
+        )
+        self.assertEqual(serialize(first), serialize(second))
 
 
 if __name__ == "__main__":

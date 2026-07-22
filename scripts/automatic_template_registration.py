@@ -35,6 +35,11 @@ from candidate_detection import (
     filter_emitted_input_lines,
     rejection_counts,
 )
+from checkbox_detection import (
+    CHECKBOX_PARAMETERS,
+    detect_checkboxes,
+    draw_checkbox_overlay,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -690,6 +695,23 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
     # recovery below consumes its classified box candidates.
     horizontal_lines = detect_horizontal_lines(image, boxes)
     circles = detect_radio_circles(image)
+    possible_table_bboxes = [
+        item.bbox
+        for item in contour_analysis["merged"]
+        if item.predicted_region_type == "POSSIBLE_TABLE"
+    ]
+    section_container_bboxes = [
+        item.bbox
+        for item in contour_analysis["merged"]
+        if item.predicted_region_type == "SECTION_CONTAINER"
+    ]
+    checkbox_analysis = detect_checkboxes(
+        image,
+        [(word.text, word.bbox) for word in words],
+        possible_table_bboxes,
+        section_container_bboxes,
+        circles,
+    )
     fields: list[dict[str, Any]] = []
     used_labels: list[tuple[int, int, int, int]] = []
     used_box_regions: list[tuple[int, int, int, int]] = []
@@ -977,35 +999,11 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
         fields.append(field)
         used_labels.append(question.bbox)
 
-    # Checkboxes: square contours followed by a text label.
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
-    edges = cv2.Canny(gray, 35, 120)
-    contours, _ = cv2.findContours(edges, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
-    square_candidates: list[tuple[int, int, int, int]] = []
-    for contour in contours:
-        x, y, box_width, box_height = cv2.boundingRect(contour)
-        if not (18 <= box_width <= 28 and 18 <= box_height <= 28):
-            continue
-        extent = cv2.contourArea(contour) / max(1, box_width * box_height)
-        if extent < 0.55:
-            continue
-        polygon = cv2.approxPolyDP(contour, 0.03 * cv2.arcLength(contour, True), True)
-        if not (4 <= len(polygon) <= 10):
-            continue
-        candidate = (x, y, x + box_width, y + box_height)
-        if any(math.dist(((x + x + box_width) / 2, (y + y + box_height) / 2), (cx, cy)) < 18 for cx, cy, _ in circles):
-            continue
-        margin = 5
-        surrounding = gray[max(0, y - margin) : min(height, y + box_height + margin), max(0, x - margin) : min(width, x + box_width + margin)]
-        if surrounding.size == 0 or float(np.mean(surrounding)) < 185:
-            continue
-        square_candidates.append(candidate)
-    deduped_squares: list[tuple[int, int, int, int]] = []
-    for candidate in sorted(square_candidates, key=lambda item: (item[1], item[0])):
-        if not any(bbox_iou(candidate, existing) > 0.65 for existing in deduped_squares):
-            deduped_squares.append(candidate)
-    for square in deduped_squares:
-        sx1, sy1, sx2, sy2 = square
+    # Dedicated checkbox detector. Label OCR is helpful but intentionally not
+    # required because Myanmar option text may not be recognized reliably.
+    for checkbox_candidate in checkbox_analysis["filtered"]:
+        raw_square = checkbox_candidate.bbox
+        sx1, sy1, sx2, sy2 = raw_square
         anchor_words = [
             word
             for word in words
@@ -1013,23 +1011,41 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
             and sx2 + 3 <= word.bbox[0] <= sx2 + 32
             and sy1 - 8 <= word.center[1] <= sy2 + 8
         ]
-        if not anchor_words:
-            continue
-        anchor = min(anchor_words, key=lambda item: item.bbox[0])
-        candidate_words = [
-            word
-            for word in words
-            if has_latin(word.text)
-            and anchor.bbox[0] - 2 <= word.bbox[0] <= sx2 + 240
-            and abs(word.center[1] - anchor.center[1]) <= 9
-        ]
-        label_lines = group_text_lines(candidate_words, y_tolerance=9, max_gap=35)
-        if not label_lines:
-            continue
-        label = min(label_lines, key=lambda item: item.bbox[0])
+        if anchor_words:
+            anchor = min(anchor_words, key=lambda item: item.bbox[0])
+            candidate_words = [
+                word
+                for word in words
+                if has_latin(word.text)
+                and anchor.bbox[0] - 2 <= word.bbox[0] <= sx2 + 240
+                and abs(word.center[1] - anchor.center[1]) <= 9
+            ]
+            label_lines = group_text_lines(candidate_words, y_tolerance=9, max_gap=35)
+            label = min(label_lines, key=lambda item: item.bbox[0]) if label_lines else None
+        else:
+            label = None
+        if label is None:
+            label = TextLine(
+                text="Checkbox option",
+                bbox=(sx2 + 4, sy1, min(width, sx2 + 120), sy2),
+                confidence=0.0,
+                words=[],
+            )
         if label.text.upper() in {"DETAILS", "FORM"}:
             continue
-        region = VisualRegion("CHECKBOX", square, 0.82, "opencv_square_contour")
+        padding = CHECKBOX_PARAMETERS["output_padding_px"]
+        square = (
+            max(0, sx1 - padding),
+            max(0, sy1 - padding),
+            min(width, sx2 + padding),
+            min(height, sy2 + padding),
+        )
+        region = VisualRegion(
+            "CHECKBOX",
+            square,
+            checkbox_candidate.confidence,
+            checkbox_candidate.source_detector,
+        )
         translation = translation_below(label, sy2 + 45, words)
         field = make_field(
             page_number,
@@ -1101,7 +1117,16 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
             "column_boundaries": [item.to_dict() for item in contour_analysis["column_boundaries"]],
             "rejection_reason_counts": rejection_counts(combined_rejected),
         }
+        analysis["checkbox_diagnostics"] = {
+            "detector_version": "checkbox_detector_v1",
+            "parameters": CHECKBOX_PARAMETERS,
+            "raw_checkbox_candidates": [item.to_dict() for item in checkbox_analysis["raw"]],
+            "filtered_checkbox_candidates": [item.to_dict() for item in checkbox_analysis["filtered"]],
+            "rejected_checkbox_candidates": [item.to_dict() for item in checkbox_analysis["rejected"]],
+            "checkbox_groups": checkbox_analysis["groups"],
+        }
         analysis["_candidate_overlay_items"] = combined_merged + contour_analysis["column_boundaries"]
+        analysis["_checkbox_overlay_items"] = checkbox_analysis["raw"]
     page = {
         "page_id": f"page_{page_number}",
         "page_number": page_number,
@@ -1189,6 +1214,22 @@ def main() -> int:
                 str(diagnostics_dir / "candidate_overlay.png"),
                 draw_candidate_overlay(cv2.imread(str(image_path)), candidate_items),
             )
+            checkbox_diagnostics = analysis["checkbox_diagnostics"]
+            for name in (
+                "raw_checkbox_candidates",
+                "filtered_checkbox_candidates",
+                "rejected_checkbox_candidates",
+                "checkbox_groups",
+            ):
+                (diagnostics_dir / f"{name}.json").write_text(
+                    json.dumps(checkbox_diagnostics[name], ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+            checkbox_items = analysis.pop("_checkbox_overlay_items")
+            cv2.imwrite(
+                str(diagnostics_dir / "checkbox_overlay.png"),
+                draw_checkbox_overlay(cv2.imread(str(image_path)), checkbox_items),
+            )
         print(
             f"Page {page_number}: {analysis['counts']['ocr_words']} OCR words, "
             f"{analysis['counts']['input_boxes']} boxes, {analysis['counts']['fields']} draft fields"
@@ -1240,7 +1281,7 @@ def main() -> int:
         },
         "metadata": {
             "generator": "scripts/automatic_template_registration.py",
-            "baseline": "tesseract_opencv_spatial_rules_v2_1",
+            "baseline": "tesseract_opencv_spatial_rules_v2_1_checkbox_v1",
             "tesseract_executable": command,
         },
     }
