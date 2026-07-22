@@ -40,6 +40,19 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--skip-generation", action="store_true", help="Evaluate existing prediction paths from the manifest.")
     parser.add_argument("--predictions-only", action="store_true", help="Generate and validate all predictions without evaluation reports.")
     parser.add_argument("--tesseract-cmd", type=Path)
+    parser.add_argument(
+        "--split",
+        choices=("all", "development", "held-out"),
+        default="all",
+        help="Evaluate forms selected from the manifest split (default: all).",
+    )
+    parser.add_argument(
+        "--form-id",
+        action="append",
+        default=[],
+        help="Evaluate one manifest form ID; repeat to select multiple forms.",
+    )
+    parser.add_argument("--candidate-diagnostics", action="store_true")
     return parser.parse_args()
 
 
@@ -58,6 +71,26 @@ def relative_display(path: Path, root: Path) -> str:
 def validate_run_name(run_name: str) -> None:
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", run_name):
         raise ValueError("run_name may contain only letters, numbers, dot, underscore, and hyphen.")
+
+
+def filter_forms(forms: list[dict[str, Any]], split: str = "all", form_ids: Iterable[str] = ()) -> list[dict[str, Any]]:
+    valid_splits = {"all", "development", "held-out"}
+    if split not in valid_splits:
+        raise ValueError(f"Unknown split {split!r}; expected one of: all, development, held-out.")
+    requested = list(dict.fromkeys(form_ids))
+    known_ids = {form["form_id"] for form in forms}
+    unknown = sorted(set(requested) - known_ids)
+    if unknown:
+        raise ValueError(f"Unknown form ID(s): {', '.join(unknown)}")
+    selected = [
+        form
+        for form in forms
+        if (split == "all" or form["split"].replace("_", "-") == split)
+        and (not requested or form["form_id"] in requested)
+    ]
+    if not selected:
+        raise ValueError("The requested split/form-id filters selected no forms.")
+    return selected
 
 
 def required_paths(root: Path, form: dict[str, Any]) -> list[tuple[str, Path]]:
@@ -117,6 +150,7 @@ def generator_command(
     output_path: Path,
     artifacts_path: Path,
     tesseract_cmd: Path | None,
+    candidate_diagnostics: bool = False,
 ) -> list[str]:
     command = [
         sys.executable,
@@ -137,6 +171,8 @@ def generator_command(
     ]
     if tesseract_cmd:
         command.extend(["--tesseract-cmd", str(tesseract_cmd)])
+    if candidate_diagnostics:
+        command.append("--candidate-diagnostics")
     return command
 
 
@@ -147,12 +183,21 @@ def run_prediction(
     report_dir: Path,
     schema: dict[str, Any],
     tesseract_cmd: Path | None,
+    candidate_diagnostics: bool = False,
 ) -> Path:
     output_path = resolve(root, form["predicted_template_output"])
     output_path.parent.mkdir(parents=True, exist_ok=True)
     form_report_dir = report_dir / "forms" / form["form_id"]
     artifacts_path = form_report_dir / "generator_artifacts"
-    command = generator_command(root, manifest, form, output_path, artifacts_path, tesseract_cmd)
+    command = generator_command(
+        root,
+        manifest,
+        form,
+        output_path,
+        artifacts_path,
+        tesseract_cmd,
+        candidate_diagnostics,
+    )
     result = subprocess.run(command, cwd=root, capture_output=True, text=True, encoding="utf-8", errors="replace", check=False)
     form_report_dir.mkdir(parents=True, exist_ok=True)
     (form_report_dir / "generator.log").write_text(
@@ -345,6 +390,7 @@ def make_summary(
     form_results: list[dict[str, Any]],
     checksums: dict[str, str],
     root: Path,
+    selected_split: str = "all",
 ) -> dict[str, Any]:
     aggregate = aggregate_results([item["evaluation"] for item in form_results])
     by_family = aggregate_by_family(form_results)
@@ -356,6 +402,10 @@ def make_summary(
         "schema_version": "1.0.0",
         "run_name": run_name,
         "manifest": relative_display(manifest_path, root),
+        "selection": {
+            "split": selected_split,
+            "form_ids": [item["form_id"] for item in form_results],
+        },
         "iou_threshold": threshold,
         "ground_truth_integrity": {"algorithm": "sha256", "verified": True, "checksums": checksums},
         "overall": aggregate,
@@ -384,6 +434,10 @@ def write_summary_markdown(path: Path, summary: dict[str, Any]) -> None:
         f"# Baseline benchmark: {summary['run_name']}",
         "",
         f"IoU threshold: `{summary['iou_threshold']}`",
+        "",
+        f"Selected split: `{summary['selection']['split']}`",
+        "",
+        "Evaluated forms: " + ", ".join(f"`{item}`" for item in summary["selection"]["form_ids"]),
         "",
         "Ground-truth SHA-256 verification: **passed**",
         "",
@@ -446,7 +500,8 @@ def benchmark(args: argparse.Namespace) -> int:
     validate_run_name(args.run_name)
     manifest_path = args.manifest.resolve()
     manifest = read_json(manifest_path)
-    forms = validate_manifest(manifest)
+    all_forms = validate_manifest(manifest)
+    forms = filter_forms(all_forms, args.split, args.form_id)
     root = ROOT
     schema_path = resolve(root, manifest["template_schema"])
     if not schema_path.is_file():
@@ -467,7 +522,15 @@ def benchmark(args: argparse.Namespace) -> int:
         if args.skip_generation:
             prediction_path = validate_existing_prediction(root, form, schema, report_dir)
         else:
-            prediction_path = run_prediction(root, manifest, form, report_dir, schema, args.tesseract_cmd)
+            prediction_path = run_prediction(
+                root,
+                manifest,
+                form,
+                report_dir,
+                schema,
+                args.tesseract_cmd,
+                args.candidate_diagnostics,
+            )
         verify_checksum(resolve(root, form["ground_truth_template"]), initial_checksums[form["form_id"]])
         prediction_paths[form["form_id"]] = prediction_path
         print(f"Prediction ready: {form['form_id']} -> {relative_display(prediction_path, root)}")
@@ -488,7 +551,15 @@ def benchmark(args: argparse.Namespace) -> int:
     final_checksums = verify_ground_truth(root, forms, schema)
     if final_checksums != initial_checksums:
         raise RuntimeError("Ground-truth checksum set changed during the benchmark.")
-    summary = make_summary(args.run_name, manifest_path, threshold, form_results, final_checksums, root)
+    summary = make_summary(
+        args.run_name,
+        manifest_path,
+        threshold,
+        form_results,
+        final_checksums,
+        root,
+        args.split,
+    )
     write_reports(report_dir, summary, form_results)
     print(f"Benchmark report: {report_dir}")
     return 0

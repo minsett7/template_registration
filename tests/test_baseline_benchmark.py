@@ -7,6 +7,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import cv2
+import numpy as np
+
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -23,7 +26,12 @@ from evaluation_core import (  # noqa: E402
     validate_template,
     verify_checksum,
 )
-from run_baseline_benchmark import verify_required_files  # noqa: E402
+from candidate_detection import (  # noqa: E402
+    analyze_contours,
+    analyze_horizontal_lines,
+    merge_line_segments,
+)
+from run_baseline_benchmark import filter_forms, verify_required_files  # noqa: E402
 
 
 def valid_manifest() -> dict:
@@ -118,6 +126,31 @@ class ManifestTests(unittest.TestCase):
                 verify_required_files(Path(directory), valid_manifest()["forms"])
             self.assertIn("page_images[0]", str(context.exception))
 
+    def test_filter_by_split_and_form_id(self) -> None:
+        forms = [
+            {"form_id": "dev", "split": "development"},
+            {"form_id": "health_a", "split": "held_out"},
+            {"form_id": "health_b", "split": "held_out"},
+        ]
+        self.assertEqual([item["form_id"] for item in filter_forms(forms, "development")], ["dev"])
+        self.assertEqual(
+            [item["form_id"] for item in filter_forms(forms, "held-out")],
+            ["health_a", "health_b"],
+        )
+        self.assertEqual(
+            [item["form_id"] for item in filter_forms(forms, "all", ["health_b"])],
+            ["health_b"],
+        )
+
+    def test_unknown_filters_fail(self) -> None:
+        forms = [{"form_id": "dev", "split": "development"}]
+        with self.assertRaisesRegex(ValueError, "Unknown split"):
+            filter_forms(forms, "training")
+        with self.assertRaisesRegex(ValueError, "Unknown form ID"):
+            filter_forms(forms, "all", ["missing"])
+        with self.assertRaisesRegex(ValueError, "selected no forms"):
+            filter_forms(forms, "held-out", ["dev"])
+
 
 class IntegrityTests(unittest.TestCase):
     def test_schema_invalid_prediction(self) -> None:
@@ -180,6 +213,61 @@ class DeterminismTests(unittest.TestCase):
             json.dumps(first, sort_keys=True, ensure_ascii=False),
             json.dumps(second, sort_keys=True, ensure_ascii=False),
         )
+
+
+class CandidateDetectionTests(unittest.TestCase):
+    def test_adjacent_column_lines_do_not_merge(self) -> None:
+        segments = [(80, 100, 190, 100), (210, 100, 320, 100)]
+        boundaries = [(200, 60, 200, 150)]
+        self.assertEqual(len(merge_line_segments(segments, 400, boundaries)), 2)
+
+    def test_broken_fragments_of_one_line_merge(self) -> None:
+        segments = [(50, 100, 145, 100), (153, 101, 260, 101)]
+        self.assertEqual(merge_line_segments(segments, 400), [(50, 100, 260, 100)])
+
+    def test_nested_fields_suppress_large_parent(self) -> None:
+        image = np.full((500, 800, 3), 255, dtype=np.uint8)
+        cv2.rectangle(image, (80, 80), (720, 360), (0, 0, 0), 2)
+        cv2.rectangle(image, (120, 130), (330, 190), (0, 0, 0), 2)
+        cv2.rectangle(image, (430, 230), (650, 290), (0, 0, 0), 2)
+        analysis = analyze_contours(image)
+        parents = [item for item in analysis["rejected"] if "contains_multiple_plausible_child_fields" in item.rejection_reasons]
+        self.assertTrue(parents)
+        self.assertTrue(all(item.predicted_region_type == "SECTION_CONTAINER" for item in parents))
+
+    def test_section_container_not_emitted_as_field(self) -> None:
+        image = np.full((400, 800, 3), 255, dtype=np.uint8)
+        cv2.rectangle(image, (25, 100), (775, 190), (0, 0, 0), 2)
+        analysis = analyze_contours(image)
+        self.assertTrue(any(item.predicted_region_type == "SECTION_CONTAINER" for item in analysis["rejected"]))
+        self.assertFalse(any(item.normalized_width > 0.74 for item in analysis["filtered"]))
+
+    def test_grid_like_region_becomes_possible_table(self) -> None:
+        image = np.full((500, 800, 3), 255, dtype=np.uint8)
+        cv2.rectangle(image, (80, 80), (720, 400), (0, 0, 0), 2)
+        for x in (240, 400, 560):
+            cv2.line(image, (x, 80), (x, 400), (0, 0, 0), 2)
+        for y in (160, 240, 320):
+            cv2.line(image, (80, y), (720, y), (0, 0, 0), 2)
+        analysis = analyze_contours(image)
+        self.assertTrue(any(item.predicted_region_type == "POSSIBLE_TABLE" for item in analysis["rejected"]))
+
+    def test_full_width_divider_is_not_input_line(self) -> None:
+        image = np.full((300, 800, 3), 255, dtype=np.uint8)
+        cv2.line(image, (30, 150), (770, 150), (0, 0, 0), 2)
+        analysis = analyze_horizontal_lines(image)
+        self.assertTrue(any("full_width_divider" in item.rejection_reasons for item in analysis["rejected"]))
+        self.assertFalse(any(item.normalized_width >= 0.72 for item in analysis["filtered"]))
+
+    def test_candidate_output_is_deterministic(self) -> None:
+        image = np.full((300, 600, 3), 255, dtype=np.uint8)
+        cv2.rectangle(image, (100, 80), (300, 135), (0, 0, 0), 2)
+        cv2.line(image, (100, 210), (280, 210), (0, 0, 0), 2)
+        first = analyze_contours(image)
+        second = analyze_contours(image)
+        first_json = json.dumps([item.to_dict() for item in first["merged"]], sort_keys=True)
+        second_json = json.dumps([item.to_dict() for item in second["merged"]], sort_keys=True)
+        self.assertEqual(first_json, second_json)
 
 
 if __name__ == "__main__":

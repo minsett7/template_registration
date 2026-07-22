@@ -27,6 +27,14 @@ import numpy as np
 import pytesseract
 from pytesseract import Output
 
+from candidate_detection import (
+    DETECTOR_V2_PARAMETERS,
+    analyze_contours,
+    analyze_horizontal_lines,
+    draw_candidate_overlay,
+    rejection_counts,
+)
+
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_IMAGES = [
@@ -81,6 +89,11 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--languages", default="eng+mya")
     parser.add_argument("--min-ocr-confidence", type=float, default=45.0)
     parser.add_argument("--tesseract-cmd", type=Path)
+    parser.add_argument(
+        "--candidate-diagnostics",
+        action="store_true",
+        help="Save deterministic per-page candidate-stage JSON and overlays.",
+    )
     return parser.parse_args()
 
 
@@ -660,11 +673,24 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
     height, width = image.shape[:2]
     words, dark_regions = extract_all_words(image, args.languages, args.min_ocr_confidence)
     lines = group_text_lines(words)
-    boxes = detect_input_boxes(image)
+    contour_analysis = analyze_contours(image, [word.bbox for word in words])
+    boxes = [
+        VisualRegion(item.predicted_region_type, item.bbox, 0.9, item.source_detector)
+        for item in contour_analysis["filtered"]
+    ]
+    line_analysis = analyze_horizontal_lines(
+        image,
+        [item.bbox for item in contour_analysis["merged"]],
+        [word.bbox for word in words],
+    )
+    # Keep the established downstream field/relationship behavior stable. The
+    # detector_v2 line stream is recorded independently and closed-cell line
+    # recovery below consumes its classified box candidates.
     horizontal_lines = detect_horizontal_lines(image, boxes)
     circles = detect_radio_circles(image)
     fields: list[dict[str, Any]] = []
     used_labels: list[tuple[int, int, int, int]] = []
+    used_box_regions: list[tuple[int, int, int, int]] = []
 
     # Rectangular input regions.
     for region in boxes:
@@ -676,9 +702,45 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
         field = make_field(page_number, len(fields) + 1, key, label, translation, region, "BELOW", width, height)
         fields.append(field)
         used_labels.append(label.bbox)
+        used_box_regions.append(region.bbox)
+
+    # Closed cells in row/column layouts often represent input lines even when
+    # their label is beside (not above) the cell.  Reuse the existing RIGHT_OF
+    # geometry rule; this does not alter relationship scoring.
+    english_lines = [line for line in lines if has_latin(line.text)]
+    for region in boxes:
+        if any(bbox_iou(region.bbox, used) > 0.72 for used in used_box_regions):
+            continue
+        x1, y1, _, y2 = region.bbox
+        center_y = (y1 + y2) / 2
+        left_labels = [
+            label
+            for label in english_lines
+            if y1 - 10 <= (label.bbox[1] + label.bbox[3]) / 2 <= y2 + 10
+            and label.bbox[2] <= x1
+            and 0 <= x1 - label.bbox[2] <= width * 0.28
+            and not any(bbox_iou(label.bbox, used) > 0.4 for used in used_labels)
+        ]
+        if not left_labels:
+            continue
+        label = min(left_labels, key=lambda item: (x1 - item.bbox[2], abs(((item.bbox[1] + item.bbox[3]) / 2) - center_y)))
+        input_region = VisualRegion("INPUT_LINE", region.bbox, 0.82, "opencv_closed_cell_line")
+        field = make_field(
+            page_number,
+            len(fields) + 1,
+            slugify(label.text),
+            label,
+            None,
+            input_region,
+            "RIGHT_OF",
+            width,
+            height,
+        )
+        fields.append(field)
+        used_labels.append(label.bbox)
+        used_box_regions.append(region.bbox)
 
     # Input lines on dark backgrounds: office fields placed to the right.
-    english_lines = [line for line in lines if has_latin(line.text)]
     dark_right_geometries: list[tuple[int, int, int]] = []
     page_gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
     for x1, y, x2, _ in horizontal_lines:
@@ -1012,6 +1074,22 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
         "horizontal_lines": [list(item) for item in horizontal_lines],
         "circle_candidates": [list(item) for item in circles],
     }
+    if args.candidate_diagnostics:
+        combined_merged = [*contour_analysis["merged"], *line_analysis["merged"]]
+        combined_filtered = [*contour_analysis["filtered"], *line_analysis["filtered"]]
+        combined_rejected = [*contour_analysis["rejected"], *line_analysis["rejected"]]
+        analysis["candidate_diagnostics"] = {
+            "detector_version": "detector_v2",
+            "parameters": DETECTOR_V2_PARAMETERS,
+            "raw_contours": [item.to_dict() for item in contour_analysis["raw"]],
+            "raw_lines": [item.to_dict() for item in line_analysis["raw"]],
+            "merged_candidates": [item.to_dict() for item in combined_merged],
+            "filtered_candidates": [item.to_dict() for item in combined_filtered],
+            "rejected_candidates": [item.to_dict() for item in combined_rejected],
+            "column_boundaries": [item.to_dict() for item in contour_analysis["column_boundaries"]],
+            "rejection_reason_counts": rejection_counts(combined_rejected),
+        }
+        analysis["_candidate_overlay_items"] = combined_merged + contour_analysis["column_boundaries"]
     page = {
         "page_id": f"page_{page_number}",
         "page_number": page_number,
@@ -1079,6 +1157,26 @@ def main() -> int:
         pages.append(page)
         analyses.append(analysis)
         cv2.imwrite(str(args.artifacts / "overlays" / f"page_{page_number}_auto_overlay.png"), overlay)
+        if args.candidate_diagnostics:
+            diagnostics_dir = args.artifacts / "candidate_diagnostics" / f"page_{page_number}"
+            diagnostics_dir.mkdir(parents=True, exist_ok=True)
+            diagnostics = analysis["candidate_diagnostics"]
+            for name in (
+                "raw_contours",
+                "raw_lines",
+                "merged_candidates",
+                "filtered_candidates",
+                "rejected_candidates",
+            ):
+                (diagnostics_dir / f"{name}.json").write_text(
+                    json.dumps(diagnostics[name], ensure_ascii=False, indent=2) + "\n",
+                    encoding="utf-8",
+                )
+            candidate_items = analysis.pop("_candidate_overlay_items")
+            cv2.imwrite(
+                str(diagnostics_dir / "candidate_overlay.png"),
+                draw_candidate_overlay(cv2.imread(str(image_path)), candidate_items),
+            )
         print(
             f"Page {page_number}: {analysis['counts']['ocr_words']} OCR words, "
             f"{analysis['counts']['input_boxes']} boxes, {analysis['counts']['fields']} draft fields"
@@ -1130,7 +1228,7 @@ def main() -> int:
         },
         "metadata": {
             "generator": "scripts/automatic_template_registration.py",
-            "baseline": "tesseract_opencv_spatial_rules_v1",
+            "baseline": "tesseract_opencv_spatial_rules_v2",
             "tesseract_executable": command,
         },
     }
