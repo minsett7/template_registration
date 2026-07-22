@@ -44,6 +44,15 @@ from checkbox_detection import (  # noqa: E402
     REJECTION_TABLE,
     detect_checkboxes,
 )
+from analyze_residual_geometry import (  # noqa: E402
+    Candidate as GeometryCandidate,
+    analysis_sort_key,
+    classify_failure,
+    is_geometry_failure,
+    load_page_stages,
+    stable_id,
+    write_reports,
+)
 
 
 def valid_manifest() -> dict:
@@ -325,6 +334,101 @@ class CandidateDetectionTests(unittest.TestCase):
         first_json = json.dumps([item.to_dict() for item in first["merged"]], sort_keys=True)
         second_json = json.dumps([item.to_dict() for item in second["merged"]], sort_keys=True)
         self.assertEqual(first_json, second_json)
+
+
+class ResidualGeometryAnalysisTests(unittest.TestCase):
+    truth_bbox = (0.2, 0.2, 0.4, 0.4)
+
+    @staticmethod
+    def candidate(candidate_id: str, stage: str, bbox: tuple[float, float, float, float], region_type: str, reasons: tuple[str, ...] = ()) -> GeometryCandidate:
+        return GeometryCandidate(candidate_id, stage, bbox, region_type, reasons)
+
+    def classify(self, truth_type: str = "INPUT_LINE", **stages):
+        empty = {key: [] for key in ("raw", "merged", "filtered", "rejected", "structural", "emitted")}
+        empty.update(stages)
+        return classify_failure(truth_type, self.truth_bbox, **empty)
+
+    def test_no_nearby_candidate_is_not_detected(self) -> None:
+        _, category, _, _ = self.classify(raw=[self.candidate("raw_1", "raw", (0.8, 0.8, 0.9, 0.9), "INPUT_LINE")])
+        self.assertEqual(category, "NOT_DETECTED")
+
+    def test_rejected_candidate_is_detected_but_rejected(self) -> None:
+        rejected = self.candidate("line_1", "rejected", self.truth_bbox, "INPUT_LINE", ("TEXT_UNDERLINE",))
+        _, category, evidence, _ = self.classify(rejected=[rejected])
+        self.assertEqual(category, "DETECTED_BUT_REJECTED")
+        self.assertEqual(evidence.rejection_reasons, ("TEXT_UNDERLINE",))
+
+    def test_emitted_other_type_is_wrong_region_type(self) -> None:
+        emitted = self.candidate("region_1", "emitted", self.truth_bbox, "TEXT_INPUT_BOX")
+        _, category, _, _ = self.classify(emitted=[emitted])
+        self.assertEqual(category, "WRONG_REGION_TYPE")
+
+    def test_low_iou_filtered_candidate_is_bbox_failure(self) -> None:
+        filtered = self.candidate("line_1", "filtered", (0.25, 0.2, 0.45, 0.4), "INPUT_LINE")
+        _, category, _, _ = self.classify(filtered=[filtered])
+        self.assertEqual(category, "BOUNDING_BOX_IOU_TOO_LOW")
+
+    def test_section_suppression_category(self) -> None:
+        section = self.candidate("box_1", "rejected", (0.1, 0.1, 0.5, 0.5), "SECTION_CONTAINER", ("contains_printed_text",))
+        _, category, _, _ = self.classify("MULTILINE_BOX", rejected=[section])
+        self.assertEqual(category, "SUPPRESSED_AS_SECTION_CONTAINER")
+
+    def test_table_suppression_category(self) -> None:
+        table = self.candidate("box_1", "rejected", (0.1, 0.1, 0.5, 0.5), "POSSIBLE_TABLE", ("grid_like_structure",))
+        _, category, _, _ = self.classify("TABLE", rejected=[table])
+        self.assertEqual(category, "SUPPRESSED_AS_POSSIBLE_TABLE")
+
+    def test_relationship_only_record_is_not_geometry_false_negative(self) -> None:
+        self.assertFalse(is_geometry_failure({"status": "matched", "relationship_correct": "False", "truth_region_type": "INPUT_LINE"}))
+        emitted = self.candidate("line_1", "emitted", self.truth_bbox, "INPUT_LINE")
+        _, category, _, _ = self.classify(emitted=[emitted])
+        self.assertEqual(category, "RELATIONSHIP_ONLY_ERROR")
+
+    def test_missing_diagnostic_files_fail_clearly(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(FileNotFoundError, "Required candidate diagnostic file is missing"):
+                load_page_stages(Path(directory), 100, 100, {"pages": []}, 1)
+
+    def test_report_ids_and_order_are_deterministic(self) -> None:
+        self.assertEqual(stable_id("form", 1, "field"), stable_id("form", 1, "field"))
+        self.assertNotEqual(stable_id("form", 1, "field"), stable_id("form", 2, "field"))
+        rows = [
+            {"form_id": "z", "page_number": 1, "ground_truth_field_id": "b"},
+            {"form_id": "a", "page_number": 2, "ground_truth_field_id": "a"},
+            {"form_id": "a", "page_number": 1, "ground_truth_field_id": "z"},
+        ]
+        self.assertEqual(
+            [item["ground_truth_field_id"] for item in sorted(rows, key=analysis_sort_key)],
+            ["z", "a", "b"],
+        )
+
+    def test_repeated_reports_are_byte_identical(self) -> None:
+        row = {
+            "analysis_id": stable_id("form", 1, "field"), "form_id": "form", "form_family": "family", "page_number": 1,
+            "ground_truth_field_id": "field", "ground_truth_region_type": "INPUT_LINE", "ground_truth_bbox": "[0.2,0.2,0.4,0.4]",
+            "nearest_raw_candidate_id": "", "nearest_raw_candidate_bbox": "", "nearest_raw_iou": "",
+            "nearest_filtered_candidate_id": "", "nearest_filtered_candidate_bbox": "", "nearest_filtered_iou": "",
+            "nearest_emitted_candidate_id": "", "nearest_emitted_candidate_bbox": "", "nearest_emitted_iou": "",
+            "nearest_candidate_type": "", "failure_stage": "raw_detection", "failure_category": "NOT_DETECTED", "rejection_reasons": "",
+            "inside_possible_table": False, "inside_section_container": False, "column_id": "", "nearby_ocr_text": "", "nearby_ocr_distance": "",
+            "recommended_fix_group": "LIFE_INPUT_LINE_RECOVERY", "diagnostic_notes": "No candidate.",
+        }
+        detail = {"analysis_id": row["analysis_id"], "form_id": "form", "page_number": 1, "ground_truth_field_id": "field", "stage": "raw"}
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "analysis"
+            output.mkdir()
+            write_reports(output, [copy.deepcopy(row)], [copy.deepcopy(detail)], {"form": "abc"})
+            first = {path.name: path.read_bytes() for path in output.iterdir() if path.suffix in {".json", ".csv"}}
+            write_reports(output, [copy.deepcopy(row)], [copy.deepcopy(detail)], {"form": "abc"})
+            second = {path.name: path.read_bytes() for path in output.iterdir() if path.suffix in {".json", ".csv"}}
+            self.assertEqual(first, second)
+
+    def test_development_ground_truth_checksums_match_manifest(self) -> None:
+        manifest = json.loads((ROOT / "configs" / "evaluation_manifest.json").read_text(encoding="utf-8"))
+        development = [item for item in manifest["forms"] if item["split"] == "development"]
+        self.assertEqual(len(development), 3)
+        for form in development:
+            self.assertEqual(sha256_file(ROOT / form["ground_truth_template"]), form["ground_truth_sha256"])
 
 
 class CheckboxDetectionTests(unittest.TestCase):
