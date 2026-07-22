@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "template_id": "tpl_vehicle_damage_claim_auto_draft",
-  "template_name": "Vehicle Damage Claim Form",
+  "template_name": "Vehicle Damage Claim",
   "template_code": "vehicle_damage_claim",
   "version": "0.1",
   "document_class": "vehicle_damage_claim",

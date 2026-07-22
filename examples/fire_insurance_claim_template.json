@@ -1,0 +1,1992 @@
+{
+  "schema_version": "1.0.0",
+  "template_id": "tpl_fire_insurance_claim_v1",
+  "template_name": "Fire & Allied Perils Insurance Claim Form",
+  "template_code": "fire_insurance_claim",
+  "version": "1.0",
+  "document_class": "fire_insurance_claim",
+  "status": "testing",
+  "description": "Two-page bilingual fire and allied perils insurance claim form.",
+  "department": "Property Claims",
+  "languages": [
+    "my",
+    "en"
+  ],
+  "coordinate_system": {
+    "type": "normalized_0_1",
+    "origin": "top_left",
+    "bbox_order": "x_min_y_min_x_max_y_max"
+  },
+  "source": {
+    "blank_document_id": "fire_insurance_claim_blank_v1",
+    "original_filename": "fire_insurance_claim_form.pdf",
+    "mime_type": "application/pdf"
+  },
+  "pages": [
+    {
+      "page_id": "page_1",
+      "page_number": 1,
+      "source_file": "evaluation_pages/fire_insurance_claim_page_1.png",
+      "width_px": 1654,
+      "height_px": 2339,
+      "rotation_degrees": 0,
+      "anchors": [
+        {
+          "anchor_id": "anchor_p1_01",
+          "text": "FIRE & ALLIED PERILS INSURANCE CLAIM FORM",
+          "language": "en",
+          "bbox": [
+            0.053478,
+            0.058578,
+            0.682106,
+            0.075633
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 1.0
+        },
+        {
+          "anchor_id": "anchor_p1_02",
+          "text": "1. PARTICULARS OF THE INSURED",
+          "language": "en",
+          "bbox": [
+            0.059287,
+            0.131819,
+            0.376258,
+            0.151572
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p1_03",
+          "text": "2. DETAILS OF THE INCIDENT",
+          "language": "en",
+          "bbox": [
+            0.063518,
+            0.407871,
+            0.331907,
+            0.426749
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        },
+        {
+          "anchor_id": "anchor_p1_04",
+          "text": "3. DETAILS OF CLAIM AMOUNT",
+          "language": "en",
+          "bbox": [
+            0.060902,
+            0.651972,
+            0.343976,
+            0.672907
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "sec_p1_particulars_of_the_insured",
+          "title": "1. PARTICULARS OF THE INSURED",
+          "bbox": [
+            0.059287,
+            0.131819,
+            0.66017,
+            0.152116
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p1_details_of_the_incident",
+          "title": "2. DETAILS OF THE INCIDENT",
+          "bbox": [
+            0.063518,
+            0.407327,
+            0.621974,
+            0.426749
+          ],
+          "confidence": 1.0
+        },
+        {
+          "section_id": "sec_p1_details_of_claim_amount",
+          "title": "3. DETAILS OF CLAIM AMOUNT",
+          "bbox": [
+            0.060902,
+            0.651972,
+            0.710984,
+            0.672907
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "fields": [
+        {
+          "field_id": "fld_insured_name",
+          "key": "insured_name",
+          "label": {
+            "label_id": "label_TfX8ajNhva",
+            "primary_text": "Full Name of Insured",
+            "primary_language": "en",
+            "translations": {
+              "en": "Full Name of Insured",
+              "my": "အာမခံထားသူ၏ အမည်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.058147,
+              0.167294,
+              0.217555,
+              0.197931
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_slYQDL4MGC",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.285829,
+              0.175091,
+              0.494068,
+              0.196473
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_insured_name",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "person_name",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_policy_number",
+          "key": "policy_number",
+          "label": {
+            "label_id": "label_jA0BeaXskS",
+            "primary_text": "Policy Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Policy Number",
+              "my": "ပေါ်လစီ အမှတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.504249,
+              0.16798,
+              0.612169,
+              0.197804
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_bAEm1nB58n",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.729121,
+              0.176301,
+              0.93736,
+              0.197683
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_policy_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "policy_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_insured_nrc_number",
+          "key": "insured_nrc_number",
+          "label": {
+            "label_id": "label_vsrFaYaQK5",
+            "primary_text": "National Reg. Card (NRC)",
+            "primary_language": "en",
+            "translations": {
+              "en": "National Reg. Card (NRC)",
+              "my": "နိုင်ငံသားစိစစ်ရေးကတ် အမှတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.059857,
+              0.203977,
+              0.25539,
+              0.237839
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_1M9aQo5_oi",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.28697,
+              0.214628,
+              0.495209,
+              0.23601
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_insured_nrc_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "nrc_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_insured_nrc_number_nrc",
+                "type": "nrc_number",
+                "parameters": {
+                  "allow_myanmar_digits": true
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_insurance_period",
+          "key": "insurance_period",
+          "label": {
+            "label_id": "label_qOZl923ANE",
+            "primary_text": "Period of Insurance",
+            "primary_language": "en",
+            "translations": {
+              "en": "Period of Insurance",
+              "my": "အာမခံသက်တမ်းကာလ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.502278,
+              0.208584,
+              0.653732,
+              0.236223
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_0_uWSaLB3n",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.729692,
+              0.214628,
+              0.93793,
+              0.23601
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_insurance_period",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_insured_email",
+          "key": "insured_email",
+          "label": {
+            "label_id": "label_qO66dH4B71",
+            "primary_text": "Email Address",
+            "primary_language": "en",
+            "translations": {
+              "en": "Email Address",
+              "my": "အီးမေးလ်လိပ်စာ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.50411,
+              0.246587,
+              0.614037,
+              0.274657
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_dQ3pR18wcB",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.729692,
+              0.254164,
+              0.93793,
+              0.275546
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_insured_email",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "email",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_insured_email_email",
+                "type": "email",
+                "parameters": {},
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_insured_phone_number",
+          "key": "insured_phone_number",
+          "label": {
+            "label_id": "label_UUQw_imxZ9",
+            "primary_text": "Contact Phone Number",
+            "primary_language": "en",
+            "translations": {
+              "en": "Contact Phone Number",
+              "my": "ဆက်သွယ်ရန် ဖုန်းနံပါတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.062137,
+              0.246708,
+              0.234868,
+              0.277345
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_RcHySK3YRh",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.284688,
+              0.254971,
+              0.492927,
+              0.276353
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_insured_phone_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "phone_number",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_insured_phone_number_phone",
+                "type": "phone_number",
+                "parameters": {
+                  "country": "MM",
+                  "allow_myanmar_digits": true
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_damaged_property_address",
+          "key": "damaged_property_address",
+          "label": {
+            "label_id": "label_nsAUKvdsje",
+            "primary_text": "Address of Damaged Property",
+            "primary_language": "en",
+            "translations": {
+              "en": "Address of Damaged Property",
+              "my": "ပျက်စီးဆုံးရှုံးခဲ့သည့် တည်နေရာလိပ်စာ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.059287,
+              0.286616,
+              0.262141,
+              0.344665
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_Rq15ADHtWg",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.284688,
+              0.290871,
+              0.936068,
+              0.341831
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_damaged_property_address",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "address",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_occupancy_warehouse",
+          "key": "occupancy_warehouse",
+          "label": {
+            "label_id": "label_DOD7JqmZSv",
+            "primary_text": "Warehouse",
+            "primary_language": "en",
+            "translations": {
+              "en": "Warehouse",
+              "my": "(ကုန်လှောင်ရုံ)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.525285,
+              0.356389,
+              0.691781,
+              0.374699
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_3iLs8UA5zi",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.503242,
+              0.359431,
+              0.523201,
+              0.372857
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_occupancy_warehouse",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_occupancy_shop_retail",
+          "key": "occupancy_shop_retail",
+          "label": {
+            "label_id": "label_Lp1k9_YKz1",
+            "primary_text": "Shop/Retail",
+            "primary_language": "en",
+            "translations": {
+              "en": "Shop/Retail",
+              "my": "(ဆိုင်ခန်း)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.73417,
+              0.356559,
+              0.872704,
+              0.373329
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_MNefGsQCDL",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.711595,
+              0.36012,
+              0.731067,
+              0.372168
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_occupancy_shop_retail",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_occupancy_private_dwelling",
+          "key": "occupancy_private_dwelling",
+          "label": {
+            "label_id": "label_ghQNSMRs2W",
+            "primary_text": "Private Dwelling",
+            "primary_language": "en",
+            "translations": {
+              "en": "Private Dwelling",
+              "my": "(နေအိမ်ရုံး)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.308176,
+              0.358413,
+              0.482838,
+              0.372349
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_9CEdi2daqV",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.282719,
+              0.358399,
+              0.304138,
+              0.373201
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_occupancy_private_dwelling",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_occupancy_factory_industrial",
+          "key": "occupancy_factory_industrial",
+          "label": {
+            "label_id": "label_FGIp7tYjg3",
+            "primary_text": "Factory/Industrial",
+            "primary_language": "en",
+            "translations": {
+              "en": "Factory/Industrial",
+              "my": "(စက်ရုံ)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.308691,
+              0.372699,
+              0.46913,
+              0.387661
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_u_1diV-QEB",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.282719,
+              0.373889,
+              0.303165,
+              0.38697
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_occupancy_factory_industrial",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_particulars_of_the_insured"
+        },
+        {
+          "field_id": "fld_loss_time",
+          "key": "loss_time",
+          "label": {
+            "label_id": "label_nLorP-NxE-",
+            "primary_text": "Exact Time of Loss",
+            "primary_language": "en",
+            "translations": {
+              "en": "Exact Time of Loss",
+              "my": "ဖြစ်ပွားခဲ့သည့် အချိန်တိကျ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.50493,
+              0.443195,
+              0.67022,
+              0.472874
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_3onUFYPHSF",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.725725,
+              0.450586,
+              0.939439,
+              0.470922
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_loss_time",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "time",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_loss_date",
+          "key": "loss_date",
+          "label": {
+            "label_id": "label_pX2FiIsDUk",
+            "primary_text": "Date of Occurrence",
+            "primary_language": "en",
+            "translations": {
+              "en": "Date of Occurrence",
+              "my": "ဖြစ်ပွားခဲ့သည့် နေ့ရက်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.062944,
+              0.443401,
+              0.200428,
+              0.473345
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_oZdIrBx2xY",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.283636,
+              0.451383,
+              0.49735,
+              0.471719
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_loss_date",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_loss_date_date",
+                "type": "date_format",
+                "parameters": {
+                  "accepted_formats": [
+                    "YYYY-MM-DD",
+                    "DD/MM/YYYY",
+                    "MM/DD/YYYY"
+                  ]
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_cause_lightning",
+          "key": "cause_lightning",
+          "label": {
+            "label_id": "label_yEiZ1iP_pD",
+            "primary_text": "Lightning",
+            "primary_language": "en",
+            "translations": {
+              "en": "Lightning",
+              "my": "(မိုးကြိုးပစ်ခြင်း)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.473162,
+              0.484408,
+              0.6374,
+              0.501207
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_T9HACQUJ8G",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.452803,
+              0.488865,
+              0.46972,
+              0.50003
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_cause_lightning",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_cause_fire",
+          "key": "cause_fire",
+          "label": {
+            "label_id": "label_6gnNObrgUW",
+            "primary_text": "Fire",
+            "primary_language": "en",
+            "translations": {
+              "en": "Fire",
+              "my": "(မီးလောင်ခြင်း)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.305123,
+              0.48446,
+              0.430021,
+              0.501207
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_uKM7EChfBF",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.284764,
+              0.488467,
+              0.301681,
+              0.501227
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_cause_fire",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_cause_earthquake",
+          "key": "cause_earthquake",
+          "label": {
+            "label_id": "label_xTDR0bPG75",
+            "primary_text": "Earthquake",
+            "primary_language": "en",
+            "translations": {
+              "en": "Earthquake",
+              "my": "(ငလျင်လှုပ်ခြင်း)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.682365,
+              0.485258,
+              0.862949,
+              0.502005
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_XZQy0Jyr-m",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.660878,
+              0.488865,
+              0.677795,
+              0.50003
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_cause_earthquake",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_cause_flood",
+          "key": "cause_flood",
+          "label": {
+            "label_id": "label_fbpr4UYsND",
+            "primary_text": "Flood",
+            "primary_language": "en",
+            "translations": {
+              "en": "Flood",
+              "my": "(ရေကြီးခြင်း)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.553234,
+              0.500011,
+              0.677576,
+              0.517354
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_SgxZ2C8wpb",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.533439,
+              0.504417,
+              0.550356,
+              0.515582
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_cause_flood",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_cause_windstorm",
+          "key": "cause_windstorm",
+          "label": {
+            "label_id": "label_k92byinISq",
+            "primary_text": "Windstorm",
+            "primary_language": "en",
+            "translations": {
+              "en": "Windstorm",
+              "my": "(လေမုန်တိုင်းကျခြင်း)"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.306251,
+              0.501207,
+              0.511433,
+              0.517157
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_U4Jq0IK_yJ",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.285328,
+              0.504018,
+              0.302245,
+              0.515183
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_cause_windstorm",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_event_narrative",
+          "key": "event_narrative",
+          "label": {
+            "label_id": "label_aFZkXOw2O8",
+            "primary_text": "Detailed Narrative of Event",
+            "primary_language": "en",
+            "translations": {
+              "en": "Detailed Narrative of Event",
+              "my": "ဖြစ်ပွားပုံအခြေအနေ အသေးစိတ်"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.061883,
+              0.526729,
+              0.264823,
+              0.556975
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_ShnP8H5swE",
+            "region_type": "MULTILINE_BOX",
+            "bbox": [
+              0.287019,
+              0.534722,
+              0.938875,
+              0.59567
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_event_narrative",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "long_text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_authority_report_number",
+          "key": "authority_report_number",
+          "label": {
+            "label_id": "label_ogsXOL3kWm",
+            "primary_text": "Station/Station Report No:",
+            "primary_language": "en",
+            "translations": {
+              "en": "Station/Station Report No:",
+              "my": "စခန်း/"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.604656,
+              0.59873,
+              0.841631,
+              0.633019
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_Y8GfQp8Bnb",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.714447,
+              0.619256,
+              0.850908,
+              0.635206
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_authority_report_number",
+            "type": "RIGHT_OF",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "text",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_authority_fire_brigade_contacted",
+          "key": "authority_fire_brigade_contacted",
+          "label": {
+            "label_id": "label_mJ6UFhXrAC",
+            "primary_text": "Fire Brigade",
+            "primary_language": "en",
+            "translations": {
+              "en": "Fire Brigade",
+              "my": "/ မီးသတ်တပ်ဖွဲ့"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.302808,
+              0.599718,
+              0.483985,
+              0.615667
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_dG9o4Cemg3",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.284764,
+              0.604104,
+              0.301681,
+              0.616864
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_authority_fire_brigade_contacted",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_authority_police_contacted",
+          "key": "authority_police_contacted",
+          "label": {
+            "label_id": "label_iGo9lmQ38z",
+            "primary_text": "Police",
+            "primary_language": "en",
+            "translations": {
+              "en": "Police",
+              "my": "/ ရဲစခန်း"
+            },
+            "semantic_class": "CHECKBOX_LABEL",
+            "bbox": [
+              0.307883,
+              0.616524,
+              0.402473,
+              0.632415
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_z7875v7Gp7",
+            "region_type": "CHECKBOX",
+            "bbox": [
+              0.285328,
+              0.618459,
+              0.302245,
+              0.631219
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_authority_police_contacted",
+            "type": "CHECKBOX_BEFORE",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "checkbox",
+          "input_style": "checkbox_mark",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_mark_detector",
+            "mode": "checkbox",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_the_incident"
+        },
+        {
+          "field_id": "fld_claim_amount_table",
+          "key": "claim_amount_table",
+          "label": {
+            "label_id": "label_Q5SOqfQIdx",
+            "primary_text": "3. DETAILS OF CLAIM AMOUNT",
+            "primary_language": "en",
+            "translations": {
+              "en": "3. DETAILS OF CLAIM AMOUNT",
+              "my": "(တောင်းခံလိုသည့် လျော်ကြေးပမာဏ အသေးစိတ်)"
+            },
+            "semantic_class": "TABLE_HEADER",
+            "bbox": [
+              0.060902,
+              0.651972,
+              0.710984,
+              0.672907
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_oZNkrM_mwe",
+            "region_type": "TABLE",
+            "bbox": [
+              0.049878,
+              0.67656,
+              0.949252,
+              0.934647
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_claim_amount_table",
+            "type": "TABLE_BELOW",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "table",
+          "input_style": "mixed",
+          "required": false,
+          "repeatable": true,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_table_ocr",
+            "mode": "table",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          },
+          "section_id": "sec_p1_details_of_claim_amount"
+        }
+      ],
+      "unassigned_regions": []
+    },
+    {
+      "page_id": "page_2",
+      "page_number": 2,
+      "source_file": "evaluation_pages/fire_insurance_claim_page_2.png",
+      "width_px": 1654,
+      "height_px": 2339,
+      "rotation_degrees": 0,
+      "anchors": [
+        {
+          "anchor_id": "anchor_p2_01",
+          "text": "REQUIRED SUPPORTING DOCUMENTS",
+          "language": "en",
+          "bbox": [
+            0.070147,
+            0.284095,
+            0.374827,
+            0.30063
+          ],
+          "ocr_confidence": 1.0,
+          "weight": 0.8
+        }
+      ],
+      "sections": [
+        {
+          "section_id": "sec_p2_required_supporting_documents",
+          "title": "REQUIRED SUPPORTING DOCUMENTS",
+          "bbox": [
+            0.070147,
+            0.284095,
+            0.639119,
+            0.30063
+          ],
+          "confidence": 1.0
+        }
+      ],
+      "fields": [
+        {
+          "field_id": "fld_declaration_date",
+          "key": "declaration_date",
+          "label": {
+            "label_id": "label_INpq8H0kA-",
+            "primary_text": "Date",
+            "primary_language": "en",
+            "translations": {
+              "en": "Date",
+              "my": "/ နေ့စွဲ"
+            },
+            "semantic_class": "FIELD_LABEL",
+            "bbox": [
+              0.677556,
+              0.233093,
+              0.761661,
+              0.247372
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region_Ze-coO4_u2",
+            "region_type": "INPUT_LINE",
+            "bbox": [
+              0.594194,
+              0.208424,
+              0.842046,
+              0.230529
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_declaration_date",
+            "type": "BELOW",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "date",
+          "input_style": "handwritten",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "pending_handwriting_model",
+            "mode": "handwritten_text",
+            "languages": [
+              "my",
+              "en"
+            ],
+            "confidence_threshold": 0.8,
+            "preprocessing": [
+              "deskew",
+              "denoise",
+              "contrast"
+            ]
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": [
+              {
+                "rule_id": "val_declaration_date_date",
+                "type": "date_format",
+                "parameters": {
+                  "accepted_formats": [
+                    "YYYY-MM-DD",
+                    "DD/MM/YYYY",
+                    "MM/DD/YYYY"
+                  ]
+                },
+                "severity": "warning"
+              }
+            ]
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          }
+        },
+        {
+          "field_id": "fld_insured_claimant_signature",
+          "key": "insured_claimant_signature",
+          "label": {
+            "label_id": "label_bQLULitWY0",
+            "primary_text": "Signature of Insured / Claimant",
+            "primary_language": "en",
+            "translations": {
+              "en": "Signature of Insured / Claimant",
+              "my": "အာမခံထားသူ / လျော်ကြေးတောင်းခံသူ၏ လက်မှတ်"
+            },
+            "semantic_class": "SIGNATURE_LABEL",
+            "bbox": [
+              0.129319,
+              0.233394,
+              0.432995,
+              0.263422
+            ],
+            "ocr_confidence": 1.0
+          },
+          "input_region": {
+            "region_id": "region__qgCakIjwR",
+            "region_type": "SIGNATURE_AREA",
+            "bbox": [
+              0.1358,
+              0.201353,
+              0.427114,
+              0.230781
+            ],
+            "detection_confidence": 1.0
+          },
+          "relationship": {
+            "relationship_id": "rel_insured_claimant_signature",
+            "type": "SIGNATURE_BELOW",
+            "confidence": 1.0,
+            "method": "manual"
+          },
+          "field_type": "signature",
+          "input_style": "signature",
+          "required": false,
+          "repeatable": false,
+          "ocr": {
+            "enabled": true,
+            "engine": "opencv_signature_presence",
+            "mode": "signature_presence",
+            "confidence_threshold": 0.8
+          },
+          "validation": {
+            "on_failure": "require_review",
+            "rules": []
+          },
+          "generation_confidence": 1.0,
+          "confidence_breakdown": {
+            "label": 1.0,
+            "region": 1.0,
+            "relationship": 1.0,
+            "field_type": 1.0,
+            "key_generation": 1.0,
+            "ocr_selection": 0.5
+          },
+          "review": {
+            "status": "accepted"
+          }
+        }
+      ],
+      "unassigned_regions": []
+    }
+  ],
+  "ocr_config": {
+    "default_engine": "tesseract",
+    "languages": [
+      "my",
+      "en"
+    ],
+    "confidence_threshold": 0.5,
+    "digit_normalization": "preserve",
+    "unicode_normalization": "NFC",
+    "preprocessing": [
+      "deskew",
+      "denoise",
+      "contrast",
+      "orientation_correction"
+    ],
+    "engine_options": {
+      "tesseract_languages": "eng+mya",
+      "psm": 3
+    }
+  },
+  "recognition": {
+    "page_count": 2,
+    "auto_match_threshold": 0.9,
+    "manual_review_threshold": 0.75
+  },
+  "review": {
+    "status": "approved",
+    "required": true,
+    "total_fields": 25,
+    "reviewed_fields": 25,
+    "notes": "Geometry, transcriptions, and relationships came from the corrected Label Studio export. Business keys and field types are defined in configs/ground_truth_profiles.json."
+  },
+  "metadata": {
+    "ground_truth": true,
+    "annotation_source": "Label Studio",
+    "annotation_file": "data/annotations/fire_insurance_claim_form.json",
+    "business_mapping": "configs/ground_truth_profiles.json",
+    "converter": "scripts/convert_label_studio_ground_truth.py"
+  }
+}

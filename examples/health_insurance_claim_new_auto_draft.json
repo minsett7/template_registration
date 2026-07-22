@@ -1,10 +1,10 @@
 {
   "schema_version": "1.0.0",
-  "template_id": "tpl_health001_auto_draft",
-  "template_name": "Health Insurance",
-  "template_code": "health001",
+  "template_id": "tpl_health_insurance_claim_new_auto_draft",
+  "template_name": "Health Insurance Claim v2",
+  "template_code": "health_insurance_claim_new",
   "version": "0.1",
-  "document_class": "health",
+  "document_class": "health_insurance_claim",
   "status": "review_required",
   "description": "Automatically generated rule-based baseline template draft.",
   "languages": [
@@ -17,15 +17,15 @@
     "bbox_order": "x_min_y_min_x_max_y_max"
   },
   "source": {
-    "blank_document_id": "health001_automatic_input",
-    "original_filename": "health_insure_page_1.png",
+    "blank_document_id": "health_insurance_claim_new_automatic_input",
+    "original_filename": "health_insurance_claim_page_1.png",
     "mime_type": "image/png"
   },
   "pages": [
     {
       "page_id": "page_1",
       "page_number": 1,
-      "source_file": "health_insure_page_1.png",
+      "source_file": "health_insurance_claim_page_1.png",
       "width_px": 1190,
       "height_px": 1684,
       "rotation_degrees": 0,
@@ -2217,7 +2217,7 @@
     {
       "page_id": "page_2",
       "page_number": 2,
-      "source_file": "health_insure_page_2.png",
+      "source_file": "health_insurance_claim_page_2.png",
       "width_px": 1190,
       "height_px": 1684,
       "rotation_degrees": 0,
