@@ -32,6 +32,7 @@ from candidate_detection import (
     analyze_contours,
     analyze_horizontal_lines,
     draw_candidate_overlay,
+    filter_emitted_input_lines,
     rejection_counts,
 )
 
@@ -682,6 +683,7 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
         image,
         [item.bbox for item in contour_analysis["merged"]],
         [word.bbox for word in words],
+        contour_analysis["merged"],
     )
     # Keep the established downstream field/relationship behavior stable. The
     # detector_v2 line stream is recorded independently and closed-cell line
@@ -1042,6 +1044,15 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
         )
         fields.append(field)
 
+    fields, input_line_removals = filter_emitted_input_lines(
+        fields,
+        width,
+        height,
+        [*contour_analysis["merged"], *line_analysis["merged"]],
+        [(word.text, word.bbox) for word in words],
+        [item.bbox for item in contour_analysis["column_boundaries"]],
+    )
+
     fields.sort(key=lambda item: (item["label"]["bbox"][1], item["label"]["bbox"][0]))
     sections = detect_sections(image, lines, width, height)
     for field in fields:
@@ -1073,13 +1084,14 @@ def build_page(page_number: int, image_path: Path, args: argparse.Namespace) -> 
         ],
         "horizontal_lines": [list(item) for item in horizontal_lines],
         "circle_candidates": [list(item) for item in circles],
+        "input_line_rejections": input_line_removals,
     }
     if args.candidate_diagnostics:
         combined_merged = [*contour_analysis["merged"], *line_analysis["merged"]]
         combined_filtered = [*contour_analysis["filtered"], *line_analysis["filtered"]]
         combined_rejected = [*contour_analysis["rejected"], *line_analysis["rejected"]]
         analysis["candidate_diagnostics"] = {
-            "detector_version": "detector_v2",
+            "detector_version": "detector_v2_1",
             "parameters": DETECTOR_V2_PARAMETERS,
             "raw_contours": [item.to_dict() for item in contour_analysis["raw"]],
             "raw_lines": [item.to_dict() for item in line_analysis["raw"]],
@@ -1228,7 +1240,7 @@ def main() -> int:
         },
         "metadata": {
             "generator": "scripts/automatic_template_registration.py",
-            "baseline": "tesseract_opencv_spatial_rules_v2",
+            "baseline": "tesseract_opencv_spatial_rules_v2_1",
             "tesseract_executable": command,
         },
     }

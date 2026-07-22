@@ -27,8 +27,14 @@ from evaluation_core import (  # noqa: E402
     verify_checksum,
 )
 from candidate_detection import (  # noqa: E402
+    Candidate,
+    REJECTION_DIVIDER,
+    REJECTION_DUPLICATE,
+    REJECTION_TABLE_GRID,
+    REJECTION_TEXT_UNDERLINE,
     analyze_contours,
     analyze_horizontal_lines,
+    filter_emitted_input_lines,
     merge_line_segments,
 )
 from run_baseline_benchmark import filter_forms, verify_required_files  # noqa: E402
@@ -256,8 +262,53 @@ class CandidateDetectionTests(unittest.TestCase):
         image = np.full((300, 800, 3), 255, dtype=np.uint8)
         cv2.line(image, (30, 150), (770, 150), (0, 0, 0), 2)
         analysis = analyze_horizontal_lines(image)
-        self.assertTrue(any("full_width_divider" in item.rejection_reasons for item in analysis["rejected"]))
+        self.assertTrue(any(REJECTION_DIVIDER in item.rejection_reasons for item in analysis["rejected"]))
         self.assertFalse(any(item.normalized_width >= 0.72 for item in analysis["filtered"]))
+
+    def test_line_inside_possible_table_is_rejected(self) -> None:
+        image = np.full((400, 800, 3), 255, dtype=np.uint8)
+        cv2.line(image, (180, 200), (620, 200), (0, 0, 0), 2)
+        table = Candidate("table_1", "fixture", (100, 100, 700, 300), 800, 400, "POSSIBLE_TABLE", accepted=False)
+        analysis = analyze_horizontal_lines(image, structural_candidates=[table])
+        self.assertTrue(any(REJECTION_TABLE_GRID in item.rejection_reasons for item in analysis["rejected"]))
+
+    def test_table_row_with_vertical_intersections_is_rejected(self) -> None:
+        image = np.full((400, 800, 3), 255, dtype=np.uint8)
+        cv2.line(image, (100, 200), (700, 200), (0, 0, 0), 2)
+        for x in (220, 360, 500, 640):
+            cv2.line(image, (x, 120), (x, 280), (0, 0, 0), 2)
+        analysis = analyze_horizontal_lines(image)
+        self.assertTrue(any(item.predicted_region_type == "POSSIBLE_TABLE" for item in analysis["rejected"]))
+
+    def test_decorative_underline_overlapping_ocr_is_rejected(self) -> None:
+        image = np.full((300, 600, 3), 255, dtype=np.uint8)
+        cv2.line(image, (180, 150), (360, 150), (0, 0, 0), 2)
+        analysis = analyze_horizontal_lines(image, text_boxes=[(180, 135, 360, 153)])
+        self.assertTrue(any(REJECTION_TEXT_UNDERLINE in item.rejection_reasons for item in analysis["rejected"]))
+
+    def test_valid_input_line_beside_label_remains_accepted(self) -> None:
+        image = np.full((300, 600, 3), 255, dtype=np.uint8)
+        cv2.line(image, (260, 150), (500, 150), (0, 0, 0), 2)
+        analysis = analyze_horizontal_lines(image, text_boxes=[(100, 135, 235, 155)])
+        self.assertTrue(any(item.accepted and item.predicted_region_type == "INPUT_LINE" for item in analysis["filtered"]))
+
+    def test_duplicate_emitted_lines_keep_one(self) -> None:
+        def emitted(field_id: str) -> dict:
+            return {
+                "field_id": field_id,
+                "input_region": {"region_type": "INPUT_LINE", "bbox": [0.2, 0.4, 0.7, 0.45]},
+            }
+
+        kept, removed = filter_emitted_input_lines(
+            [emitted("a"), emitted("b")],
+            1000,
+            1000,
+            [],
+            [],
+            [],
+        )
+        self.assertEqual([item["field_id"] for item in kept], ["a"])
+        self.assertEqual(removed[0]["rejection_reasons"], [REJECTION_DUPLICATE])
 
     def test_candidate_output_is_deterministic(self) -> None:
         image = np.full((300, 600, 3), 255, dtype=np.uint8)

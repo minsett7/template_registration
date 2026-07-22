@@ -75,7 +75,7 @@ def candidate_diagnostics(report: Path) -> dict[str, Any]:
                 reasons.update(item["rejection_reasons"])
                 if item["normalized_width"] >= 0.55 or item["normalized_area"] >= 0.035:
                     oversized += 1
-                if "crosses_column_boundary" in item["rejection_reasons"]:
+                if any(reason.casefold() == "crosses_column_boundary" for reason in item["rejection_reasons"]):
                     cross_column += 1
                 if item["predicted_region_type"] in {"POSSIBLE_TABLE", "SECTION_CONTAINER"}:
                     structural[item["predicted_region_type"]] += 1
@@ -86,6 +86,27 @@ def candidate_diagnostics(report: Path) -> dict[str, Any]:
         "structural_candidate_counts": dict(sorted(structural.items())),
         "rejection_reason_counts": dict(sorted(reasons.items())),
     }
+
+
+def emitted_input_rejections(report: Path) -> dict[str, int]:
+    counts: Counter[str] = Counter()
+    for form_id in DEVELOPMENT_IDS:
+        path = report / "forms" / form_id / "generator_artifacts" / "analysis.json"
+        if not path.is_file():
+            continue
+        analysis = json.loads(path.read_text(encoding="utf-8"))
+        for page in analysis["pages"]:
+            for item in page.get("input_line_rejections", []):
+                counts.update(item["rejection_reasons"])
+    return dict(sorted(counts.items()))
+
+
+def remaining_fire_input_false_positives(report: Path) -> list[dict[str, str]]:
+    return [
+        row
+        for row in read_csv(report / "false_positive_predictions.csv")
+        if row["form_id"] == "fire_insurance_claim" and row["prediction_region_type"] == "INPUT_LINE"
+    ]
 
 
 def main() -> int:
@@ -113,6 +134,9 @@ def main() -> int:
             for form_id in DEVELOPMENT_IDS
         }
     vehicle = next(item for item in forms if item["form_id"] == "vehicle_damage_claim")
+    life = next(item for item in forms if item["form_id"] == "life_insurance_death_claim")
+    fire_lines = type_comparison["INPUT_LINE"]["fire_insurance_claim"]
+    remaining_fire = remaining_fire_input_false_positives(after)
     result = {
         "schema_version": "1.0.0",
         "before_report": str(before),
@@ -120,19 +144,34 @@ def main() -> int:
         "forms": forms,
         "region_type_detection": type_comparison,
         "candidate_diagnostics": candidate_diagnostics(after),
+        "new_input_line_rejection_reason_counts": emitted_input_rejections(after),
         "vehicle_regression": {
             "f1_delta": vehicle["delta"]["region_f1"],
             "mean_iou_delta": vehicle["delta"]["mean_matched_iou"],
             "f1_below_0_95": vehicle["after"]["region_f1"] < 0.95,
         },
+        "life_regression": {
+            "f1_delta": life["delta"]["region_f1"],
+            "mean_iou_delta": life["delta"]["mean_matched_iou"],
+            "f1_decrease_over_0_03": life["delta"]["region_f1"] < -0.03,
+        },
+        "fire_input_line_change": {
+            "true_positive_lines_lost": max(0, fire_lines["before"]["tp"] - fire_lines["after"]["tp"]),
+            "false_positive_lines_removed": max(0, fire_lines["before"]["fp"] - fire_lines["after"]["fp"]),
+            "remaining_false_positive_count": len(remaining_fire),
+            "remaining_cause_categories": {"UNKNOWN": len(remaining_fire)} if remaining_fire else {},
+        },
+        "combined_fire_life_multiline_false_positives": {
+            "before": sum(type_comparison["MULTILINE_BOX"][form_id]["before"]["fp"] for form_id in ("fire_insurance_claim", "life_insurance_death_claim")),
+            "after": sum(type_comparison["MULTILINE_BOX"][form_id]["after"]["fp"] for form_id in ("fire_insurance_claim", "life_insurance_death_claim")),
+        },
         "notes": [
-            "Candidate-stage counts are unavailable for the v1 run because v1 did not emit candidate diagnostics.",
             "Type TP is a geometry-matched truth region of that type; FP and FN are unmatched predictions and unmatched truth respectively.",
         ],
     }
     (after / "detector_change_report.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     lines = [
-        "# detector_v2 development change report", "",
+        f"# {after.name} development change report", "",
         "## Per-form region metrics", "",
         "| Form | F1 before | F1 after | Delta | Precision before/after | Recall before/after | IoU before/after |", "|---|---:|---:|---:|---:|---:|---:|",
     ]
@@ -158,12 +197,25 @@ def main() -> int:
         "Rejection reasons:", "",
     ])
     lines.extend(f"- `{key}`: {value}" for key, value in diagnostics["rejection_reason_counts"].items())
+    lines.extend(["", "New emitted INPUT_LINE rejection reasons:", ""])
+    lines.extend(f"- `{key}`: {value}" for key, value in result["new_input_line_rejection_reason_counts"].items())
     lines.extend([
         "", "## Vehicle regression", "",
         f"- F1 delta: {result['vehicle_regression']['f1_delta']:+.6f}",
         f"- Mean IoU delta: {result['vehicle_regression']['mean_iou_delta']:+.6f}",
         f"- F1 below 0.95: {result['vehicle_regression']['f1_below_0_95']}", "",
-        "The v1 run has no candidate-stage diagnostics, so structural and rejection counts are after-only.",
+        "## Life regression", "",
+        f"- F1 delta: {result['life_regression']['f1_delta']:+.6f}",
+        f"- Mean IoU delta: {result['life_regression']['mean_iou_delta']:+.6f}",
+        f"- F1 decrease over 0.03: {result['life_regression']['f1_decrease_over_0_03']}", "",
+        "## Fire INPUT_LINE preservation", "",
+        f"- True-positive lines lost: {result['fire_input_line_change']['true_positive_lines_lost']}",
+        f"- False-positive lines removed: {result['fire_input_line_change']['false_positive_lines_removed']}",
+        f"- Remaining false positives: {result['fire_input_line_change']['remaining_false_positive_count']}",
+        f"- Remaining cause categories: `{json.dumps(result['fire_input_line_change']['remaining_cause_categories'], sort_keys=True)}`", "",
+        "## Combined Fire/Life MULTILINE_BOX false positives", "",
+        f"- Before: {result['combined_fire_life_multiline_false_positives']['before']}",
+        f"- After: {result['combined_fire_life_multiline_false_positives']['after']}",
     ])
     (after / "detector_change_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(after / "detector_change_report.md")
