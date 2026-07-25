@@ -388,8 +388,8 @@ def build_anchors(page_number: int, regions: dict[str, Region]) -> list[dict[str
     ]
 
 
-def build_template(profile_name: str, profile: dict[str, Any]) -> dict[str, Any]:
-    input_path = ROOT / profile["input"]
+def build_template(profile_name: str, profile: dict[str, Any], root: Path = ROOT) -> dict[str, Any]:
+    input_path = root / profile["input"]
     tasks = json.loads(input_path.read_text(encoding="utf-8-sig"))
     if not isinstance(tasks, list) or not tasks:
         raise ValueError(f"{input_path} is not a Label Studio task list.")

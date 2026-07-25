@@ -40,6 +40,14 @@ AGREEMENT_KEYS = (
     "label_text",
 )
 
+CANONICAL_SPLITS = ("development", "validation", "held_out")
+SPLIT_ALIASES = {
+    "development": "development",
+    "validation": "validation",
+    "held_out": "held_out",
+    "held-out": "held_out",
+}
+
 
 class ManifestValidationError(ValueError):
     """Raised when the benchmark manifest is malformed."""
@@ -51,6 +59,15 @@ class SchemaValidationError(ValueError):
 
 class ChecksumMismatchError(ValueError):
     """Raised when frozen ground truth differs from its recorded digest."""
+
+
+def normalize_split(value: str) -> str:
+    """Return a canonical dataset split while accepting the historic hyphenated spelling."""
+    try:
+        return SPLIT_ALIASES[value]
+    except (KeyError, TypeError):
+        expected = ", ".join((*CANONICAL_SPLITS, "held-out"))
+        raise ManifestValidationError(f"Unknown split {value!r}; expected one of: {expected}.") from None
 
 
 def read_json(path: Path) -> Any:
@@ -108,6 +125,7 @@ def validate_manifest(manifest: Any) -> list[dict[str, Any]]:
         "document_class",
     }
     form_ids: set[str] = set()
+    family_versions: set[tuple[str, str]] = set()
     for index, form in enumerate(forms):
         if not isinstance(form, dict):
             raise ManifestValidationError(f"forms[{index}] must be an object.")
@@ -122,8 +140,7 @@ def validate_manifest(manifest: Any) -> list[dict[str, Any]]:
         form_ids.add(form_id)
         if not isinstance(form["form_family"], str) or not form["form_family"].strip():
             raise ManifestValidationError(f"forms[{index}].form_family must be a non-empty string.")
-        if form["split"] not in {"development", "held_out"}:
-            raise ManifestValidationError(f"forms[{index}].split must be development or held_out.")
+        normalize_split(form["split"])
         pages = form["page_images"]
         if not isinstance(pages, list) or not pages or not all(isinstance(item, str) and item for item in pages):
             raise ManifestValidationError(f"forms[{index}].page_images must be a non-empty string array.")
@@ -140,6 +157,29 @@ def validate_manifest(manifest: Any) -> list[dict[str, Any]]:
         checksum = form["ground_truth_sha256"]
         if not isinstance(checksum, str) or not re.fullmatch(r"[a-f0-9]{64}", checksum):
             raise ManifestValidationError(f"forms[{index}].ground_truth_sha256 must be a lowercase SHA-256 digest.")
+        version = form.get("version")
+        if version is not None:
+            if not isinstance(version, str) or not re.fullmatch(r"[0-9]+\.[0-9]+(?:\.[0-9]+)?", version):
+                raise ManifestValidationError(f"forms[{index}].version must be a semantic numeric version.")
+            family_version = (form["form_family"], version)
+            if family_version in family_versions:
+                raise ManifestValidationError(
+                    f"Duplicate form_family/version: {form['form_family']} {version}"
+                )
+            family_versions.add(family_version)
+        number_of_pages = form.get("number_of_pages")
+        if number_of_pages is not None and number_of_pages != len(pages):
+            raise ManifestValidationError(
+                f"forms[{index}].number_of_pages does not match page_images."
+            )
+        languages = form.get("languages")
+        if languages is not None and (
+            not isinstance(languages, list)
+            or not languages
+            or not all(isinstance(item, str) and item for item in languages)
+            or len(languages) != len(set(languages))
+        ):
+            raise ManifestValidationError(f"forms[{index}].languages must be a non-empty unique string array.")
     return forms
 
 

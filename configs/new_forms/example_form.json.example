@@ -1,0 +1,21 @@
+{
+  "form_id": "property_claim_v2",
+  "form_family": "property_claim",
+  "version": "2.0",
+  "split": "validation",
+  "display_name": "Property Claim Form v2",
+  "page_images": [
+    "data/evaluation_pages/property_claim_v2_page_1.png",
+    "data/evaluation_pages/property_claim_v2_page_2.png"
+  ],
+  "annotation_source": "data/annotations/property_claim_v2.json",
+  "ground_truth_template": "examples/property_claim_v2_template.json",
+  "predicted_template_output": "artifacts/benchmark_predictions/property_claim_v2_auto_draft.json",
+  "number_of_pages": 2,
+  "languages": ["en", "my"],
+  "annotation_profile": "property_claim_v2",
+  "checksum_status": "unfrozen",
+  "notes": "Replace paths and add the matching conversion profile before validation.",
+  "inspected": false,
+  "used_for_tuning": false
+}

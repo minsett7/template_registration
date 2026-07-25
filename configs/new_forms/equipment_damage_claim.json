@@ -1,0 +1,21 @@
+{
+  "form_id": "equiment_damage_claim_v1",
+  "form_family": "equiment_damage_claim",
+  "version": "1.0",
+  "split": "held_out",
+  "display_name": "Property Claim Form v2",
+  "page_images": [
+    "data/evaluation_pages/equiment_damage_claim_v1_page_1.png",
+    "data/evaluation_pages/equiment_damage_claim_v1_page_2.png"
+  ],
+  "annotation_source": "data/annotations/equiment_damage_claim_v1.json",
+  "ground_truth_template": "examples/equiment_damage_claim_v1_template.json",
+  "predicted_template_output": "artifacts/benchmark_predictions/equiment_damage_claim_v1_auto_draft.json",
+  "number_of_pages": 1,
+  "languages": ["en", "my"],
+  "annotation_profile": "equiment_damage_claim_v1",
+  "checksum_status": "unfrozen",
+  "notes": "Replace paths and add the matching conversion profile before validation.",
+  "inspected": false,
+  "used_for_tuning": false
+}

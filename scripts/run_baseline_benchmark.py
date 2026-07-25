@@ -25,6 +25,7 @@ from evaluation_core import (
     validate_template,
     verify_checksum,
     write_json,
+    normalize_split,
 )
 
 
@@ -42,7 +43,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--tesseract-cmd", type=Path)
     parser.add_argument(
         "--split",
-        choices=("all", "development", "held-out"),
+        choices=("all", "development", "validation", "held_out", "held-out"),
         default="all",
         help="Evaluate forms selected from the manifest split (default: all).",
     )
@@ -74,9 +75,12 @@ def validate_run_name(run_name: str) -> None:
 
 
 def filter_forms(forms: list[dict[str, Any]], split: str = "all", form_ids: Iterable[str] = ()) -> list[dict[str, Any]]:
-    valid_splits = {"all", "development", "held-out"}
+    valid_splits = {"all", "development", "validation", "held_out", "held-out"}
     if split not in valid_splits:
-        raise ValueError(f"Unknown split {split!r}; expected one of: all, development, held-out.")
+        raise ValueError(
+            f"Unknown split {split!r}; expected one of: all, development, validation, held_out, held-out."
+        )
+    canonical_split = "all" if split == "all" else normalize_split(split)
     requested = list(dict.fromkeys(form_ids))
     known_ids = {form["form_id"] for form in forms}
     unknown = sorted(set(requested) - known_ids)
@@ -85,7 +89,7 @@ def filter_forms(forms: list[dict[str, Any]], split: str = "all", form_ids: Iter
     selected = [
         form
         for form in forms
-        if (split == "all" or form["split"].replace("_", "-") == split)
+        if (canonical_split == "all" or normalize_split(form["split"]) == canonical_split)
         and (not requested or form["form_id"] in requested)
     ]
     if not selected:
@@ -395,8 +399,11 @@ def make_summary(
     aggregate = aggregate_results([item["evaluation"] for item in form_results])
     by_family = aggregate_by_family(form_results)
     by_split: dict[str, Any] = {}
-    for split in ("development", "held_out"):
-        selected = [item["evaluation"] for item in form_results if item["split"] == split]
+    for split in ("development", "validation", "held_out"):
+        selected = [
+            item["evaluation"] for item in form_results
+            if normalize_split(item["split"]) == split
+        ]
         by_split[split] = aggregate_results(selected)
     return {
         "schema_version": "1.0.0",
@@ -558,7 +565,7 @@ def benchmark(args: argparse.Namespace) -> int:
         form_results,
         final_checksums,
         root,
-        args.split,
+        "all" if args.split == "all" else normalize_split(args.split),
     )
     write_reports(report_dir, summary, form_results)
     print(f"Benchmark report: {report_dir}")

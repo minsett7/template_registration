@@ -8,7 +8,9 @@
     {
       "form_id": "vehicle_damage_claim",
       "form_family": "vehicle_damage_claim",
+      "version": "1.0",
       "split": "development",
+      "display_name": "Vehicle Damage Claim Form",
       "page_images": [
         "data/Vehicle Damage Claim Form - Page(1).png",
         "data/Vehicle Damage Claim Form - Page(2).png"
@@ -19,12 +21,19 @@
       "predicted_template_output": "artifacts/benchmark_predictions/vehicle_damage_claim_auto_draft.json",
       "template_name": "Vehicle Damage Claim Form",
       "template_code": "vehicle_damage_claim",
-      "document_class": "vehicle_damage_claim"
+      "document_class": "vehicle_damage_claim",
+      "number_of_pages": 2,
+      "languages": ["en", "my"],
+      "annotation_profile": "vehicle",
+      "checksum_status": "frozen",
+      "notes": "Frozen development benchmark form."
     },
     {
       "form_id": "fire_insurance_claim",
       "form_family": "fire_insurance_claim",
+      "version": "1.0",
       "split": "development",
+      "display_name": "Fire & Allied Perils Insurance Claim Form",
       "page_images": [
         "data/evaluation_pages/fire_insurance_claim_page_1.png",
         "data/evaluation_pages/fire_insurance_claim_page_2.png"
@@ -35,12 +44,19 @@
       "predicted_template_output": "artifacts/benchmark_predictions/fire_insurance_claim_auto_draft.json",
       "template_name": "Fire & Allied Perils Insurance Claim Form",
       "template_code": "fire_insurance_claim",
-      "document_class": "fire_insurance_claim"
+      "document_class": "fire_insurance_claim",
+      "number_of_pages": 2,
+      "languages": ["en", "my"],
+      "annotation_profile": "fire",
+      "checksum_status": "frozen",
+      "notes": "Frozen development benchmark form."
     },
     {
       "form_id": "life_insurance_death_claim",
       "form_family": "life_insurance_death_claim",
+      "version": "1.0",
       "split": "development",
+      "display_name": "Life Insurance Death Claim Form",
       "page_images": [
         "data/life_insurance_claim_form_rendered/life_insurance_claim_form_page_1.png",
         "data/life_insurance_claim_form_rendered/life_insurance_claim_form_page_2.png"
@@ -51,12 +67,19 @@
       "predicted_template_output": "artifacts/benchmark_predictions/death_claim_auto_draft.json",
       "template_name": "Life Insurance Death Claim Form",
       "template_code": "life_insurance_death_claim",
-      "document_class": "life_insurance_death_claim"
+      "document_class": "life_insurance_death_claim",
+      "number_of_pages": 2,
+      "languages": ["en", "my"],
+      "annotation_profile": "death",
+      "checksum_status": "frozen",
+      "notes": "Frozen development benchmark form."
     },
     {
       "form_id": "health_insurance_claim",
       "form_family": "health_insurance_claim",
+      "version": "1.0",
       "split": "held_out",
+      "display_name": "Health Insurance Claim Form",
       "page_images": [
         "data/evaluation_pages/health_insurance_claim_page_1.png",
         "data/evaluation_pages/health_insurance_claim_page_2.png"
@@ -67,12 +90,23 @@
       "predicted_template_output": "artifacts/benchmark_predictions/health_insurance_claim_auto_draft.json",
       "template_name": "Health Insurance Claim Form",
       "template_code": "health_insurance_claim",
-      "document_class": "health_insurance_claim"
+      "document_class": "health_insurance_claim",
+      "number_of_pages": 2,
+      "languages": ["en", "my"],
+      "annotation_profile": "health",
+      "checksum_status": "frozen",
+      "notes": "Frozen held-out form; inspected during held-out failure analysis.",
+      "inspected": true,
+      "used_for_tuning": false,
+      "frozen_evaluation_date": "2026-07-22",
+      "evaluation_run_name": "held_out_health_analysis_v1"
     },
     {
       "form_id": "health_insurance_claim_v2",
       "form_family": "health_insurance_claim",
+      "version": "2.0",
       "split": "held_out",
+      "display_name": "Health Insurance Claim Form v2",
       "page_images": [
         "data/evaluation_pages/health_insurance_claim_new_page_1.png",
         "data/evaluation_pages/health_insurance_claim_new_page_2.png"
@@ -83,7 +117,16 @@
       "predicted_template_output": "artifacts/benchmark_predictions/health_insurance_claim_new_auto_draft.json",
       "template_name": "Health Insurance Claim Form v2",
       "template_code": "health_insurance_claim_new",
-      "document_class": "health_insurance_claim"
+      "document_class": "health_insurance_claim",
+      "number_of_pages": 2,
+      "languages": ["en", "my"],
+      "annotation_profile": "health_new",
+      "checksum_status": "frozen",
+      "notes": "Frozen held-out form; inspected during held-out failure analysis.",
+      "inspected": true,
+      "used_for_tuning": false,
+      "frozen_evaluation_date": "2026-07-22",
+      "evaluation_run_name": "held_out_health_analysis_v1"
     }
   ]
 }
