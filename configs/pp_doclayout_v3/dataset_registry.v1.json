@@ -1,0 +1,230 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "pp_doclayout_form_regions",
+  "dataset_version": "preparation-v1",
+  "created_date": "2026-07-28",
+  "status": "source_qc_complete",
+  "source_freeze_manifest": "configs/pp_doclayout_v3/source_freeze_manifest.v1.json",
+  "notes": [
+    "This registry identifies the nine form versions currently in scope.",
+    "No train, validation, or test split is assigned yet.",
+    "Original source files remain in place and must not be edited after their reviewed copies are frozen.",
+    "Health v1 and Health v2 are two versions of one form family."
+  ],
+  "forms": [
+    {
+      "form_id": "vehicle_damage_claim_v1",
+      "form_family": "vehicle_damage_claim",
+      "version": "1.0",
+      "display_name": "Vehicle Damage Claim Form",
+      "provenance_kind": "existing_baseline",
+      "provenance_group": "existing_project_forms",
+      "source_format": "page_images",
+      "page_count": 2,
+      "source_files": [
+        {
+          "path": "data/Vehicle Damage Claim Form - Page(1).png",
+          "sha256": "f597a1c572a7478e407460010eb612ac5e4cbfd39ea38d75bf64203d694a7174",
+          "width": 1190,
+          "height": 1684
+        },
+        {
+          "path": "data/Vehicle Damage Claim Form - Page(2).png",
+          "sha256": "f1aff232efb62e259ab16d22df936142bc3c38f480e876b5707d14641a0cc7d3",
+          "width": 1190,
+          "height": 1684
+        }
+      ],
+      "annotation_source": "data/annotations/vehicle_damage_claim_label_studio.json",
+      "annotation_status": "frozen_existing",
+      "source_qc_status": "frozen"
+    },
+    {
+      "form_id": "fire_insurance_claim_v1",
+      "form_family": "fire_insurance_claim",
+      "version": "1.0",
+      "display_name": "Fire & Allied Perils Insurance Claim Form",
+      "provenance_kind": "existing_baseline",
+      "provenance_group": "existing_project_forms",
+      "source_format": "pdf",
+      "page_count": 2,
+      "source_files": [
+        {
+          "path": "data/fire_insurance_claim_form.pdf",
+          "sha256": "90f87cc8acd7fd616a35fb396fde1b524db1e1743d164e54ea85a3b1b00681bc"
+        }
+      ],
+      "annotation_source": "data/annotations/fire_insurance_claim_form.json",
+      "annotation_status": "frozen_existing",
+      "source_qc_status": "frozen"
+    },
+    {
+      "form_id": "life_insurance_death_claim_v1",
+      "form_family": "life_insurance_death_claim",
+      "version": "1.0",
+      "display_name": "Life Insurance Death Claim Form",
+      "provenance_kind": "existing_baseline",
+      "provenance_group": "existing_project_forms",
+      "source_format": "pdf",
+      "page_count": 2,
+      "source_files": [
+        {
+          "path": "data/life_insurance_claim_form.pdf",
+          "sha256": "fe034680ab3fe801fb21fc6cf5c82de32885e909861e4b4a4742cd2768faab9f"
+        }
+      ],
+      "annotation_source": "data/annotations/death_claim_annotation.json",
+      "annotation_status": "frozen_existing",
+      "source_qc_status": "frozen"
+    },
+    {
+      "form_id": "health_insurance_claim_v1",
+      "form_family": "health_insurance_claim",
+      "version": "1.0",
+      "display_name": "Health Insurance Claim Form",
+      "provenance_kind": "existing_baseline",
+      "provenance_group": "bilingual_health_forms",
+      "source_format": "pdf",
+      "page_count": 2,
+      "source_files": [
+        {
+          "path": "data/health_insurance_claim_form.pdf",
+          "sha256": "7121d2d0428b4ff1e71476ab73b9d29adfc7b0592a5afc3c93eccbedf9c76ee8"
+        }
+      ],
+      "annotation_source": "data/annotations/health_insurance_claim_label_studio.json",
+      "annotation_status": "frozen_existing",
+      "source_qc_status": "frozen"
+    },
+    {
+      "form_id": "health_insurance_claim_v2",
+      "form_family": "health_insurance_claim",
+      "version": "2.0",
+      "display_name": "Health Insurance Claim Form v2",
+      "provenance_kind": "existing_baseline",
+      "provenance_group": "bilingual_health_forms",
+      "source_format": "pdf",
+      "page_count": 2,
+      "source_files": [
+        {
+          "path": "data/health_insurance_claim_form(new).pdf",
+          "sha256": "ce4eaa085384936c857ec2954f3c155fb748b6c8f5f08d3327a02d7b310c80ec"
+        }
+      ],
+      "annotation_source": "data/annotations/health-insurance_json(new).json",
+      "annotation_status": "frozen_existing",
+      "source_qc_status": "frozen"
+    },
+    {
+      "form_id": "community_accident_claim_v1",
+      "form_family": "community_accident_claim",
+      "version": "1.0",
+      "display_name": "Community Accident Assistance Claim Form",
+      "provenance_kind": "generated",
+      "provenance_group": "realistic_claim_forms_20260725",
+      "source_format": "pdf",
+      "page_count": 2,
+      "selected_pages": [1],
+      "excluded_pages": [
+        {
+          "page_number": 2,
+          "reason": "Accidental sparse print-overflow page; excluded from annotation, export, splitting, and training."
+        }
+      ],
+      "source_files": [
+        {
+          "path": "data/community_accident_claim.pdf",
+          "sha256": "e25551a6ccb0138972ebb1fce7b3020e3ac6db417dbd1749e68c66521b37f3c8"
+        }
+      ],
+      "annotation_source": null,
+      "annotation_status": "in_progress",
+      "source_qc_status": "frozen_with_page_exclusion",
+      "source_qc_notes": [
+        "The full source PDF is frozen, but only page 1 is selected for the dataset."
+      ]
+    },
+    {
+      "form_id": "equipment_damage_claim_v1",
+      "form_family": "equipment_damage_claim",
+      "version": "1.0",
+      "display_name": "Equipment Damage Compensation Claim Form",
+      "provenance_kind": "generated",
+      "provenance_group": "realistic_claim_forms_20260725",
+      "source_format": "pdf",
+      "page_count": 1,
+      "source_files": [
+        {
+          "path": "data/equipment_damage_claim.pdf",
+          "sha256": "2d1e17c3e0e3dccadab7a40f3c68ee0e3df9f1e82cf657bd3b9696e7959f916d"
+        }
+      ],
+      "annotation_source": null,
+      "annotation_status": "in_progress",
+      "source_qc_status": "frozen",
+      "source_qc_notes": [
+        "The existing configs/new_forms/equipment_damage_claim.json is a placeholder with spelling and page-count inconsistencies and is not treated as authoritative."
+      ]
+    },
+    {
+      "form_id": "public_utility_service_compensation_v1",
+      "form_family": "public_utility_service_compensation",
+      "version": "1.0",
+      "display_name": "Public Utility Service Compensation Claim Form",
+      "provenance_kind": "generated",
+      "provenance_group": "realistic_claim_forms_20260725",
+      "source_format": "pdf",
+      "page_count": 1,
+      "source_files": [
+        {
+          "path": "data/public_utility_service_compensation.pdf",
+          "sha256": "6157ba26eaa50459a630fbac38f5eb81682226e775883448062554c704583c3c"
+        }
+      ],
+      "annotation_source": "data/annotations/public_utility_service.json",
+      "annotation_status": "in_progress",
+      "source_qc_status": "frozen"
+    },
+    {
+      "form_id": "travel_delay_claim_v1",
+      "form_family": "travel_delay_claim",
+      "version": "1.0",
+      "display_name": "Travel Delay Compensation Claim Form",
+      "provenance_kind": "generated",
+      "provenance_group": "realistic_claim_forms_20260725",
+      "source_format": "pdf",
+      "page_count": 2,
+      "selected_pages": [1],
+      "excluded_pages": [
+        {
+          "page_number": 2,
+          "reason": "Accidental sparse print-overflow page; excluded from annotation, export, splitting, and training."
+        }
+      ],
+      "source_files": [
+        {
+          "path": "data/travel_delay_claim.pdf",
+          "sha256": "31a7d53384bba81809604ec4bdb39cb6f5490ab09b19e4f6df36178f23345e3b"
+        }
+      ],
+      "annotation_source": "data/annotations/travel_claim_annotation.json",
+      "annotation_status": "in_progress",
+      "source_qc_status": "frozen_with_page_exclusion",
+      "source_qc_notes": [
+        "The full source PDF is frozen, but only page 1 is selected for the dataset."
+      ]
+    }
+  ],
+  "excluded_sources": [
+    {
+      "path": "data/001_CLM-2026-877572.pdf",
+      "sha256": "035093d112c0f53581475c743c8cecfa13da28385bdf78986b9787a6d750ebbf",
+      "reason": "Completed Health claim instance; not a blank template source."
+    },
+    {
+      "path": "data/OPD-RE-096-AYA-Health-Insurance-Claim-Request-Form.pdf",
+      "sha256": "bdf24cf97eb0ab98d028ec6de48ec757e7e472da97fc82e47bef0ed6bbb1f568",
+      "reason": "Not included in the stated nine-form set; retain for later confirmation or onboarding."
+    }
+  ]
+}

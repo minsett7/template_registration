@@ -341,7 +341,9 @@ def build_fields(
         label_region: Region | None = None
         input_region: Region | None = None
         semantic_override: str | None = None
-        if relation.label in {"BELOW", "RIGHT_OF"} and source.label in TEXT_LABELS and target.label in TEXT_INPUTS:
+        if relation.label in {"BELOW", "ABOVE", "RIGHT_OF"} and source.label in TEXT_LABELS and target.label in TEXT_INPUTS:
+            label_region, input_region = source, target
+        elif relation.label == "ABOVE" and source.label == "SIGNATURE_LABEL" and target.label == "SIGNATURE_AREA":
             label_region, input_region = source, target
         elif relation.label == "SIGNATURE_BELOW" and source.label == "SIGNATURE_LABEL" and target.label == "SIGNATURE_AREA":
             label_region, input_region = source, target

@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "freeze_id": "pp_doclayout_sources_v1",
+  "review_date": "2026-07-28",
+  "status": "complete",
+  "visual_review_method": "PyMuPDF raster rendering plus full-page contact-sheet inspection",
+  "summary": {
+    "registered_form_versions": 9,
+    "registered_form_families": 8,
+    "accepted_form_versions": 9,
+    "source_pages": 16,
+    "selected_dataset_pages": 14,
+    "excluded_source_pages": 2,
+    "blocked_form_versions": 0
+  },
+  "frozen_forms": [
+    {
+      "form_id": "vehicle_damage_claim_v1",
+      "form_family": "vehicle_damage_claim",
+      "version": "1.0",
+      "page_count": 2,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/vehicle_damage_claim/v1/page_001.png",
+          "sha256": "f597a1c572a7478e407460010eb612ac5e4cbfd39ea38d75bf64203d694a7174"
+        },
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/vehicle_damage_claim/v1/page_002.png",
+          "sha256": "f1aff232efb62e259ab16d22df936142bc3c38f480e876b5707d14641a0cc7d3"
+        }
+      ]
+    },
+    {
+      "form_id": "fire_insurance_claim_v1",
+      "form_family": "fire_insurance_claim",
+      "version": "1.0",
+      "page_count": 2,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/fire_insurance_claim/v1/source.pdf",
+          "sha256": "90f87cc8acd7fd616a35fb396fde1b524db1e1743d164e54ea85a3b1b00681bc"
+        }
+      ]
+    },
+    {
+      "form_id": "life_insurance_death_claim_v1",
+      "form_family": "life_insurance_death_claim",
+      "version": "1.0",
+      "page_count": 2,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/life_insurance_death_claim/v1/source.pdf",
+          "sha256": "fe034680ab3fe801fb21fc6cf5c82de32885e909861e4b4a4742cd2768faab9f"
+        }
+      ]
+    },
+    {
+      "form_id": "health_insurance_claim_v1",
+      "form_family": "health_insurance_claim",
+      "version": "1.0",
+      "page_count": 2,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/health_insurance_claim/v1/source.pdf",
+          "sha256": "7121d2d0428b4ff1e71476ab73b9d29adfc7b0592a5afc3c93eccbedf9c76ee8"
+        }
+      ]
+    },
+    {
+      "form_id": "health_insurance_claim_v2",
+      "form_family": "health_insurance_claim",
+      "version": "2.0",
+      "page_count": 2,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/health_insurance_claim/v2/source.pdf",
+          "sha256": "ce4eaa085384936c857ec2954f3c155fb748b6c8f5f08d3327a02d7b310c80ec"
+        }
+      ]
+    },
+    {
+      "form_id": "equipment_damage_claim_v1",
+      "form_family": "equipment_damage_claim",
+      "version": "1.0",
+      "page_count": 1,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/equipment_damage_claim/v1/source.pdf",
+          "sha256": "2d1e17c3e0e3dccadab7a40f3c68ee0e3df9f1e82cf657bd3b9696e7959f916d"
+        }
+      ]
+    },
+    {
+      "form_id": "public_utility_service_compensation_v1",
+      "form_family": "public_utility_service_compensation",
+      "version": "1.0",
+      "page_count": 1,
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/public_utility_service_compensation/v1/source.pdf",
+          "sha256": "6157ba26eaa50459a630fbac38f5eb81682226e775883448062554c704583c3c"
+        }
+      ]
+    },
+    {
+      "form_id": "community_accident_claim_v1",
+      "form_family": "community_accident_claim",
+      "version": "1.0",
+      "page_count": 2,
+      "selected_pages": [1],
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/community_accident_claim/v1/source.pdf",
+          "sha256": "e25551a6ccb0138972ebb1fce7b3020e3ac6db417dbd1749e68c66521b37f3c8"
+        }
+      ]
+    },
+    {
+      "form_id": "travel_delay_claim_v1",
+      "form_family": "travel_delay_claim",
+      "version": "1.0",
+      "page_count": 2,
+      "selected_pages": [1],
+      "files": [
+        {
+          "path": "data/pp_doclayout_v3/00_frozen_sources/travel_delay_claim/v1/source.pdf",
+          "sha256": "31a7d53384bba81809604ec4bdb39cb6f5490ab09b19e4f6df36178f23345e3b"
+        }
+      ]
+    }
+  ],
+  "excluded_pages": [
+    {
+      "form_id": "community_accident_claim_v1",
+      "page_number": 2,
+      "reason": "Accidental sparse print-overflow page containing only an Office Use Only strip."
+    },
+    {
+      "form_id": "travel_delay_claim_v1",
+      "page_number": 2,
+      "reason": "Accidental sparse print-overflow page containing only a signature/footer strip."
+    }
+  ],
+  "blocked_forms": [],
+  "rules": [
+    "Frozen copies must remain byte-identical to the reviewed sources.",
+    "Any source correction requires a new hash and a new freeze manifest revision.",
+    "Excluded pages must not enter rendering, annotation export, splitting, augmentation, evaluation, or training."
+  ]
+}

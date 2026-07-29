@@ -1,0 +1,201 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "template-draft.schema.json",
+  "title": "Assembled Template Draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "template_id",
+    "document_id",
+    "status",
+    "template_name",
+    "document_class",
+    "pages",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "template_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_-]*$"
+    },
+    "document_id": {"type": "string"},
+    "status": {"const": "REVIEW_REQUIRED"},
+    "template_name": {"type": ["string", "null"]},
+    "document_class": {"type": ["string", "null"]},
+    "language": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": ["my", "en"]
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page_id",
+          "page_number",
+          "width",
+          "height",
+          "image_sha256",
+          "fields"
+        ],
+        "properties": {
+          "page_id": {"type": "string"},
+          "page_number": {"type": "integer", "minimum": 1},
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "image_sha256": {"type": "string"},
+          "fields": {
+            "type": "array",
+            "items": {"$ref": "#/$defs/assembledField"}
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ocr_model",
+        "layout_model",
+        "vlm_model",
+        "created_at"
+      ],
+      "properties": {
+        "ocr_model": {
+          "$ref": "common.schema.json#/$defs/modelInfo"
+        },
+        "layout_model": {
+          "$ref": "common.schema.json#/$defs/modelInfo"
+        },
+        "vlm_model": {
+          "$ref": "common.schema.json#/$defs/modelInfo"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "assembledField": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field_id",
+        "key",
+        "label",
+        "field_type",
+        "region_type",
+        "source_region_ids",
+        "source_token_ids",
+        "bbox_px",
+        "bbox_normalized",
+        "relationship",
+        "required",
+        "confidence"
+      ],
+      "properties": {
+        "field_id": {"type": "string"},
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "label": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary_language", "translations"],
+          "properties": {
+            "primary_language": {
+              "type": "string",
+              "enum": ["my", "en"]
+            },
+            "translations": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "my": {"type": ["string", "null"]},
+                "en": {"type": ["string", "null"]}
+              }
+            }
+          }
+        },
+        "field_type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "multiline_text",
+            "integer",
+            "decimal",
+            "date",
+            "time",
+            "boolean",
+            "single_choice",
+            "multiple_choice",
+            "signature",
+            "table",
+            "photo",
+            "stamp"
+          ]
+        },
+        "region_type": {
+          "type": "string",
+          "enum": [
+            "TEXT_INPUT_BOX",
+            "MULTILINE_BOX",
+            "INPUT_LINE",
+            "CHECKBOX",
+            "RADIO_BUTTON",
+            "SIGNATURE_AREA",
+            "TABLE",
+            "TABLE_CELL",
+            "PHOTO_AREA",
+            "STAMP_AREA",
+            "CHARACTER_BOX_GROUP"
+          ]
+        },
+        "source_region_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "source_token_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string"}
+        },
+        "bbox_px": {
+          "$ref": "common.schema.json#/$defs/bboxPx"
+        },
+        "bbox_normalized": {
+          "$ref": "common.schema.json#/$defs/bboxNormalized"
+        },
+        "relationship": {"type": "string"},
+        "required": {"type": ["boolean", "null"]},
+        "confidence": {
+          "$ref": "common.schema.json#/$defs/confidence"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "validation": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

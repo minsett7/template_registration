@@ -131,6 +131,7 @@ Create relationships only between logically connected objects.
 | Relationship | Meaning | Example |
 |---|---|---|
 | `BELOW` | Input region is below its label | Name → name box |
+| `ABOVE` | Input or signature region is above its label | Office-use line above "Received by"; signing line above "Claimant Signature" |
 | `RIGHT_OF` | Input region is directly right of its label | Use only where the layout actually follows this pattern |
 | `INSIDE` | Value or control is inside a labeled container | Use for a clearly enclosed labeled region |
 | `GROUP_BELOW` | A group of choices appears below its question | Vehicle Drivable? → Yes/No group |

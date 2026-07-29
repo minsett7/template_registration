@@ -22,33 +22,50 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 
 FORM_SPECS = {
+    "vehicle_damage_claim_label_studio.json": {
+        "form_id": "vehicle_damage_claim_v1",
+        "name": "Vehicle Damage Claim",
+        "source_pages": [
+            ROOT / "data" / "Vehicle Damage Claim Form - Page(1).png",
+            ROOT / "data" / "Vehicle Damage Claim Form - Page(2).png",
+        ],
+    },
+    "fire_insurance_claim_form.json": {
+        "form_id": "fire_insurance_claim_v1",
+        "name": "Fire Insurance Claim",
+        "source": ROOT / "data" / "fire_insurance_claim_form.pdf",
+    },
     "death_claim_annotation.json": {
+        "form_id": "life_insurance_death_claim_v1",
         "name": "Life Insurance Death Claim",
         "source": ROOT / "data" / "life_insurance_claim_form.pdf",
     },
-    "death_claim_annotation.json": {
-        "name": "Life Insurance Death Claim",
-        "source": ROOT / "data" / "life_insurance_claim_form.pdf",
+    "health_insurance_claim_label_studio.json": {
+        "form_id": "health_insurance_claim_v1",
+        "name": "Health Insurance Claim",
+        "source": ROOT / "data" / "health_insurance_claim_form.pdf",
     },
-    # "fire_insurance_claim_form.json": {
-    #     "name": "Fire Insurance Claim",
-    #     "source": ROOT / "data" / "fire_insurance_claim_form.pdf",
-    # },
-    # "health_insurance_claim_label_studio.json": {
-    #     "name": "Health Insurance Claim",
-    #     "source": ROOT / "data" / "health_insurance_claim_form.pdf",
-    # },
-    # "health-new.json": {
-    #     "name": "Health Insurance Claim (New)",
-    #     "source": ROOT / "data" / "health_insurance_claim_form(new).pdf",
-    # },
-    # "vehicle_damage_claim_label_studio.json": {
-    #     "name": "Vehicle Damage Claim",
-    #     "source_pages": [
-    #         ROOT / "data" / "Vehicle Damage Claim Form - Page(1).png",
-    #         ROOT / "data" / "Vehicle Damage Claim Form - Page(2).png",
-    #     ],
-    # },
+    "health-insurance_json(new).json": {
+        "form_id": "health_insurance_claim_v2",
+        "name": "Health Insurance Claim v2",
+        "source": ROOT / "data" / "health_insurance_claim_form(new).pdf",
+    },
+    "equiment_damage_claim.json": {
+        "form_id": "equipment_damage_claim_v1",
+        "name": "Equipment Damage Claim",
+        "source": ROOT / "data" / "equipment_damage_claim.pdf",
+    },
+    "public_utility_service.json": {
+        "form_id": "public_utility_service_compensation_v1",
+        "name": "Public Utility Service Compensation",
+        "source": ROOT / "data" / "public_utility_service_compensation.pdf",
+    },
+    "travel_claim_annotation.json": {
+        "form_id": "travel_delay_claim_v1",
+        "name": "Travel Delay Claim",
+        "source": ROOT / "data" / "travel_delay_claim.pdf",
+        "selected_pages": [1],
+    },
 }
 
 SEMANTIC_LABELS = {
@@ -79,6 +96,22 @@ VISUAL_LABELS = {
     "PHOTO_AREA",
     "STAMP_AREA",
     "CHARACTER_BOX_GROUP",
+}
+ALLOWED_REGION_LABELS = SEMANTIC_LABELS | VISUAL_LABELS
+ALLOWED_RELATION_LABELS = {
+    "BELOW",
+    "ABOVE",
+    "RIGHT_OF",
+    "INSIDE",
+    "GROUP_BELOW",
+    "CHECKBOX_BEFORE",
+    "CHECKBOX_AFTER",
+    "RADIO_BEFORE",
+    "RADIO_AFTER",
+    "TABLE_BELOW",
+    "SIGNATURE_BELOW",
+    "HAS_TRANSLATION",
+    "NO_RELATION",
 }
 
 COLORS = {
@@ -226,14 +259,22 @@ def relation_pair_is_valid(relation: Relation, regions: dict[str, Region]) -> bo
     target = regions[relation.target_id]
     if relation.label == "HAS_TRANSLATION":
         return source.label in SEMANTIC_LABELS and target.label in SEMANTIC_LABELS
-    if relation.label in {"BELOW", "RIGHT_OF"}:
-        return source.label in SEMANTIC_LABELS and target.label in {
-            "TEXT_INPUT_BOX",
-            "MULTILINE_BOX",
-            "INPUT_LINE",
-            "CHECKBOX_GROUP",
-            "RADIO_GROUP",
-        }
+    if relation.label in {"BELOW", "ABOVE", "RIGHT_OF"}:
+        return (
+            source.label in SEMANTIC_LABELS
+            and target.label
+            in {
+                "TEXT_INPUT_BOX",
+                "MULTILINE_BOX",
+                "INPUT_LINE",
+                "CHECKBOX_GROUP",
+                "RADIO_GROUP",
+            }
+        ) or (
+            relation.label == "ABOVE"
+            and source.label == "SIGNATURE_LABEL"
+            and target.label == "SIGNATURE_AREA"
+        )
     if relation.label in {"CHECKBOX_BEFORE", "CHECKBOX_AFTER"}:
         return source.label == "CHECKBOX" and target.label == "CHECKBOX_LABEL"
     if relation.label in {"RADIO_BEFORE", "RADIO_AFTER"}:
@@ -245,8 +286,21 @@ def relation_pair_is_valid(relation: Relation, regions: dict[str, Region]) -> bo
     if relation.label == "TABLE_BELOW":
         return source.label == "SECTION_HEADER" and target.label == "TABLE"
     if relation.label == "INSIDE":
-        return (source.label == "TABLE_CELL" and target.label == "TABLE") or (
-            source.label == "TABLE_HEADER" and target.label == "TABLE_CELL"
+        return (
+            (source.label == "TABLE_CELL" and target.label == "TABLE")
+            or (source.label == "TABLE_HEADER" and target.label == "TABLE_CELL")
+            or (
+                source.label
+                in {
+                    "FIELD_LABEL",
+                    "CHECKBOX_LABEL",
+                    "RADIO_LABEL",
+                    "INSTRUCTION",
+                    "CHECKBOX_GROUP",
+                    "RADIO_GROUP",
+                }
+                and target.label == "TABLE_CELL"
+            )
         )
     if relation.label == "NO_RELATION":
         return True
@@ -281,6 +335,16 @@ def audit_task(
     if len(dimensions) != 1:
         findings.append(issue("error", "mixed_dimensions", "Regions use inconsistent original dimensions.", dimensions=sorted(dimensions)))
     for region in regions.values():
+        if region.label not in ALLOWED_REGION_LABELS:
+            findings.append(
+                issue(
+                    "error",
+                    "unknown_region_label",
+                    "Region label is not present in the annotation contract.",
+                    region_id=region.region_id,
+                    label=region.label,
+                )
+            )
         x, y, width, height = region.bbox_percent
         if width <= 0 or height <= 0 or x < 0 or y < 0 or x + width > 100.0001 or y + height > 100.0001:
             findings.append(issue("error", "invalid_bbox", "Region has an invalid or out-of-page box.", region_id=region.region_id, label=region.label, bbox=region.bbox_percent))
@@ -299,22 +363,34 @@ def audit_task(
         if relation.source_id not in regions or relation.target_id not in regions:
             findings.append(issue("error", "orphan_relation", "Relationship endpoint does not exist.", source_id=relation.source_id, target_id=relation.target_id, relation=relation.label))
             continue
+        if relation.label not in ALLOWED_RELATION_LABELS:
+            findings.append(
+                issue(
+                    "error",
+                    "unknown_relation_label",
+                    "Relationship label is not present in the Label Studio annotation contract.",
+                    source_id=relation.source_id,
+                    target_id=relation.target_id,
+                    relation=relation.label,
+                )
+            )
+            continue
         if not relation_pair_is_valid(relation, regions):
             findings.append(issue("error", "invalid_relation_pair", "Relationship direction or endpoint labels are invalid.", source_id=relation.source_id, source_label=regions[relation.source_id].label, target_id=relation.target_id, target_label=regions[relation.target_id].label, relation=relation.label))
         if relation.label == "HAS_TRANSLATION":
             source = regions[relation.source_id]
             target = regions[relation.target_id]
             if has_myanmar(source.text) and has_latin(target.text) and not has_latin(source.text):
-                findings.append(issue("warning", "translation_reversed", "HAS_TRANSLATION appears to run Burmese → English; project convention is English → Burmese.", source_id=source.region_id, source_text=source.text, target_id=target.region_id, target_text=target.text))
+                findings.append(issue("warning", "translation_reversed", "HAS_TRANSLATION appears to run Burmese -> English; project convention is English -> Burmese.", source_id=source.region_id, source_text=source.text, target_id=target.region_id, target_text=target.text))
 
     primary_for_visual = {
-        "TEXT_INPUT_BOX": {"BELOW", "RIGHT_OF"},
-        "MULTILINE_BOX": {"BELOW", "RIGHT_OF"},
-        "INPUT_LINE": {"BELOW", "RIGHT_OF"},
+        "TEXT_INPUT_BOX": {"BELOW", "ABOVE", "RIGHT_OF"},
+        "MULTILINE_BOX": {"BELOW", "ABOVE", "RIGHT_OF"},
+        "INPUT_LINE": {"BELOW", "ABOVE", "RIGHT_OF"},
         "CHECKBOX": {"CHECKBOX_BEFORE", "CHECKBOX_AFTER"},
         "RADIO_BUTTON": {"RADIO_BEFORE", "RADIO_AFTER"},
-        "RADIO_GROUP": {"GROUP_BELOW"},
-        "SIGNATURE_AREA": {"SIGNATURE_BELOW"},
+        "RADIO_GROUP": {"GROUP_BELOW", "INSIDE"},
+        "SIGNATURE_AREA": {"SIGNATURE_BELOW", "ABOVE"},
         "TABLE": {"TABLE_BELOW"},
         "TABLE_CELL": {"INSIDE"},
     }
@@ -332,11 +408,11 @@ def audit_task(
     for region in regions.values():
         expected: set[str] | None = None
         if region.label == "FIELD_LABEL":
-            expected = {"BELOW", "RIGHT_OF"}
+            expected = {"BELOW", "ABOVE", "RIGHT_OF", "INSIDE"}
         elif region.label == "CHECKBOX_LABEL":
             expected = {"CHECKBOX_BEFORE", "CHECKBOX_AFTER"}
         elif region.label == "SIGNATURE_LABEL":
-            expected = {"SIGNATURE_BELOW"}
+            expected = {"SIGNATURE_BELOW", "ABOVE"}
         elif region.label == "TABLE_HEADER":
             expected = {"INSIDE"}
         is_translation_target = any(item.label == "HAS_TRANSLATION" for item in inbound[region.region_id])
@@ -359,13 +435,13 @@ def audit_task(
             findings.append(issue("error", "empty_table", "TABLE contains no detected TABLE_CELL centers.", table_id=table.region_id))
         for cell in contained_cells:
             if not any(item.label == "INSIDE" and item.source_id == cell.region_id and item.target_id == table.region_id for item in relations):
-                findings.append(issue("warning", "missing_cell_table_inside", "TABLE_CELL is geometrically inside TABLE but lacks TABLE_CELL → TABLE INSIDE.", table_id=table.region_id, cell_id=cell.region_id))
+                findings.append(issue("warning", "missing_cell_table_inside", "TABLE_CELL is geometrically inside TABLE but lacks TABLE_CELL -> TABLE INSIDE.", table_id=table.region_id, cell_id=cell.region_id))
     for header in headers:
         containing_cells = [cell for cell in cells if contains(cell, header, margin=0.004)]
         if not containing_cells:
             findings.append(issue("warning", "header_outside_cell", "TABLE_HEADER center is not inside any TABLE_CELL.", header_id=header.region_id, text=header.text))
         elif not any(item.label == "INSIDE" and item.source_id == header.region_id and item.target_id in {cell.region_id for cell in containing_cells} for item in relations):
-            findings.append(issue("warning", "missing_header_cell_inside", "TABLE_HEADER is geometrically inside a cell but lacks TABLE_HEADER → TABLE_CELL INSIDE.", header_id=header.region_id, text=header.text))
+            findings.append(issue("warning", "missing_header_cell_inside", "TABLE_HEADER is geometrically inside a cell but lacks TABLE_HEADER -> TABLE_CELL INSIDE.", header_id=header.region_id, text=header.text))
     for first_index, first in enumerate(cells):
         for second in cells[first_index + 1 :]:
             overlap = iou(first, second)
@@ -500,9 +576,20 @@ def main() -> int:
         expected_page_count = len(spec.get("source_pages", []))
         if "source" in spec:
             expected_page_count = fitz.open(spec["source"]).page_count
-        for page_number in range(1, expected_page_count + 1):
+        expected_pages = list(spec.get("selected_pages") or range(1, expected_page_count + 1))
+        for page_number in expected_pages:
             if page_number not in page_to_tasks:
                 form_findings.append(issue("error", "missing_page_task", "Source PDF/image page has no annotation task.", page_number=page_number))
+        unexpected_pages = sorted(set(page_to_tasks) - set(expected_pages))
+        for page_number in unexpected_pages:
+            form_findings.append(
+                issue(
+                    "error",
+                    "excluded_or_unknown_page_task",
+                    "Annotation task maps to a page that is not selected for this dataset.",
+                    page_number=page_number,
+                )
+            )
         for page_number, indexes in page_to_tasks.items():
             if len(indexes) > 1:
                 page_signatures = [signature for _, signature in signatures[page_number]]
@@ -522,11 +609,20 @@ def main() -> int:
         report["forms"].append(
             {
                 "name": spec["name"],
+                "form_id": spec["form_id"],
                 "annotation_file": str(annotation_path.resolve()),
                 "source": str((spec.get("source") or spec.get("source_pages", [None])[0]).resolve()),
                 "task_count": len(tasks),
                 "expected_page_count": expected_page_count,
+                "selected_pages": expected_pages,
                 "severity_counts": dict(severity_counts),
+                "automated_status": (
+                    "NEEDS_CORRECTION"
+                    if severity_counts["error"]
+                    else "REVIEW_WARNINGS"
+                    if severity_counts["warning"]
+                    else "PASS"
+                ),
                 "findings": form_findings,
                 "tasks": task_records,
                 "contact_sheet": str(contact_path.relative_to(args.output_dir)) if contact_path else None,
@@ -542,7 +638,8 @@ def main() -> int:
                 f"## {form['name']}",
                 "",
                 f"- Annotation: `{form['annotation_file']}`",
-                f"- Tasks/pages: {form.get('task_count', 0)} / {form.get('expected_page_count', 0)}",
+                f"- Tasks/selected pages: {form.get('task_count', 0)} / {len(form.get('selected_pages', []))}",
+                f"- Automated status: **{form.get('automated_status', 'UNKNOWN')}**",
                 f"- Findings: {form.get('severity_counts', {})}",
                 f"- Contact sheet: `{form.get('contact_sheet')}`",
                 "",
@@ -557,7 +654,7 @@ def main() -> int:
         for task_index, finding in all_findings:
             prefix = f"Task {task_index}: " if task_index else ""
             markdown.append(
-                f"- **{finding['severity'].upper()} `{finding['code']}`** — {prefix}{finding['message']} "
+                f"- **{finding['severity'].upper()} `{finding['code']}`** - {prefix}{finding['message']} "
                 f"`{json.dumps(finding.get('details', {}), ensure_ascii=False)}`"
             )
         markdown.append("")

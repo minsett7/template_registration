@@ -56,6 +56,7 @@
   <Relations name="region_relationship"
              choice="single">
     <Relation value="BELOW"/>
+    <Relation value="ABOVE"/>
     <Relation value="RIGHT_OF"/>
     <Relation value="INSIDE"/>
     <Relation value="GROUP_BELOW"/>
