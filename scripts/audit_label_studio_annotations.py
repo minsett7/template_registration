@@ -50,7 +50,7 @@ FORM_SPECS = {
         "name": "Health Insurance Claim v2",
         "source": ROOT / "data" / "health_insurance_claim_form(new).pdf",
     },
-    "equiment_damage_claim.json": {
+    "equipment_damage_claim.json": {
         "form_id": "equipment_damage_claim_v1",
         "name": "Equipment Damage Claim",
         "source": ROOT / "data" / "equipment_damage_claim.pdf",
@@ -307,6 +307,31 @@ def relation_pair_is_valid(relation: Relation, regions: dict[str, Region]) -> bo
     return False
 
 
+def relation_geometry_is_valid(relation: Relation, regions: dict[str, Region]) -> bool:
+    """Check that a directional relation agrees with page geometry."""
+    if relation.source_id not in regions or relation.target_id not in regions:
+        return False
+    source = regions[relation.source_id]
+    target = regions[relation.target_id]
+    source_x, source_y = source.center
+    target_x, target_y = target.center
+    tolerance = 0.001
+
+    if relation.label == "ABOVE":
+        return target_y < source_y - tolerance
+    if relation.label in {"BELOW", "GROUP_BELOW", "TABLE_BELOW", "SIGNATURE_BELOW"}:
+        return target_y > source_y + tolerance
+    if relation.label == "RIGHT_OF":
+        return target_x > source_x + tolerance
+    if relation.label in {"CHECKBOX_BEFORE", "RADIO_BEFORE"}:
+        return source_x < target_x - tolerance
+    if relation.label in {"CHECKBOX_AFTER", "RADIO_AFTER"}:
+        return source_x > target_x + tolerance
+    if relation.label == "INSIDE":
+        return contains(target, source, margin=0.004)
+    return True
+
+
 def audit_task(
     task: dict[str, Any], task_index: int, page_number: int
 ) -> tuple[dict[str, Any], dict[str, Region], list[Relation]]:
@@ -377,6 +402,21 @@ def audit_task(
             continue
         if not relation_pair_is_valid(relation, regions):
             findings.append(issue("error", "invalid_relation_pair", "Relationship direction or endpoint labels are invalid.", source_id=relation.source_id, source_label=regions[relation.source_id].label, target_id=relation.target_id, target_label=regions[relation.target_id].label, relation=relation.label))
+        elif not relation_geometry_is_valid(relation, regions):
+            findings.append(
+                issue(
+                    "error",
+                    "relation_geometry_mismatch",
+                    "Relationship label or direction does not agree with the region geometry.",
+                    source_id=relation.source_id,
+                    source_label=regions[relation.source_id].label,
+                    source_center=regions[relation.source_id].center,
+                    target_id=relation.target_id,
+                    target_label=regions[relation.target_id].label,
+                    target_center=regions[relation.target_id].center,
+                    relation=relation.label,
+                )
+            )
         if relation.label == "HAS_TRANSLATION":
             source = regions[relation.source_id]
             target = regions[relation.target_id]

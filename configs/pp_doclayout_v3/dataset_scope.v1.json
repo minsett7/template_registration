@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_name": "pp_doclayout_form_regions",
+  "dataset_version": "v1",
+  "frozen_date": "2026-07-30",
+  "source_registry": "configs/pp_doclayout_v3/dataset_registry.v1.json",
+  "split_manifest": "data/pp_doclayout_v3/04_split_manifests/real_family_split_v1.json",
+  "split_policy": {
+    "group_by": "form_family",
+    "notes": [
+      "All pages and augmented variants from one form family must remain in one split.",
+      "Health Insurance v1 and v2 belong to the same split group.",
+      "Synthetic and augmented variants inherit the split of their source form family."
+    ]
+  },
+  "included_forms": [
+    {
+      "form_id": "vehicle_damage_claim_v1",
+      "split_group": "vehicle_damage_claim",
+      "selected_pages": [1, 2]
+    },
+    {
+      "form_id": "fire_insurance_claim_v1",
+      "split_group": "fire_insurance_claim",
+      "selected_pages": [1, 2]
+    },
+    {
+      "form_id": "life_insurance_death_claim_v1",
+      "split_group": "life_insurance_death_claim",
+      "selected_pages": [1, 2]
+    },
+    {
+      "form_id": "health_insurance_claim_v1",
+      "split_group": "health_insurance_claim",
+      "selected_pages": [1, 2]
+    },
+    {
+      "form_id": "health_insurance_claim_v2",
+      "split_group": "health_insurance_claim",
+      "selected_pages": [1, 2]
+    },
+    {
+      "form_id": "equipment_damage_claim_v1",
+      "split_group": "equipment_damage_claim",
+      "selected_pages": [1]
+    },
+    {
+      "form_id": "public_utility_service_compensation_v1",
+      "split_group": "public_utility_service_compensation",
+      "selected_pages": [1]
+    },
+    {
+      "form_id": "travel_delay_claim_v1",
+      "split_group": "travel_delay_claim",
+      "selected_pages": [1]
+    }
+  ],
+  "included_form_version_count": 8,
+  "independent_split_group_count": 7,
+  "selected_real_page_count": 13,
+  "deferred_forms": [
+    {
+      "form_id": "community_accident_claim_v1",
+      "planned_dataset_version": "later",
+      "reason": "Annotation will be added after Dataset v1."
+    }
+  ]
+}

@@ -1,5 +1,48 @@
 # Synthetic Burmese Insurance Form Generator
 
+## Dataset v1 production generator
+
+For the current PP-DocLayoutV3 Dataset v1, use
+`generate_pp_doclayout_v3_dataset.py`. It exports the repository's frozen
+13-class schema, semantic text regions, rectangular masks, consecutive
+`read_order`, matching `images_mask` files, valid Myanmar Unicode, page seeds,
+and class-count reports.
+
+Smoke test:
+
+```powershell
+python generate_pp_doclayout_v3_dataset.py `
+  --output ..\tmp\pp_doclayout_synthetic_smoke `
+  --count 15 `
+  --overwrite
+```
+
+Planned production run:
+
+```powershell
+python generate_pp_doclayout_v3_dataset.py `
+  --count 500 `
+  --minimum-class-count table=150 `
+  --minimum-class-count signature_area=250 `
+  --minimum-class-count stamp_area=100
+```
+
+The default production output is:
+
+```text
+data/pp_doclayout_v3/03_synthetic/procedural_v1/
+|-- images/
+|-- images_mask/
+|-- annotations/
+|   `-- instance_procedural.json
+`-- manifest.json
+```
+
+`generate_dataset.py` below is the older prototype. Keep it for drawing
+experiments, but do not use its COCO output for Dataset v1 training.
+
+## Legacy prototype
+
 This generator creates full-page blank insurance forms and automatically writes two annotation outputs:
 
 - `annotations/instances_all.json`: COCO instance-segmentation annotations for PP-DocLayoutV3.

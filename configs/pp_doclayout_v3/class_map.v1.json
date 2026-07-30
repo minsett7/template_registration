@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "v1",
+  "model": "PP-DocLayoutV3",
+  "dataset_type": "COCOInstSegDataset",
+  "source_annotation_format": "Label Studio JSON",
+  "target_annotation_format": "COCO instance segmentation with read_order",
+  "categories": [
+    {
+      "id": 1,
+      "name": "form_title",
+      "source_labels": ["FORM_TITLE"],
+      "source_instance_count": 21
+    },
+    {
+      "id": 2,
+      "name": "section_header",
+      "source_labels": ["SECTION_HEADER"],
+      "source_instance_count": 114
+    },
+    {
+      "id": 3,
+      "name": "field_label",
+      "source_labels": [
+        "FIELD_LABEL",
+        "CHECKBOX_LABEL",
+        "RADIO_LABEL",
+        "SIGNATURE_LABEL"
+      ],
+      "source_instance_count": 713
+    },
+    {
+      "id": 4,
+      "name": "instruction",
+      "source_labels": ["INSTRUCTION"],
+      "source_instance_count": 33
+    },
+    {
+      "id": 5,
+      "name": "input_line",
+      "source_labels": ["INPUT_LINE"],
+      "source_instance_count": 141
+    },
+    {
+      "id": 6,
+      "name": "text_input_box",
+      "source_labels": ["TEXT_INPUT_BOX", "MULTILINE_BOX"],
+      "source_instance_count": 74
+    },
+    {
+      "id": 7,
+      "name": "checkbox",
+      "source_labels": ["CHECKBOX"],
+      "source_instance_count": 68
+    },
+    {
+      "id": 8,
+      "name": "radio_button",
+      "source_labels": ["RADIO_BUTTON"],
+      "source_instance_count": 64
+    },
+    {
+      "id": 9,
+      "name": "table",
+      "source_labels": ["TABLE"],
+      "source_instance_count": 7,
+      "training_risk": "rare"
+    },
+    {
+      "id": 10,
+      "name": "table_header",
+      "source_labels": ["TABLE_HEADER"],
+      "source_instance_count": 128
+    },
+    {
+      "id": 11,
+      "name": "table_cell",
+      "source_labels": ["TABLE_CELL"],
+      "source_instance_count": 226
+    },
+    {
+      "id": 12,
+      "name": "signature_area",
+      "source_labels": ["SIGNATURE_AREA"],
+      "source_instance_count": 9,
+      "training_risk": "rare"
+    },
+    {
+      "id": 13,
+      "name": "stamp_area",
+      "source_labels": ["STAMP_AREA"],
+      "source_instance_count": 4,
+      "training_risk": "rare"
+    }
+  ],
+  "excluded_labels": [
+    {
+      "source_label": "CHECKBOX_GROUP",
+      "source_instance_count": 4,
+      "reason": "Overlapping grouping region; reconstruct from detected controls."
+    },
+    {
+      "source_label": "RADIO_GROUP",
+      "source_instance_count": 27,
+      "reason": "Overlapping grouping region; reconstruct from detected controls."
+    },
+    {
+      "source_label": "FOOTER",
+      "source_instance_count": 14,
+      "reason": "Not required for the first form-field model."
+    },
+    {
+      "source_label": "PAGE_NUMBER",
+      "source_instance_count": 7,
+      "reason": "Not required for the first form-field model."
+    },
+    {
+      "source_label": "OTHER",
+      "source_instance_count": 27,
+      "reason": "Ambiguous catch-all category is unsuitable as a training target."
+    }
+  ],
+  "export_policy": {
+    "selected_region_count": 1602,
+    "ignored_region_count": 79,
+    "ignore_textarea_duplicates": true,
+    "export_relationships": false,
+    "bbox_format": "COCO xywh in pixels",
+    "segmentation_policy": "Four-corner rectangular polygon derived from each Label Studio rectangle.",
+    "area_policy": "Pixel width multiplied by pixel height.",
+    "read_order_policy": {
+      "start": 0,
+      "consecutive": true,
+      "method": "Top-to-bottom reading bands, then left-to-right within each band; enclosing containers precede contained regions when they begin in the same band."
+    }
+  }
+}

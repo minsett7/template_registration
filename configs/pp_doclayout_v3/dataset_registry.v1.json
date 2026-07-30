@@ -6,8 +6,8 @@
   "status": "source_qc_complete",
   "source_freeze_manifest": "configs/pp_doclayout_v3/source_freeze_manifest.v1.json",
   "notes": [
-    "This registry identifies the nine form versions currently in scope.",
-    "No train, validation, or test split is assigned yet.",
+    "This registry tracks nine frozen form versions; Dataset v1 uses eight annotated versions and defers Community Accident to a later dataset version.",
+    "Dataset v1 uses the family-level split recorded in data/pp_doclayout_v3/04_split_manifests/real_family_split_v1.json.",
     "Original source files remain in place and must not be edited after their reviewed copies are frozen.",
     "Health v1 and Health v2 are two versions of one form family."
   ],
@@ -55,7 +55,17 @@
         }
       ],
       "annotation_source": "data/annotations/fire_insurance_claim_form.json",
-      "annotation_status": "frozen_existing",
+      "annotation_status": "validated",
+      "annotation_validation": {
+        "validated_date": "2026-07-30",
+        "selected_page_count": 2,
+        "region_count": 161,
+        "relation_count": 130,
+        "finding_count": 0,
+        "sha256": "ed0d3719fd9c7ebca42ee4f2eec581a90b8afdfc358795f6895fafddea9c1eba",
+        "approved_copy": "data/pp_doclayout_v3/02_annotation_exports/approved/fire_insurance_claim_v1_label_studio.json",
+        "pre_fix_archive": "data/annotations/archive/pre_validation/fire_insurance_claim_form_pre_above_2026-07-30.json"
+      },
       "source_qc_status": "frozen"
     },
     {
@@ -74,7 +84,17 @@
         }
       ],
       "annotation_source": "data/annotations/death_claim_annotation.json",
-      "annotation_status": "frozen_existing",
+      "annotation_status": "validated",
+      "annotation_validation": {
+        "validated_date": "2026-07-29",
+        "selected_page_count": 2,
+        "region_count": 99,
+        "relation_count": 60,
+        "finding_count": 0,
+        "sha256": "bd147fc0eaf9b6d91de1aca571fd54778bcafe188c5c2ad0fd4e78e1b1be5ed9",
+        "approved_copy": "data/pp_doclayout_v3/02_annotation_exports/approved/life_insurance_death_claim_v1_label_studio.json",
+        "pre_fix_archive": "data/annotations/archive/pre_validation/death_claim_annotation_pre_above_2026-07-29.json"
+      },
       "source_qc_status": "frozen"
     },
     {
@@ -138,7 +158,10 @@
         }
       ],
       "annotation_source": null,
-      "annotation_status": "in_progress",
+      "annotation_status": "deferred_to_later_dataset",
+      "annotation_notes": [
+        "Excluded from Dataset v1 at the user's request and planned for a later dataset version."
+      ],
       "source_qc_status": "frozen_with_page_exclusion",
       "source_qc_notes": [
         "The full source PDF is frozen, but only page 1 is selected for the dataset."
@@ -159,8 +182,18 @@
           "sha256": "2d1e17c3e0e3dccadab7a40f3c68ee0e3df9f1e82cf657bd3b9696e7959f916d"
         }
       ],
-      "annotation_source": null,
-      "annotation_status": "in_progress",
+      "annotation_source": "data/annotations/equipment_damage_claim.json",
+      "annotation_status": "validated",
+      "annotation_validation": {
+        "validated_date": "2026-07-30",
+        "selected_page_count": 1,
+        "region_count": 302,
+        "relation_count": 280,
+        "finding_count": 0,
+        "sha256": "4216944137cc8f8b4fb125b3f7bf30ae9c94191b210b87f11d15f3830042cedb",
+        "approved_copy": "data/pp_doclayout_v3/02_annotation_exports/approved/equipment_damage_claim_v1_label_studio.json",
+        "pre_fix_archive": "data/annotations/archive/pre_validation/equipment_damage_claim_before_correction_2026-07-29.json"
+      },
       "source_qc_status": "frozen",
       "source_qc_notes": [
         "The existing configs/new_forms/equipment_damage_claim.json is a placeholder with spelling and page-count inconsistencies and is not treated as authoritative."
@@ -182,7 +215,16 @@
         }
       ],
       "annotation_source": "data/annotations/public_utility_service.json",
-      "annotation_status": "in_progress",
+      "annotation_status": "validated",
+      "annotation_validation": {
+        "validated_date": "2026-07-30",
+        "selected_page_count": 1,
+        "region_count": 170,
+        "relation_count": 98,
+        "finding_count": 0,
+        "sha256": "f61b00ae240b3be157675983e10bf90ef64a32a943d24e978d8e04b072759e1e",
+        "approved_copy": "data/pp_doclayout_v3/02_annotation_exports/approved/public_utility_service_compensation_v1_label_studio.json"
+      },
       "source_qc_status": "frozen"
     },
     {
@@ -208,7 +250,18 @@
         }
       ],
       "annotation_source": "data/annotations/travel_claim_annotation.json",
-      "annotation_status": "in_progress",
+      "annotation_status": "validated",
+      "annotation_validation": {
+        "validated_date": "2026-07-30",
+        "selected_page_count": 1,
+        "region_count": 258,
+        "relation_count": 187,
+        "finding_count": 0,
+        "sha256": "98c349c5c5651d36da15ef55dff4331616ac94355182e36feb0290ea3756752b",
+        "approved_copy": "data/pp_doclayout_v3/02_annotation_exports/approved/travel_delay_claim_v1_label_studio.json",
+        "pre_fix_archive": "data/annotations/archive/pre_validation/travel_claim_annotation_pre_fix_2026-07-29.json",
+        "pre_duplicate_cleanup_archive": "data/annotations/archive/pre_validation/travel_claim_annotation_pre_duplicate_cleanup_2026-07-30.json"
+      },
       "source_qc_status": "frozen_with_page_exclusion",
       "source_qc_notes": [
         "The full source PDF is frozen, but only page 1 is selected for the dataset."
