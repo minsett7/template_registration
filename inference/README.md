@@ -89,6 +89,28 @@ pipeline/
 └── table_crops/
 ```
 
+## Evaluate against registered ground truth
+
+The blue HICF-001 Health v2 acceptance run is mapped to the existing Health v2
+COCO test annotations. Run:
+
+```powershell
+inference\.venv\Scripts\python.exe inference\evaluate_document_pipeline.py `
+  "inference\outputs\cpu_pdf_acceptance_test_run_02\pipeline\document_pipeline_output.json"
+```
+
+The evaluator compares the original PP-DocLayoutV3 detections with a hybrid
+version in which table cells come from the wired RT-DETR-L detector. It reports
+per-class AP, precision, recall, and F1 at IoU 0.50 and 0.75, pairwise reading
+order accuracy, and error-only overlays. These operational metrics evaluate
+already-filtered predictions and are not the same as training-time COCO
+AP@[0.50:0.95]. Page-to-ground-truth mappings are stored in
+`inference/evaluation_page_maps.json`.
+
+AYA SOPMO and Community Accident are currently marked as missing ground truth;
+they must not be evaluated against the HICF-001 annotations merely because all
+three are health/claim documents.
+
 Run one image:
 
 ```powershell

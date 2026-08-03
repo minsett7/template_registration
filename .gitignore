@@ -46,4 +46,5 @@ reports/
 output/
 tmp/
 
+# Local archives and model bundles
 *.zip

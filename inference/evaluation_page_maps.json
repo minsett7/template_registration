@@ -1,0 +1,17 @@
+{
+  "OPD-RE-096-AYA-Health-Insurance-Claim-Request-Form": {
+    "status": "missing_ground_truth",
+    "notes": "The AYA SOPMO form is not the registered Health v2 test form and currently has no matching ground-truth annotation export."
+  },
+  "cpu_pdf_acceptance_test": {
+    "annotation_file": "data/pp_doclayout_v3/05_paddlex_exports/v1/annotations/instance_test.json",
+    "pages": {
+      "page_001": "test_health_insurance_claim_v2_page_001.png",
+      "page_002": "test_health_insurance_claim_v2_page_002.png"
+    }
+  },
+  "community_accident_claim": {
+    "status": "missing_ground_truth",
+    "notes": "No Community Accident annotation file is currently registered under data/annotations."
+  }
+}
