@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model-predictions.schema.json",
+  "title": "PP-DocLayoutV3 Complete Prediction Output",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "document_id",
+    "source",
+    "model",
+    "inference",
+    "pages",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "document_id": {"type": "string", "minLength": 1},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["input_path", "input_type"],
+      "properties": {
+        "input_path": {"type": "string", "minLength": 1},
+        "input_type": {"enum": ["pdf", "image"]}
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "checkpoint"],
+      "properties": {
+        "name": {"const": "PP-DocLayoutV3"},
+        "version": {"type": "string", "minLength": 1},
+        "checkpoint": {"type": "string", "minLength": 1}
+      }
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device",
+        "threshold",
+        "cpu_threads",
+        "engine",
+        "run_mode",
+        "model_load_seconds"
+      ],
+      "properties": {
+        "device": {"const": "cpu"},
+        "threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "cpu_threads": {"type": "integer", "minimum": 1},
+        "engine": {"const": "paddle_static"},
+        "run_mode": {"enum": ["auto", "paddle", "mkldnn"]},
+        "model_load_seconds": {"type": "number", "minimum": 0}
+      }
+    },
+    "pages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "page_id",
+          "page_number",
+          "image_path",
+          "overlay_path",
+          "image_sha256",
+          "width",
+          "height",
+          "inference_seconds",
+          "detections"
+        ],
+        "properties": {
+          "page_id": {"type": "string", "pattern": "^page_[0-9]{3}$"},
+          "page_number": {"type": "integer", "minimum": 1},
+          "image_path": {"type": "string", "minLength": 1},
+          "overlay_path": {"type": "string", "minLength": 1},
+          "image_sha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          },
+          "width": {"type": "integer", "minimum": 1},
+          "height": {"type": "integer", "minimum": 1},
+          "inference_seconds": {"type": "number", "minimum": 0},
+          "detections": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "detection_id",
+                "model_class_id",
+                "category_id",
+                "class_name",
+                "confidence",
+                "bbox_px",
+                "bbox_normalized",
+                "polygon_px",
+                "read_order"
+              ],
+              "properties": {
+                "detection_id": {
+                  "type": "string",
+                  "pattern": "^detection_page_[0-9]{3}_[0-9]{4}$"
+                },
+                "model_class_id": {"type": "integer", "minimum": 0},
+                "category_id": {"type": "integer", "minimum": 1},
+                "class_name": {
+                  "enum": [
+                    "form_title",
+                    "section_header",
+                    "field_label",
+                    "instruction",
+                    "input_line",
+                    "text_input_box",
+                    "checkbox",
+                    "radio_button",
+                    "table",
+                    "table_header",
+                    "table_cell",
+                    "signature_area",
+                    "stamp_area"
+                  ]
+                },
+                "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+                "bbox_px": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {"type": "number", "minimum": 0}
+                },
+                "bbox_normalized": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "polygon_px": {
+                  "type": "array",
+                  "minItems": 4,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {"type": "number", "minimum": 0}
+                  }
+                },
+                "read_order": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "page_count",
+        "detection_count",
+        "fillable_region_count",
+        "detections_by_class",
+        "total_inference_seconds"
+      ],
+      "properties": {
+        "page_count": {"type": "integer", "minimum": 1},
+        "detection_count": {"type": "integer", "minimum": 0},
+        "fillable_region_count": {"type": "integer", "minimum": 0},
+        "detections_by_class": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "total_inference_seconds": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

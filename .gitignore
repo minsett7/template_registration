@@ -45,3 +45,5 @@ data/
 reports/
 output/
 tmp/
+
+*.zip
