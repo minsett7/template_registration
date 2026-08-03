@@ -49,6 +49,46 @@ inference\.venv\Scripts\python.exe inference\predict_layout.py `
   "data\health_insurance_claim_form(new).pdf"
 ```
 
+## Run the enriched OCR and table-cell pipeline
+
+The enriched command preserves the original layout output, runs Tesseract OCR
+with the installed English and Myanmar models, sends every detected `table`
+crop through the specialized wired table-cell detector, and creates a
+VLM-ready JSON file:
+
+```powershell
+inference\.venv\Scripts\python.exe inference\run_document_pipeline.py `
+  "data\OPD-RE-096-AYA-Health-Insurance-Claim-Request-Form.pdf"
+```
+
+To enrich an existing layout run without repeating PP-DocLayoutV3 inference:
+
+```powershell
+inference\.venv\Scripts\python.exe inference\run_document_pipeline.py `
+  --layout-run "inference\outputs\OPD-RE-096-AYA-Health-Insurance-Claim-Request-Form"
+```
+
+Use `--table-model wireless` for borderless tables or `--table-model none` to
+disable table-cell detection. The default is the wired model. Table row and
+column indices are zero-based geometric estimates; merged-cell structure still
+requires table-structure logic or reviewer/VLM verification.
+
+The table-cell network is the official
+`RT-DETR-L_wired_table_cell_det` model. It is instantiated through PaddleX so
+this environment can retain the layout model's verified PaddleX 3.6.1 runtime
+and explicitly avoid a PaddlePaddle 3.3.0 Windows CPU oneDNN regression. Do not
+install PaddleOCR 3.3.2 into this same environment: its dependency resolver
+attempts to downgrade PaddleX below 3.4.
+
+The added stage is written under the layout run as:
+
+```text
+pipeline/
+├── document_pipeline_output.json
+├── overlays/
+└── table_crops/
+```
+
 Run one image:
 
 ```powershell

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "document-pipeline.schema.json",
+  "title": "Document inference pipeline output",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "document_id",
+    "layout_run",
+    "models",
+    "pages",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "document_id": {"type": "string", "minLength": 1},
+    "layout_run": {"type": "string", "minLength": 1},
+    "models": {"type": "object"},
+    "pages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page_id",
+          "page_number",
+          "image_path",
+          "overlay_path",
+          "regions",
+          "ocr_words",
+          "ocr_lines",
+          "tables"
+        ],
+        "properties": {
+          "page_id": {"type": "string"},
+          "page_number": {"type": "integer", "minimum": 1},
+          "image_path": {"type": "string"},
+          "overlay_path": {"type": "string"},
+          "regions": {"type": "array"},
+          "ocr_words": {"type": "array"},
+          "ocr_lines": {"type": "array"},
+          "tables": {"type": "array"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "summary": {"type": "object"}
+  },
+  "additionalProperties": true
+}
